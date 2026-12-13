@@ -1,0 +1,1 @@
+﻿{"games":1000,"errors":0,"errSample":[],"avgRound":11.3,"timeoutPct":0,"msPerGame":1221,"wallSec":76,"winnerProg":61.8,"othersProg":26.6,"hero":"best_genome_v5.json","heroWinPct":24.7,"heroProg":34.1,"aiProg":35.9,"aiBestProg":56.8}

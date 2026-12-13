@@ -1,0 +1,28 @@
+/* v10 設計層：不覆寫 battle-ring 的位置、大小或背景。 */
+.ed-v10 #view-game {
+  background: url("ed-lower-wall.webp") center bottom / 100% auto no-repeat, #5e6516 !important;
+}
+.ed-v10 #view-game::before { background: none !important; }
+.ed-v10 #control, .ed-v10 #phase-bar, .ed-v10 #act-row, .ed-v10 #player-hand {
+  background: transparent !important; border: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+/* 上方座位原本 76px 溢出 60px 列；在既有格線內重排，不移動路線。 */
+.ed-v10 #seat-top {height:54px!important;min-height:0!important;padding:0 3px!important;gap:2px!important;}
+.ed-v10 #seat-top .seat-hd {height:18px!important;min-height:18px!important;gap:3px!important;padding:0!important;margin:0!important;flex-wrap:nowrap!important;}
+.ed-v10 #seat-top .lord-av {width:16px!important;height:16px!important;}
+.ed-v10 #seat-top .towers {height:34px!important;min-height:0!important;padding:0!important;gap:2px!important;align-items:flex-end!important;}
+.ed-v10 #seat-top .bld-keep img {height:22px!important;width:auto!important;}
+.ed-v10 #seat-top .bld-inner img {height:19px!important;width:auto!important;}
+.ed-v10 #seat-top .tower.keep, .ed-v10 #seat-top .ft {gap:0!important;}
+.ed-v10 #seat-top .rw {font-size:9px!important;line-height:10px!important;padding:0 3px!important;}
+.ed-v10 #seat-top .tower-flag {top:-3px!important;width:12px!important;height:13px!important;}
+.ed-v10 #seat-top .keep-wrap {margin:0!important;}
+.ed-v10 #center {padding-left:8px!important;padding-right:8px!important;}
+.ed-v10 #bid-board {box-shadow:inset 0 0 8px #0004!important;border-color:#b5a073!important;}
+.ed-v10 #bid-board > .plaque {font-size:10px!important;line-height:13px!important;}
+.ed-v10 #seat-left .seat-hd, .ed-v10 #seat-right .seat-hd {gap:3px!important;}
+.ed-v10 #ed-me-hud {text-shadow:0 1px 2px #000;}
+.ed-v10 .ed-min-type {font-size:9px!important;}
+/* 靜態交付：不播放原遊戲動畫，不含遊戲程式。 */
+.ed-v10 *, .ed-v10 *::before, .ed-v10 *::after {animation:none!important;transition:none!important;}

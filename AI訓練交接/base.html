@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>元素爭霸 · 靜態 UI 樣板</title>
+<style>
+/* =========================================================
+   0. 設計變數
+   ========================================================= */
+:root{
+  --bg:#0b0d13; --slate:#161a24; --slate2:#1f2431; --slate3:#2a3040; --line:#3a4154;
+  --brass:#c9a55c; --brass-hi:#f1dca0; --brass-d:#6f5827;
+  --ink:#ece6d4; --mute:#8b91a4; --parch:#e8dbb9; --parch-d:#c9b98d; --inkdark:#2b2418;
+  --wind:#63d6b4; --earth:#cf8a3a; --water:#4fa8ef; --fire:#f0603f;
+  --p1:#ffd866; --p2:#b98bff; --p3:#eef2f8; --p4:#ff7eb6;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",Georgia,serif;
+  --sans:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050609;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#app svg{fill:currentColor}
+svg.ic{width:1em;height:1em;fill:currentColor;flex:none;display:inline-block;vertical-align:-.12em}
+
+.el-wind{--el:var(--wind)} .el-earth{--el:var(--earth)} .el-water{--el:var(--water)} .el-fire{--el:var(--fire)}
+.el-mix-we{--el:var(--wind);--el2:var(--earth)} .el-mix-wf{--el:var(--water);--el2:var(--fire)}
+/* 玩家顏色綁座位，不綁順位 */
+.c-bottom{--pc:var(--p1)} .c-left{--pc:var(--p2)} .c-top{--pc:var(--p3)} .c-right{--pc:var(--p4)}
+
+/* =========================================================
+   1. App 外框與視圖切換
+   ========================================================= */
+#app{
+  position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;overflow:hidden;
+  font-size:clamp(9px,min(2.7vw,1.5vh),13px);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 70% at 50% 42%,#222838 0%,#141823 55%,#0a0c12 100%);
+  box-shadow:0 0 60px #000;
+}
+.view{position:absolute;inset:0;display:none}
+.view.active{display:flex;flex-direction:column}
+
+/* 共用：黃銅銘牌面板 */
+.panel{
+  position:relative;border:1px solid var(--brass-d);border-radius:.6em;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.18)),var(--slate);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,220,160,.12),0 2px 6px rgba(0,0,0,.5);
+}
+.plaque{
+  position:absolute;top:-.62em;left:.7em;z-index:2;padding:0 .55em;height:1.25em;line-height:1.25em;
+  font:700 .78em/1.25em var(--serif);letter-spacing:.18em;color:#1c1608;border-radius:.2em;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 55%,#9a7a38);
+  box-shadow:0 1px 2px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;
+  font-family:var(--serif);font-weight:700;letter-spacing:.08em;border-radius:.5em;
+  color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass) 60%,#94742f);
+  border:1px solid #3d300f;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 .2em 0 #4d3c14,0 .35em .5em rgba(0,0,0,.5);
+  transition:transform .08s,box-shadow .08s,filter .15s;
+}
+.btn:active{transform:translateY(.18em);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 .02em 0 #4d3c14}
+.btn.ghost{color:var(--ink);background:linear-gradient(180deg,var(--slate3),var(--slate2));border-color:var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 .2em 0 #0c0e14,0 .35em .5em rgba(0,0,0,.5)}
+.btn[disabled]{filter:grayscale(.8) brightness(.6);pointer-events:none}
+
+/* =========================================================
+   2. 主頁視圖
+   ========================================================= */
+#view-home{align-items:center;justify-content:center;gap:2.2em;padding:3em 2.4em;text-align:center;overflow-y:auto}
+.home-emblem{width:11em;height:11em;filter:drop-shadow(0 0 1.2em rgba(201,165,92,.25))}
+.home-title{font:900 3.6em/1 var(--serif);letter-spacing:.22em;margin-right:-.22em;
+  background:linear-gradient(180deg,#fff3c9,var(--brass) 60%,#8a6a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{font:400 1.05em var(--serif);letter-spacing:.5em;margin-right:-.5em;color:var(--mute);margin-top:.9em}
+#btn-start{font-size:1.5em;padding:.75em 2.6em}
+.rules{width:100%;text-align:left}
+.rules summary{list-style:none;cursor:pointer;padding:.8em 1em;font:700 1.1em var(--serif);letter-spacing:.15em;color:var(--brass-hi);display:flex;justify-content:space-between}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"＋";color:var(--brass)} .rules[open] summary::after{content:"－"}
+.rules ul{padding:0 1.2em 1em 2.4em;font-size:1em;line-height:1.75;color:#c9c4b4}
+.dev-tools{display:flex;flex-wrap:wrap;gap:.6em;padding:0 1em 1em}
+.dev-tools .btn{font-size:.9em;padding:.5em .9em}
+
+/* =========================================================
+   3. 遊戲主視圖：5 層網格
+   ========================================================= */
+#view-game.active{display:grid;grid-template-rows:3em auto minmax(0,1fr) auto auto;gap:.35em;padding:.35em}
+#view-game>*{min-height:0;min-width:0}
+
+/* --- 3.1 頂部導航列 --- */
+#top-bar{display:flex;align-items:center;gap:.5em;padding:0 .5em;border-radius:.5em;
+  background:linear-gradient(180deg,#2a2f3e,#191d28);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.round{font:700 1.05em var(--serif);color:var(--brass-hi);white-space:nowrap}
+.round b{font:700 1.35em var(--num)}
+.strip{display:flex;align-items:center;gap:.2em;padding:.15em .4em;border-radius:1em;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.strip .lbl{font-size:.75em;color:var(--mute);margin-right:.15em}
+.strip .sep{color:var(--line);font-size:.8em}
+.ord{display:inline-flex;align-items:center;gap:.1em;font:700 .85em var(--num);color:var(--pc);opacity:.55}
+.ord.now{opacity:1;text-shadow:0 0 .6em var(--pc)} .ord.now svg{animation:bob 1s ease-in-out infinite}
+#rank-strip{margin-left:auto}
+#rank-strip .ord{opacity:1} #rank-strip .ord b{color:var(--ink);font-weight:400;margin-left:.05em}
+#rank-strip .lbl{margin-right:.3em}
+.icon-btn{width:2.3em;height:2.3em;border-radius:.45em;display:grid;place-items:center;flex:none;font-size:1em;
+  background:linear-gradient(180deg,var(--slate3),var(--slate));border:1px solid var(--brass-d);color:var(--brass-hi)}
+.icon-btn svg{font-size:1.3em} .icon-btn:active{transform:scale(.92)}
+
+/* --- 3.2 座位共用 --- */
+.seat{position:relative;border-radius:.6em;border:1px solid color-mix(in srgb,var(--pc) 35%,#222);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 9%,transparent),transparent 60%),rgba(12,14,20,.72);
+  box-shadow:inset 0 0 1.2em rgba(0,0,0,.6)}
+.seat.active-turn{box-shadow:inset 0 0 1.2em rgba(0,0,0,.6),0 0 0 1px var(--pc),0 0 1em color-mix(in srgb,var(--pc) 45%,transparent)}
+.seat-hd{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;white-space:nowrap}
+.ptag{display:inline-flex;align-items:center;gap:.15em;padding:.05em .4em .05em .25em;border-radius:.3em;font:700 .95em var(--num);
+  color:#12141b;background:var(--pc);box-shadow:inset 0 -1px 0 rgba(0,0,0,.3)}
+.ptag svg{color:#12141b;font-size:.8em}
+.stat{display:inline-flex;align-items:center;gap:.12em;font:700 1em var(--num)}
+.stat svg{font-size:.95em}
+.stat.score svg{color:var(--brass-hi)} .stat.cards svg{color:#9fb0cf} .stat.cup svg{color:var(--fire)}
+.stat.score b{display:inline-block}
+
+/* 防禦塔元件 */
+.tower{position:relative;display:grid;align-items:center;--stone:color-mix(in srgb,var(--pc) 32%,#aab1c2)}
+.tower .ti{color:var(--stone);filter:drop-shadow(0 1px 1px #000);transition:filter .3s,opacity .3s}
+.tower .sh{display:grid;place-items:center;width:1.3em;height:1.45em;font:700 .8em/1 var(--num);color:#10131a;
+  background:linear-gradient(180deg,#e9eef7,#8f9bb3);clip-path:polygon(50% 0,100% 14%,100% 55%,50% 100%,0 55%,0 14%)}
+.tower .hpn{font:700 .9em var(--num);color:#f2f4f8;font-style:normal}
+.tower.keep .hpn{font:.68em var(--serif);color:var(--mute);letter-spacing:.1em}
+.tower .hp{height:.34em;border-radius:.2em;background:#07080c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.tower .hp i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:inherit;
+  background:hsl(calc(var(--v)*1.25) 72% 52%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tower.outer .ti{font-size:2em} .tower.mid .ti{font-size:2.35em} .tower.inner .ti{font-size:2.7em} .tower.keep .ti{font-size:3.1em;color:color-mix(in srgb,var(--pc) 60%,#c9cfdd)}
+.tower.keep .ti{filter:drop-shadow(0 0 .25em color-mix(in srgb,var(--pc) 60%,transparent))}
+/* 已摧毀殘垣 */
+.tower.destroyed .ti{clip-path:polygon(0 100%,0 66%,16% 56%,30% 72%,46% 50%,60% 70%,76% 54%,100% 68%,100% 100%);color:#4a4f5c;filter:none}
+.tower.destroyed .sh,.tower.destroyed .hpn{visibility:hidden}
+.tower.destroyed .hp{opacity:.25} .tower.destroyed .hp i{width:0}
+.tower.destroyed::after{content:"";position:absolute;left:10%;bottom:8%;width:.9em;height:.3em;border-radius:50%;background:#33384a;box-shadow:.9em .1em 0 -.05em #2a2e3c}
+
+/* 武力片籌碼：中央＝單片武力，右上＝剩餘片數（＝還能跑分幾回合），左下＝克制暗牌（每支軍隊最多 1 張），左上「新」＝新軍隊指示片 */
+.chip{position:relative;width:2.35em;height:2.35em;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 35% 30%,#3a4154,#12151d 70%);
+  border:.22em solid var(--el);outline:1px dashed rgba(0,0,0,.55);outline-offset:-.2em;
+  box-shadow:0 .14em 0 color-mix(in srgb,var(--el) 55%,#000),0 .28em 0 #07080c,0 .4em .4em rgba(0,0,0,.6)}
+.chip svg.el{position:absolute;top:.05em;left:50%;transform:translateX(-50%);font-size:.7em;color:var(--el)}
+.chip b{font:700 1.05em/1 var(--num);margin-top:.35em;color:#fff}
+.chip .sw{position:absolute;right:-.05em;bottom:.05em;font-size:.6em;color:#dfe5f0}
+.chip .stk{position:absolute;top:-.5em;right:-.95em;padding:0 .3em;border-radius:.6em;font:700 .8em/1.35 var(--num);font-style:normal;
+  color:#12141b;background:var(--brass-hi);box-shadow:0 1px 2px #000}
+.chip .blind{position:absolute;left:-.75em;bottom:-.35em;font-size:1.25em;color:#7c5cc4;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px #000)}
+.blind svg{display:block}
+/* 新軍隊指示片：剛派出、尚未做過「戰前檢查」的軍隊加 .fresh；檢查完移除 */
+.chip.fresh::before{content:"新";position:absolute;z-index:1;top:-.65em;left:-.75em;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;
+  font:700 .7em/1 var(--serif);color:#fff;background:#d0463a;border:1px solid #0b0d12;box-shadow:0 1px 2px #000}
+
+/* --- 3.3 上下排：戰線格｜座位｜戰線格（四個角落＝四條交火線） --- */
+.row-h{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:.35em}
+.row-h>*{min-width:0}
+#row-top{min-height:7.9em}
+.seat-h{display:flex;flex-direction:column;gap:.25em;padding:.3em .2em .35em}
+.seat-h .seat-hd{justify-content:center}
+.seat-h .towers{display:flex;align-items:flex-end;justify-content:space-around}
+.seat-h .tower{min-width:0;justify-items:center;grid-template-columns:auto;gap:.1em}
+.seat-h .tower .tm{display:flex;align-items:center;gap:.12em;height:1.3em}
+.seat-h .tower .hp{width:2.2em}
+.seat-h .tower.keep{padding-bottom:.44em}
+#seat-top .towers{font-size:.8em}
+#seat-bottom .towers{font-size:.92em}
+/* 主堡駐軍（風 8★ 專線）：把 .chip 放進 .keep-army */
+.keep-army{position:absolute;top:-.3em;right:-1.1em;font-size:.6em}
+.keep-army:empty{display:none}
+/* 戰線格：左右兩半各屬一位玩家，雙方駐軍並排對峙 */
+.lane{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:.6em;border:1px solid rgba(240,96,63,.5);
+  background:repeating-linear-gradient(135deg,rgba(240,96,63,.08) 0 .3em,transparent .3em .6em),rgba(12,14,20,.75)}
+.lane::after{content:"";position:absolute;top:1em;bottom:.5em;left:50%;border-left:1px solid rgba(240,96,63,.45)}
+.lane .vs{position:absolute;z-index:2;left:50%;top:-.6em;transform:translateX(-50%);width:1.3em;height:1.3em;display:grid;place-items:center;
+  border-radius:50%;background:#1a1e29;border:1px solid var(--fire);color:var(--fire);font-size:.85em}
+.lane .side{min-width:0;display:flex;flex-direction:column;align-items:center;padding:.3em 0 .2em}
+.lane .own{display:inline-flex;align-items:center;gap:.1em;font:700 .68em/1.3 var(--num);color:var(--pc)}
+.lane .chip{font-size:.74em;margin-top:.45em}
+.lane .chip+.chip{margin-top:.2em}
+.side-col .lane .chip{font-size:.84em;margin-top:.6em}
+.side-col .lane .chip+.chip{margin-top:.45em}
+.side-col .lane .own{font-size:.78em}
+.lane .none{margin-top:.6em;font-size:.62em;line-height:1.2;color:#5d6375;width:1em;text-align:center}
+.lane.targetable{box-shadow:0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.45)}
+
+/* --- 3.4 下半部：左右欄（精簡鄰座＋向下延伸的戰線格）｜中欄 --- */
+#lower{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;grid-template-rows:auto auto;gap:.35em}
+#lower>*{min-height:0;min-width:0}
+#col-left{grid-column:1;grid-row:1/3} #col-right{grid-column:3;grid-row:1/3}
+#center{grid-column:2;grid-row:1} #seat-bottom{grid-column:2;grid-row:2}
+.side-col{display:flex;flex-direction:column;gap:.75em}
+.side-col .lane{flex:1 0 6.5em;min-height:0}   /* 高度＝中欄內容高度扣掉鄰座，約可放 4 支軍隊 */
+.seat-side{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:.05em;padding:.3em .25em}
+.seat-side .seat-hd{justify-content:center;gap:.05em .3em;font-size:.88em;margin-bottom:.15em}
+.seat-side .tower{flex:0 1 1.85em;min-height:0;grid-template-columns:2em 1fr;grid-template-rows:auto auto;align-content:center;column-gap:.2em;padding:0 .1em;border-radius:.3em}
+.seat-side .tower .ti{grid-row:1/3;justify-self:center}
+.seat-side .tower .tm{display:flex;align-items:center;gap:.2em}
+.seat-side .tower .sh{font-size:.7em} .seat-side .tower .hpn{font-size:.8em}
+.seat-side .tower.outer .ti{font-size:1.25em} .seat-side .tower.mid .ti{font-size:1.4em} .seat-side .tower.inner .ti{font-size:1.55em} .seat-side .tower.keep .ti{font-size:1.75em}
+.seat-side .tower.keep{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc) 14%,transparent),transparent)}
+#center{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:.75em;padding-top:.5em}
+
+/* 研發區域：表格式軌道（小欄＝一般格，寬欄＝2★/4★/6★/8★ 里程碑） */
+/* 棋子大小與列距跟著研發區高度縮放（--ps），螢幕越長棋子越大 */
+#tech-board{container-type:size;margin-top:.4em;min-height:0;display:flex;flex-direction:column;gap:0;padding:.75em .3em .3em;
+  background:#11141d}
+.trow{position:relative;display:grid;grid-template-columns:1.5fr 1fr 2.6fr 1fr 2.6fr 1fr 2.6fr 1fr 2.6fr;gap:.15em;align-items:stretch;flex:1;min-height:0}
+.trow.thead{flex:none;align-items:end}
+.trow{--ps:clamp(1.15em,6.4cqh,1.9em);margin-bottom:calc(var(--ps)*.72)}
+.thead span{min-width:0;display:grid;justify-content:center;justify-items:center;text-align:center;font:700 .75em/1 var(--num);color:var(--mute);white-space:nowrap}
+.thead span small{display:block;font:700 .9em/1.25 var(--serif);color:inherit}
+.thead span.mk{color:var(--brass-hi)}
+.trow:not(.thead):not(.mix){border-radius:.25em;background:linear-gradient(90deg,color-mix(in srgb,var(--el) 10%,transparent),color-mix(in srgb,var(--el) 24%,transparent))}
+.trow.mix{flex:.85}
+.tl{display:grid;place-items:center;color:var(--el);font-size:1.5em;filter:brightness(1.25)}
+.trow.mix .tl{font-size:1.3em;grid-auto-flow:row;gap:.05em;justify-self:start;align-self:center;margin-left:.25em} .trow.mix .tl svg:last-child{color:var(--el2)}
+.tc{position:relative;min-width:0;display:grid;place-items:center;padding:0}
+/* 里程碑格 */
+.ms{border-radius:.25em;color:#fff;border:1px solid color-mix(in srgb,var(--el) 70%,#000);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%),color-mix(in srgb,var(--el) 42%,#141823);
+  box-shadow:0 1px 2px rgba(0,0,0,.5);transition:transform .1s}
+.ms:active{transform:scale(.94)}
+.ms .fx{font:700 .76em/1.25 var(--sans);text-shadow:0 1px 1px rgba(0,0,0,.7);white-space:nowrap}
+.ms .fx .ic{font-size:1.25em;vertical-align:-.2em;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.fx .ew{color:#8ff0d2} .fx .ee{color:#ffb866} .fx .ea{color:#8fd0ff} .fx .ef{color:#ff9478}
+.fx .xt,.fx .xd{color:var(--brass-hi)} .fx .xc{color:#c9d6f0} .fx .xp{color:#ff9478} .fx .xh{color:#ff7a8a} .fx .xs{color:#fff}
+.ms.adv{border-width:1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.5);background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),color-mix(in srgb,var(--el) 58%,#141823)}
+.ms.final{border-color:var(--brass-hi);background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 50%),color-mix(in srgb,var(--el) 78%,#141823);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 .6em color-mix(in srgb,var(--el) 70%,transparent)}
+.ms.final::before{content:"★";position:absolute;top:-.55em;right:-.2em;font-size:.8em;color:var(--brass-hi);text-shadow:0 1px 1px #000}
+.ms.mixend{grid-column:span 2;border-color:var(--brass);
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(90deg,color-mix(in srgb,var(--el) 55%,#141823),color-mix(in srgb,var(--el2) 55%,#141823))}
+/* 主玩家進度：已解鎖效果亮金框＋勾；未解鎖壓暗；.here＝標記所在格 */
+.ms:not(.mine){border-color:color-mix(in srgb,var(--el) 40%,#000);box-shadow:none;background:color-mix(in srgb,var(--el) 20%,#141823)}
+.ms.mixend:not(.mine){background:linear-gradient(90deg,color-mix(in srgb,var(--el) 22%,#141823),color-mix(in srgb,var(--el2) 22%,#141823))}
+.ms:not(.mine) .fx{opacity:.55}
+.ms.final:not(.mine)::before{opacity:.5}
+.ms.mine{border-color:var(--brass-hi);box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .7em rgba(241,220,160,.55);z-index:1}
+.ms.mine::after{content:"✓";position:absolute;top:-.55em;left:-.35em;width:1.25em;height:1.25em;border-radius:50%;display:grid;place-items:center;
+  font:700 .7em/1 var(--sans);color:#1c1608;background:var(--brass-hi);box-shadow:0 1px 2px #000}
+.tc.here:not(.ms)::after{content:"";position:absolute;inset:0 -.05em;border-radius:.25em;border:1.5px solid var(--brass-hi);box-shadow:0 0 .5em rgba(241,220,160,.5)}
+.pw.c-bottom{width:calc(var(--ps)*1.25);height:calc(var(--ps)*1.25);z-index:1;filter:drop-shadow(0 0 .15em #fff) drop-shadow(0 0 .35em var(--brass-hi)) drop-shadow(0 1px 1px #000)}
+.tech-cost{position:absolute;top:-.8em;right:.7em;z-index:2;padding:0 .7em;height:1.7em;line-height:1.7em;border-radius:.85em;white-space:nowrap;
+  font-size:.72em;color:#d6d9e2;background:#1f2431;border:1px solid var(--brass-d);box-shadow:0 1px 2px #000}
+.tech-cost b{color:var(--brass-hi);font-family:var(--num)} .tech-cost .ic{color:#c9d6f0;font-size:1.2em}
+#tech-board.targeting .tech-cost{display:none}
+/* 研發選軌模式：可推進的主軌整列發亮，點該列即選定 */
+#tech-board.targeting .trow.main{cursor:pointer;box-shadow:0 0 0 1px var(--el),0 0 .8em var(--el)}
+#tech-board.targeting .trow.main .tl{animation:bob 1s ease-in-out infinite}
+#tech-board.targeting .plaque::after{content:"：點選要推進的軌道"}
+.fork{position:absolute;inset:-.15em 0;width:100%;height:calc(100% + .3em);overflow:visible;pointer-events:none}
+.fork path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.pawns{position:absolute;z-index:3;left:50%;bottom:calc(var(--ps)*-.68);transform:translateX(-50%);display:flex;align-items:flex-end;pointer-events:none}
+.pawns.s5{left:22%} .pawns.s6{left:72%}
+.pw{width:var(--ps);height:var(--ps);color:var(--pc);margin:0 -.1em;filter:drop-shadow(0 1px 1px #000)}
+
+/* 貿易區域 */
+#trade-board{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35em;padding:.8em .4em .4em}
+.mkt{min-width:0;--heat:hsl(calc(205 - (var(--p) - 1)*22.5) 78% 58%);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:.2em .15em;
+  padding:.5em .3em .3em;border-radius:.3em;color:var(--inkdark);
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),linear-gradient(180deg,var(--parch),var(--parch-d));
+  box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 .8em rgba(110,80,20,.35),0 2px 3px rgba(0,0,0,.6)}
+.mkt::before,.mkt::after{content:"";position:absolute;top:-.45em;width:1px;height:.6em;background:var(--brass);box-shadow:0 0 0 .5px #000}
+.mkt::before{left:22%} .mkt::after{right:22%}
+.mkt-el{display:flex;align-items:center;gap:.15em;font:700 .9em var(--serif)}
+.mkt-el svg{font-size:1.25em;color:color-mix(in srgb,var(--el) 75%,#000)}
+.price{grid-row:1;grid-column:2;min-width:1.3em;text-align:center;font:700 1.6em/1 var(--num);color:#fff;border-radius:.15em;padding:.02em .15em;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 45%),color-mix(in srgb,var(--heat) 80%,#000);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 .5em color-mix(in srgb,var(--heat) 60%,transparent);text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.scale{grid-column:1/3;height:.4em;border-radius:.1em;background:rgba(43,36,24,.25);overflow:hidden;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 1px),transparent calc(10% - 1px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 1px),transparent calc(10% - 1px) 10%)}
+.scale i{display:block;height:100%;width:calc(var(--p)*10%);background:linear-gradient(90deg,hsl(205 78% 50%),hsl(120 60% 45%) 35%,hsl(45 90% 50%) 65%,hsl(3 80% 52%));background-size:calc(1000%/var(--p)) 100%}
+.mkt-btns{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:.25em}
+.mkt-btns button{font:700 .9em/1.7 var(--serif);border-radius:.25em;color:#fff;border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.4)}
+.mkt-btns button:active{transform:translateY(1px);filter:brightness(.85)}
+.btn-buy{background:linear-gradient(180deg,#4f8f5b,#2d5f3a)} .btn-sell{background:linear-gradient(180deg,#a8554a,#74322b)}
+/* 面板右上角的小標籤鍵 */
+.tag-btn{position:absolute;top:-.75em;right:.7em;z-index:2;display:inline-flex;align-items:center;gap:.2em;padding:0 .7em;height:1.6em;border-radius:.8em;
+  font:700 .76em/1.6 var(--serif);color:#fff;background:linear-gradient(180deg,#3d7fc0,#255a92);border:1px solid #0b0d12;box-shadow:0 1px 2px #000}
+.tag-btn.brass{color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass))}
+.tag-btn[disabled]{filter:grayscale(.9) brightness(.55)}
+.tag-btn:active{transform:translateY(1px)}
+/* 貿易狀態：一般買賣（每回合 1 次）與水專線額外賣出分開處理 */
+#btn-extra-sell{display:none}
+#view-game[data-phase="trade"] #trade-board.has-extra #btn-extra-sell{display:inline-flex}
+#view-game[data-phase="trade"] #trade-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game:not([data-phase="trade"]) .mkt-btns,#trade-board.used:not(.extra-mode) .mkt-btns{opacity:.35;pointer-events:none}
+#trade-board.extra-mode #btn-extra-sell{box-shadow:0 0 0 2px var(--brass-hi),0 0 .8em var(--water)}
+#trade-board.extra-mode .btn-buy{display:none}
+#trade-board.extra-mode .btn-sell{grid-column:1/3;background:linear-gradient(180deg,#3d7fc0,#255a92)}
+
+/* 招募區域 + 牌庫 */
+#recruit-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 3.3em;gap:.3em;align-items:center;padding:.8em .4em .4em}
+#recruit-board .card.selected{transform:translateY(-.3em)}
+#view-game[data-phase="action"] #recruit-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game:not([data-phase="action"]) #recruit-confirm{display:none}
+.deck{display:flex;flex-direction:column;align-items:center;font:.68em/1.35 var(--sans);color:var(--mute);white-space:nowrap}
+.deck svg{font-size:2.6em;color:#7c5cc4;filter:drop-shadow(.08em .08em 0 #3d2c66) drop-shadow(.08em .08em 0 #2a1e47)}
+.deck b{color:var(--ink);font-family:var(--num)}
+/* 戰鬥速查 */
+#cheat{min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5em;align-items:center;padding:.8em .5em .4em}
+#counter-ring{width:4.6em} #counter-ring svg{display:block;width:100%;height:auto}
+.cheat-body{min-width:0;display:flex;flex-direction:column;gap:.3em;font-size:.76em;color:#d6d9e2}
+.cheat-cap{color:var(--mute);font-size:.92em;white-space:nowrap}
+.war-grid{display:grid;grid-template-columns:1fr;gap:.25em .6em}
+.war-row{display:flex;align-items:center;gap:.15em;white-space:nowrap;min-width:0}
+.war-row>svg:first-child{color:var(--el);font-size:1.3em} .war-row b{font:700 1.15em var(--num);color:#fff} .war-row .sw{font-size:.85em}
+.war-row .u{font-style:normal} .war-row .fxl,.war-row .fxs{margin-left:.5em;color:#bfc5d4;overflow:hidden;text-overflow:ellipsis} .war-row .fxs{display:none}
+.war-row .ic.xc,.cheat-cap .ic,.reward .ic.xc{font-size:1.2em;color:#c9d6f0}
+.war-row .u2{display:none;color:var(--brass-hi);font-weight:700}
+.war-row.up .fxl.u0{display:none} .war-row.up .fxl.u2{display:inline}
+.war-row.up .u2::before{content:"2★ ";font:700 .85em var(--num);color:#1c1608;background:var(--brass-hi);border-radius:.3em;padding:0 .3em;margin-right:.3em}
+.cheat-cap em{font-style:normal;color:var(--brass-hi)}
+.ic.tr{color:var(--brass-hi);font-size:.95em;margin-left:.1em}
+.reward,.cupnote{display:flex;gap:.3em;white-space:nowrap;color:var(--mute);border-top:1px solid var(--line);padding-top:.3em}
+.reward{justify-content:space-between} .cupnote{align-items:center;white-space:normal;line-height:1.25}
+.cupnote>svg{color:var(--fire);font-size:1.3em}
+.reward b,.cupnote b{color:var(--brass-hi);font-family:var(--num)}
+
+/* 卡牌 */
+.card{position:relative;aspect-ratio:5/7;min-width:0;border-radius:.4em;display:grid;place-items:center;color:var(--inkdark);
+  background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 40%),linear-gradient(180deg,var(--parch),var(--parch-d));
+  box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 0 .22em color-mix(in srgb,var(--el) 70%,#5b4a22),inset 0 0 .9em rgba(110,80,20,.4),0 2px 3px rgba(0,0,0,.6);
+  transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+.card>svg{font-size:2em;color:color-mix(in srgb,var(--el) 78%,#000);filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.card .cn{position:absolute;bottom:.25em;right:.4em;font:700 .75em/1 var(--serif);opacity:.7}
+.card:active{transform:scale(.95)}
+.card.selected{transform:translateY(-.6em);box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 0 .22em var(--el),0 0 0 2px var(--brass-hi),0 0 1em var(--el),0 .8em .8em rgba(0,0,0,.6)}
+.card.empty{background:none;box-shadow:none;border:1px dashed rgba(255,255,255,.18)}
+
+/* --- 3.5 主玩家控制與手牌（無獨立行動按鈕區） --- */
+#control{display:flex;flex-direction:column;gap:.4em;padding:.4em .45em .45em}
+#phase-bar{display:flex;align-items:center;gap:.3em}
+.phase{flex:1;text-align:center;font:700 .88em/1.8 var(--serif);letter-spacing:.1em;color:var(--mute);border-radius:.3em;
+  background:rgba(0,0,0,.35);clip-path:polygon(0 0,calc(100% - .6em) 0,100% 50%,calc(100% - .6em) 100%,0 100%,.6em 50%)}
+.phase:first-child{clip-path:polygon(0 0,calc(100% - .6em) 0,100% 50%,calc(100% - .6em) 100%,0 100%)}
+.phase.done{color:#6d7386;text-decoration:line-through}
+.phase.current{color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass));text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.dice{font-size:1.7em;color:var(--parch);flex:none;filter:drop-shadow(0 1px 2px #000)} .dice svg{display:block}
+#phase-bar .btn{flex:none;font-size:.85em;padding:.3em .6em;white-space:nowrap}
+#act-row{display:flex;align-items:center;gap:.5em;font-size:.85em;color:var(--mute);white-space:nowrap}
+#act-row b{color:var(--ink);font-family:var(--num)}
+#phase-hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;color:#bfc5d4}
+#act-row .btn{flex:none;font-size:1.1em;padding:.25em .8em}
+#control:not(.has-selection) .sel-n{display:none}
+#view-game:not([data-phase="action"]) #act-row .btn{filter:grayscale(.8) brightness(.6);pointer-events:none}
+#player-hand{display:grid;grid-template-columns:repeat(8,1fr);gap:.3em;padding-top:.5em}
+#player-hand .card{font-size:1.05em}
+
+/* --- 3.6b 主次焦點：依 #view-game[data-focus] 把「現在不用看」的區塊壓暗去色 ---
+   war＝跑分（開戰階段）　trade＝貿易　action＝行動階段待選（招募區＋手牌）
+   research＝選研發軌　attack＝選開戰屬性與戰線 */
+#top-bar,#row-top,#tech-board,#trade-board,#recruit-board,#cheat,.seat-side,.side-col .lane,#seat-bottom,#control{transition:filter .3s,opacity .3s}
+#view-game[data-focus="war"] :is(#row-top,#tech-board,#trade-board,#recruit-board),
+#view-game[data-focus="trade"] :is(#row-top,#tech-board,#recruit-board,#cheat,.seat-side,.side-col .lane),
+#view-game[data-focus="action"] :is(#row-top,#trade-board,#cheat,.seat-side),
+#view-game[data-focus="research"] :is(#row-top,#trade-board,#recruit-board,#cheat,.seat-side,.side-col .lane,#seat-bottom),
+#view-game[data-focus="attack"] :is(#row-top,#tech-board,#trade-board,#recruit-board){filter:saturate(.22) brightness(.5)}
+/* 行動階段待選時：研發區與自己的戰線是「另外兩個選項」，列為次要（半暗），不是全暗 */
+#view-game[data-focus="action"] :is(#tech-board,.side-col .lane){filter:saturate(.6) brightness(.78)}
+/* 焦點區加金框 */
+#view-game[data-focus="research"] #tech-board,#view-game[data-focus="war"] #cheat,#view-game[data-focus="attack"] #cheat,
+#view-game:is([data-focus="war"],[data-focus="attack"]) .side-col .lane{box-shadow:0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.4)}
+#view-game:not([data-focus="action"]) #recruit-board,#view-game:not([data-focus="trade"]) #trade-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,220,160,.12),0 2px 6px rgba(0,0,0,.5)}
+/* 手牌：只有需要出牌的時候才亮 */
+#view-game[data-focus="war"] #player-hand{filter:saturate(.22) brightness(.5)}
+
+/* --- 3.7 輕量底部浮層 --- */
+#bottom-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:48%;display:flex;flex-direction:column;gap:.6em;padding:.4em 1em 1em;
+  border-radius:1em 1em 0 0;border-top:2px solid var(--brass);
+  background:linear-gradient(180deg,#2b3142,#171b25);box-shadow:0 -.6em 2em rgba(0,0,0,.75);
+  transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s}
+#bottom-sheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.sheet-grip{width:3em;height:.3em;border-radius:1em;background:var(--line);margin:0 auto}
+.sheet-pane{display:none;flex-direction:column;gap:.6em}
+#bottom-sheet[data-mode="discard"] .pane-discard,#bottom-sheet[data-mode="fork"] .pane-fork,#bottom-sheet[data-mode="war"] .pane-war,
+#bottom-sheet[data-mode="research"] .pane-research,#bottom-sheet[data-mode="choose"] .pane-choose{display:flex}
+.sheet-title{font:700 1.2em var(--serif);letter-spacing:.12em;color:var(--brass-hi)}
+.sheet-desc{font-size:.9em;color:#bfc5d4}
+.sheet-cards{display:grid;grid-template-columns:repeat(9,1fr);gap:.3em;padding-top:.8em}
+.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5em}
+.pick{padding:.7em;border-radius:.6em;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.3);display:flex;flex-direction:column;gap:.25em}
+.pick b{font:700 1.05em var(--serif);color:var(--el)} .pick span{font-size:.8em;color:var(--mute)} .pick svg{font-size:1.4em;color:var(--el)} .pick svg+svg{color:var(--el2)}
+.pick.sm{padding:.45em .3em;align-items:center;text-align:center;gap:.1em}
+.pick[disabled]{opacity:.4;pointer-events:none}
+.pick.selected{border-color:var(--brass-hi);background:rgba(201,165,92,.12);box-shadow:0 0 .8em rgba(201,165,92,.35)}
+.sheet-foot{display:flex;gap:.6em;justify-content:flex-end}
+.sheet-foot .btn{padding:.5em 1.4em}
+
+/* =========================================================
+   4. 日誌視圖
+   ========================================================= */
+#view-log{padding:1em;gap:.8em}
+.log-hd{display:flex;align-items:center;justify-content:space-between}
+.log-hd h2{font:700 1.5em var(--serif);letter-spacing:.2em;color:var(--brass-hi)}
+.log-hd .btn{padding:.5em 1em}
+#log-list{flex:1;min-height:0;overflow-y:auto;list-style:none;padding:1em 1em 1em 1.6em}
+#log-list li{position:relative;padding:0 0 1em 1.2em;border-left:1px solid var(--line);font-size:1em;line-height:1.5}
+#log-list li::before{content:"";position:absolute;left:-.38em;top:.35em;width:.7em;height:.7em;border-radius:50%;background:var(--pc,var(--brass));box-shadow:0 0 0 .2em var(--slate)}
+#log-list li.round{padding-bottom:.7em;font:700 .9em var(--serif);letter-spacing:.2em;color:var(--brass)}
+#log-list li.round::before{border-radius:.1em;transform:rotate(45deg);background:var(--brass)}
+#log-list time{display:block;font-size:.72em;color:var(--mute);letter-spacing:.08em}
+#log-list li>b{color:var(--pc)} #log-list svg{font-size:1.05em} #log-list .el{color:var(--el)}
+
+/* =========================================================
+   5. 微互動動畫（供引擎以 class 觸發）
+   ========================================================= */
+@keyframes pulse{50%{opacity:.35;transform:scale(.88)}}
+@keyframes bob{50%{transform:translateY(-.15em)}}
+@keyframes twinkle{50%{filter:brightness(1.6) drop-shadow(0 0 .3em var(--el))}}
+@keyframes hit{0%{transform:translate(0)}15%{transform:translate(-.25em,.1em) rotate(-4deg);filter:brightness(3) saturate(0)}35%{transform:translate(.2em,-.1em) rotate(3deg)}55%{transform:translate(-.12em,0)}100%{transform:none;filter:none}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.9) translateY(-.2em);color:#fff;text-shadow:0 0 .5em var(--brass-hi)}100%{transform:scale(1)}}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.35)}100%{transform:rotate(1080deg) scale(1)}}
+.fx-hit{animation:hit .45s ease-out}
+.fx-score{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.fx-roll{animation:roll .7s cubic-bezier(.3,.8,.3,1)}
+/* 矮螢幕（約 9:16，如 375×667、360×640）：壓縮卡牌高度與速查區，確保整頁不滾動 */
+@media (min-aspect-ratio:10/19){
+  .cupnote{white-space:nowrap}
+  #player-hand .card{aspect-ratio:1/1.1}
+  #recruit-board .card{aspect-ratio:1/1}
+  .mkt .scale{display:none}
+  #center{gap:.7em}
+  #cheat{grid-template-columns:minmax(0,1fr);padding:.7em .5em .25em}
+  #counter-ring,.cheat-cap,.war-row .u,.war-row .fxl{display:none}
+  .war-row .fxs.u0{display:inline} .war-row.up .fxs.u0{display:none} .war-row.up .fxs.u2{display:inline}
+  .war-row .fxl.u2,.war-row.up .fxl.u2{display:none}
+  .war-grid{grid-template-columns:1fr 1fr}
+  .cheat-body{gap:.2em;font-size:.72em}
+  .reward,.cupnote{padding-top:.2em}
+  .side-col .lane .chip{font-size:.78em;margin-top:.45em}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     SVG 圖標庫：全部以 <use href="#id"> 調用，顏色跟隨 currentColor
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 屬性 -->
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h10.5a3 3 0 1 0-3-3M3 13h15a3.2 3.2 0 1 1-3.2 3.2M3 17h7.5a2.2 2.2 0 1 1-2.2 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-earth" viewBox="0 0 24 24"><path d="M1.5 20.5 9 6.5l3.6 5.6 2.3-3.2 7.6 11.6z"/><path d="M9 6.5l2.4 3.8-1.7 1.5-1.2-1.4-1.6 1.1z" fill="#fff" opacity=".75"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2c4 5.6 7 8.8 7 12.8a7 7 0 0 1-14 0C5 10.8 8 7.6 12 2z"/><path d="M8.3 14.5a3.8 3.8 0 0 0 3 3.9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12.6 1.8c.9 4 5.6 6 5.6 11.6a6.2 6.2 0 0 1-12.4 0c0-2.2 1-4 2.2-5.2 0 2 .9 3 1.9 3 0-3.8.9-6.6 2.7-9.4z"/><path d="M12 13.2c1.4 1.4 2.2 2.4 2.2 3.8a2.2 2.2 0 0 1-4.4 0c0-1.4.8-2.4 2.2-3.8z" fill="#fff" opacity=".65"/></symbol>
+    <!-- 數值 -->
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm12 0h-1v2.7A2 2 0 0 0 18 8z"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8 13)" opacity=".55"/><rect x="9" y="4" width="11" height="15" rx="2" transform="rotate(8 14 11)"/></symbol>
+    <symbol id="i-chalice" viewBox="0 0 24 24"><path d="M6 10h12c0 3.8-2.4 6.2-5 6.8V20h3v2H8v-2h3v-3.2c-2.6-.6-5-3-5-6.8z"/><path d="M12 1c.7 2 2.8 2.8 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1 .5-1.8 1.1-2.4 0 .9.4 1.3.8 1.3 0-1.6.3-2.7.9-3.9z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M21 3h-3.5L8 12.5l3.5 3.5L21 6.5zM6.5 13.5l-1.4 1.4 1.7 1.7L3 20.4 3.6 21l.6.6 3.8-3.8 1.7 1.7 1.4-1.4z"/></symbol>
+    <symbol id="i-clash" viewBox="0 0 24 24"><path d="M3 3h3l14 14-1.5 1.5-1.5-1.5-2 2-1.4-1.4 2-2L4 4.5zM21 3h-3l-5 5 1.5 1.5L20 4.5zM9.5 12.5 4 18l-1 3 3-1 5.5-5.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></symbol>
+    <symbol id="i-facedown" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 6l4 6-4 6-4-6z" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/><circle cx="12" cy="12" r="1.3" fill="#fff"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="#1c1608"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></symbol>
+    <!-- 抽牌（卡＋加號）／棄牌（卡＋斜線）／任意屬性（四色盤） -->
+    <symbol id="i-draw" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="18" rx="2.5"/><circle cx="17.5" cy="16.5" r="6" fill="#2f9e5b" stroke="#0b0d12" stroke-width="1"/><path d="M17.5 13v7M14 16.5h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-discard" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="18" rx="2.5"/><circle cx="17.5" cy="16.5" r="6" fill="#d0463a" stroke="#0b0d12" stroke-width="1"/><path d="M14 16.5h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-any" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10H12z" fill="#cf8a3a"/><path d="M22 12a10 10 0 0 1-10 10V12z" fill="#4fa8ef"/><path d="M12 22A10 10 0 0 1 2 12h10z" fill="#f0603f"/><path d="M2 12A10 10 0 0 1 12 2v10z" fill="#63d6b4"/><circle cx="12" cy="12" r="10" fill="none" stroke="#f1dca0" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#11141d" stroke="#f1dca0" stroke-width="1.2"/></symbol>
+    <!-- 介面 -->
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a3 3 0 0 1 3 3v2h-3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-1h3V4a1 1 0 0 1 1-1zm2 5v2h6V8zm0 4v2h6v-2z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"/></symbol>
+    <symbol id="i-recruit" viewBox="0 0 24 24"><path d="M5 2h2v20H5zM8 3h11l-3 4 3 4H8z"/></symbol>
+    <symbol id="i-research" viewBox="0 0 24 24"><path d="M9 2h6v2h-1v5l5.5 9.5A2.3 2.3 0 0 1 17.5 22h-11a2.3 2.3 0 0 1-2-3.5L10 9V4H9zm-.4 13h6.8L12 10.2z"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M11 4 3 12l8 8v-5h10V9H11z"/></symbol>
+    <!-- 玩家標記：統一圓形，以座位顏色區分（保留四個 id 方便日後各自換造型） -->
+    <symbol id="pawn-1" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" stroke="#0b0d12" stroke-width="1"/><circle cx="4.6" cy="4.4" r="1.3" fill="#fff" opacity=".6"/></symbol>
+    <symbol id="pawn-2" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" stroke="#0b0d12" stroke-width="1"/><circle cx="4.6" cy="4.4" r="1.3" fill="#fff" opacity=".6"/></symbol>
+    <symbol id="pawn-3" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" stroke="#0b0d12" stroke-width="1"/><circle cx="4.6" cy="4.4" r="1.3" fill="#fff" opacity=".6"/></symbol>
+    <symbol id="pawn-4" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" stroke="#0b0d12" stroke-width="1"/><circle cx="4.6" cy="4.4" r="1.3" fill="#fff" opacity=".6"/></symbol>
+    <!-- 防禦塔：外塔（哨塔）→ 中塔（石塔）→ 內塔（要塞）→ 主堡 -->
+    <symbol id="t-outer" viewBox="0 0 32 40"><path d="M16 3v-2h5l-1.5 1.5L21 4h-4z" opacity=".9"/><path d="M16 4l8 10H8z"/><path d="M11 14h10v19H11z" opacity=".72"/><path d="M11 14h10v2.5H11z" opacity=".5" fill="#000"/><rect x="14.5" y="19" width="3" height="5.5" rx="1.5" fill="#0b0d12"/><path d="M9 33h14l2 5H7z" opacity=".55"/></symbol>
+    <symbol id="t-mid" viewBox="0 0 32 40"><path d="M6 6h4v3h4V6h4v3h4V6h4v9H6z"/><path d="M8 15h16l1.5 19h-19z" opacity=".74"/><path d="M8 15h16v2.5H8z" fill="#000" opacity=".45"/><rect x="14" y="20" width="4" height="6.5" rx="2" fill="#0b0d12"/><path d="M10 29h3v1.5h-3zM19 23h3v1.5h-3z" fill="#000" opacity=".3"/><path d="M4 34h24v4H4z" opacity=".55"/></symbol>
+    <symbol id="t-inner" viewBox="0 0 32 40"><path d="M11 2h3v2h4V2h3v8H11z"/><rect x="15" y="5.5" width="2" height="3" rx="1" fill="#0b0d12"/><path d="M3 11h4v3h4v-3h10v3h4v-3h4v9H3z"/><path d="M5 20h22l1.5 14h-25z" opacity=".76"/><path d="M5 20h22v2.5H5z" fill="#000" opacity=".45"/><path d="M1 24l4-3v13H1zM31 24l-4-3v13h4z" opacity=".95"/><path d="M12.5 34v-6.5a3.5 3.5 0 0 1 7 0V34z" fill="#0b0d12"/><path d="M0 34h32v4H0z" opacity=".55"/></symbol>
+    <symbol id="t-keep" viewBox="0 0 40 40"><path d="M20 4V0h6l-2 2 2 2z"/><path d="M20 3l6 6H14z"/><path d="M15 9h10v11H15z" opacity=".88"/><rect x="18.7" y="12" width="2.6" height="4.5" rx="1.3" fill="#0b0d12"/><path d="M3 12h3v2h3v-2h3v7H3zM28 12h3v2h3v-2h3v7h-9z"/><path d="M4 19h7v15H4zM29 19h7v15h-7z" opacity=".82"/><path d="M11 20h18v14H11z" opacity=".66"/><path d="M11 20h18v2.5H11z" fill="#000" opacity=".4"/><path d="M15.5 34v-6.5a4.5 4.5 0 0 1 9 0V34z" fill="#0b0d12"/><path d="M1 34h38v4H1z" opacity=".5"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+<!-- =========================================================
+     視圖 1：主頁
+     ========================================================= -->
+<section class="view active" id="view-home">
+  <svg class="home-emblem" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a55c" stroke-width=".6"/>
+    <circle cx="32" cy="32" r="22" fill="none" stroke="#6f5827" stroke-width="1.4" stroke-dasharray="1 2.2"/>
+    <path d="M32 6v52M6 32h52" stroke="#6f5827" stroke-width=".5"/>
+    <use href="#i-wind" x="25" y="3" width="14" height="14" style="color:var(--wind)"/>
+    <use href="#i-earth" x="47" y="25" width="14" height="14" style="color:var(--earth)"/>
+    <use href="#i-water" x="25" y="47" width="14" height="14" style="color:var(--water)"/>
+    <use href="#i-fire" x="3" y="25" width="14" height="14" style="color:var(--fire)"/>
+    <use href="#t-keep" x="22" y="21" width="20" height="20" style="color:#f1dca0"/>
+  </svg>
+  <div>
+    <h1 class="home-title">元素爭霸</h1>
+    <p class="home-sub">四人策略戰棋</p>
+  </div>
+  <button class="btn" id="btn-start" data-view="view-game">開始遊戲</button>
+
+  <details class="rules panel">
+    <summary>規則速查</summary>
+    <ul>
+      <li><b>勝利</b>：總分（每個火盃 +4）先達 50 分。分數同時是貨幣，最低 0。</li>
+      <li><b>相剋</b>：風 ➔ 地 ➔ 水 ➔ 火 ➔ 風。</li>
+      <li><b>開局</b>：隨機決定 1P，順時針（下➔左➔上➔右）排順位；依序從招募區拿 2 張，起始分數 3／4／5／6。</li>
+      <li><b>防禦塔</b>：外塔 盾0 血10（+5 分）、中塔 盾1 血12（+12 分）、內塔 盾2 血15（+15 分），摧毀各抽 1 牌。</li>
+      <li><b>① 開戰階段</b>：對面無駐軍，每支軍隊補 1 片；克制對面任一軍隊，盲抽 1 張暗牌。每支軍隊棄 1 片攻擊最外側的塔，傷害 = 武力 − 盾，溢出往內灌。</li>
+      <li><b>② 貿易階段</b>：買或賣 1 次。買：付現價得 1 張，價 +1；賣：棄 1 張得現價，價 −1（價格 1～10）。</li>
+      <li><b>③ 行動階段</b>（三選一）：
+        招募——招募區拿 2 張；
+        開戰——棄 3 張同色放到左線或右線（風 2⚔×6、地 3⚔×3、水 4⚔×2、火 6⚔×1）並發動戰爭效果；
+        研發——棄 2 張研發屬性＋2 張任意，擲骰 1–2／3–4／5–6 前進 1／2／3 格。</li>
+      <li><b>戰爭效果</b>：風——最低分者棄 1 張手牌；地——開戰對象 −3 分；水——免費生成 1 張任意屬性並賣出；火——抽 1 張牌。</li>
+      <li><b>研發效果</b>：在戰場點研發區的 2★／4★／6★／8★ 格查看，效果向下累積。</li>
+      <li><b>圖示</b>：<svg class="ic xc"><use href="#i-draw"/></svg> 抽牌、<svg class="ic xc"><use href="#i-discard"/></svg> 棄牌、<svg class="ic"><use href="#i-any"/></svg> 任意屬性、<svg class="ic"><use href="#i-cards"/></svg> 手牌／拿牌、<svg class="ic"><use href="#i-trophy"/></svg> 分數、<svg class="ic"><use href="#i-chalice"/></svg> 火盃、<svg class="ic"><use href="#i-sword"/></svg> 武力片。</li>
+      <li><b>牌庫</b>：四屬性各 15 張共 60 張，抽完重洗棄牌堆；手牌上限 8 張。</li>
+    </ul>
+    <!-- 樣板預覽工具：正式版可整段刪除 -->
+    <div class="dev-tools">
+      <button class="btn ghost" data-view="view-game" data-sheet="war">預覽：開戰確認</button>
+      <button class="btn ghost" data-view="view-game" data-sheet="fork">預覽：研發岔路</button>
+      <button class="btn ghost" data-view="view-game" data-sheet="discard">預覽：棄牌</button>
+      <button class="btn ghost" data-view="view-game" data-sheet="choose">預覽：多選一</button>
+      <button class="btn ghost" data-view="view-log">預覽：日誌</button>
+    </div>
+  </details>
+</section>
+
+<!-- =========================================================
+     視圖 2：遊戲主視圖
+     ========================================================= -->
+<section class="view" id="view-game" data-phase="action" data-focus="action">
+
+  <!-- [1] 頂部導航列：順位固定 1P→2P→3P→4P，.now 標示目前行動者；棋子形狀與顏色綁座位（c-bottom / c-left / c-top / c-right） -->
+  <header id="top-bar">
+    <button class="icon-btn" data-view="view-home" aria-label="回主頁"><svg class="ic"><use href="#i-home"/></svg></button>
+    <span class="round">第 <b id="round-num">6</b> 回合</span>
+    <div class="strip" id="turn-order">
+      <span class="lbl">順位</span>
+      <span class="ord c-top" data-seat="top"><svg class="ic"><use href="#pawn-3"/></svg>1P</span><span class="sep">›</span>
+      <span class="ord c-right" data-seat="right"><svg class="ic"><use href="#pawn-4"/></svg>2P</span><span class="sep">›</span>
+      <span class="ord c-bottom now" data-seat="bottom"><svg class="ic"><use href="#pawn-1"/></svg>3P</span><span class="sep">›</span>
+      <span class="ord c-left" data-seat="left"><svg class="ic"><use href="#pawn-2"/></svg>4P</span>
+    </div>
+    <div class="strip" id="rank-strip" title="總分含火盃，先達 50 分獲勝">
+      <svg class="ic" style="color:var(--brass-hi)"><use href="#i-trophy"/></svg><span class="lbl">/50</span>
+      <span class="ord c-bottom" data-seat="bottom"><svg class="ic"><use href="#pawn-1"/></svg><b>24</b></span>
+      <span class="ord c-top" data-seat="top"><svg class="ic"><use href="#pawn-3"/></svg><b>21</b></span>
+      <span class="ord c-left" data-seat="left"><svg class="ic"><use href="#pawn-2"/></svg><b>17</b></span>
+      <span class="ord c-right" data-seat="right"><svg class="ic"><use href="#pawn-4"/></svg><b>15</b></span>
+    </div>
+    <button class="icon-btn" data-view="view-log" aria-label="日誌"><svg class="ic"><use href="#i-scroll"/></svg></button>
+  </header>
+
+  <!-- [2] 上排：左上戰線格｜對面座位｜右上戰線格 -->
+  <div class="row-h" id="row-top">
+    <div class="lane" id="lane-tl" data-lane="tl">
+      <span class="vs"><svg class="ic"><use href="#i-clash"/></svg></span>
+      <div class="side c-left" data-seat="left"><span class="own"><svg class="ic"><use href="#pawn-2"/></svg>4P</span><div class="chip el-earth" data-el="earth" data-val="3" data-count="2"><svg class="ic el"><use href="#i-earth"/></svg><b>3</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×2</i><span class="blind" title="克制盲抽暗牌"><svg class="ic"><use href="#i-facedown"/></svg></span></div></div>
+      <div class="side c-top" data-seat="top"><span class="own"><svg class="ic"><use href="#pawn-3"/></svg>1P</span><div class="chip el-water" data-el="water" data-val="4" data-count="1"><svg class="ic el"><use href="#i-water"/></svg><b>4</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×1</i></div></div>
+    </div>
+    <section class="seat seat-h c-top" id="seat-top" data-seat="top">
+      <div class="seat-hd">
+        <span class="ptag"><svg class="ic"><use href="#pawn-3"/></svg>1P</span>
+        <span class="stat score" title="總分（含火盃 +4）"><svg class="ic"><use href="#i-trophy"/></svg><b>21</b></span>
+        <span class="stat cards"><svg class="ic"><use href="#i-cards"/></svg><b>5</b></span>
+        <span class="stat cup"><svg class="ic"><use href="#i-chalice"/></svg><b>0</b></span>
+      </div>
+      <div class="towers">
+        <div class="tower outer" data-flank="l" data-tier="outer" style="--v:60"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">6</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="l" data-tier="mid" style="--v:100"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">12</em></span><span class="hp"><i></i></span></div>
+        <div class="tower inner" data-flank="l" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower keep" data-tier="keep"><svg class="ic ti"><use href="#t-keep"/></svg><span class="tm"><em class="hpn">主堡</em></span><span class="keep-army" data-lane="keep"></span></div>
+        <div class="tower inner" data-flank="r" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="r" data-tier="mid" style="--v:42"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">5</em></span><span class="hp"><i></i></span></div>
+        <div class="tower outer destroyed" data-flank="r" data-tier="outer" style="--v:0"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">0</em></span><span class="hp"><i></i></span></div>
+      </div>
+    </section>
+    <div class="lane" id="lane-tr" data-lane="tr">
+      <span class="vs"><svg class="ic"><use href="#i-clash"/></svg></span>
+      <div class="side c-top" data-seat="top"><span class="own"><svg class="ic"><use href="#pawn-3"/></svg>1P</span><span class="none">無駐軍</span></div>
+      <div class="side c-right" data-seat="right"><span class="own"><svg class="ic"><use href="#pawn-4"/></svg>2P</span><div class="chip el-wind" data-el="wind" data-val="2" data-count="5"><svg class="ic el"><use href="#i-wind"/></svg><b>2</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×5</i></div><div class="chip el-fire" data-el="fire" data-val="6" data-count="1"><svg class="ic el"><use href="#i-fire"/></svg><b>6</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×1</i></div><div class="chip el-earth" data-el="earth" data-val="3" data-count="2"><svg class="ic el"><use href="#i-earth"/></svg><b>3</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×2</i></div></div>
+    </div>
+  </div>
+
+  <!-- [3] 研發區域（全寬）。.ms.mine＝主玩家已解鎖的效果；.tc.here＝主玩家標記所在格；.ms 的 data-effect 存完整效果文字供引擎／日誌使用
+       #tech-board.targeting 時可點主軌列選擇要推進的軌道 -->
+  <section class="panel" id="tech-board">
+    <span class="plaque">研發</span>
+    <span class="tech-cost" title="研發所需資源與擲骰前進格數"><svg class="ic xc"><use href="#i-discard"/></svg>4＝2 研發屬性＋2<svg class="ic"><use href="#i-any"/></svg> ➔ 擲<svg class="ic"><use href="#i-dice"/></svg> <b>1–2</b> +1★ · <b>3–4</b> +2★ · <b>5–6</b> +3★</span>
+    <div class="trow thead">
+      <span>0<small>起始</small></span><span>1★</span><span class="mk">2★<small>基礎</small></span><span>3★</span><span class="mk">4★<small>進階</small></span>
+      <span>5★</span><span class="mk">6★<small>混線</small></span><span>7★</span><span class="mk">8★<small>專線</small></span>
+    </div>
+      <div class="trow main el-wind" data-track="wind" data-name="風">
+        <div class="tc start" data-step="0"><span class="tl"><svg class="ic"><use href="#i-wind"/></svg></span><span class="pawns"><svg class="pw c-right" data-seat="right"><use href="#pawn-4"/></svg></span></div>
+        <div class="tc" data-step="1"><span class="pawns"><svg class="pw c-left" data-seat="left"><use href="#pawn-2"/></svg></span></div>
+        <button class="tc ms basic mine" data-step="2" data-tier="basic" data-title="風 · 2★ 基礎" data-effect="風「戰爭效果」改為：隨機棄除開戰對象 1 張手牌。"><span class="fx">開戰對象<br><svg class="ic xc"><use href="#i-discard"/></svg>1</span></button>
+        <div class="tc here" data-step="3"><span class="pawns"><svg class="pw c-bottom" data-seat="bottom"><use href="#pawn-1"/></svg></span></div>
+        <button class="tc ms adv" data-step="4" data-tier="adv" data-title="風 · 4★ 進階" data-effect="四系戰爭每回跑分完，額外再跑分（再棄 1 片武力片攻擊）一次。執行風行動後，返還 1 張風入手。（X行動包含【開戰】與【研發】）"><span class="fx">每回再跑分1次<br>行動後返1<svg class="ic ew"><use href="#i-wind"/></svg></span><span class="pawns"><svg class="pw c-top" data-seat="top"><use href="#pawn-3"/></svg></span></button>
+        <div class="tc" data-step="5"></div>
+        <div class="tc" data-step="6"></div>
+        <div class="tc" data-step="7"></div>
+        <button class="tc ms final" data-step="8" data-tier="final" data-title="風 · 8★ 專線" data-effect="發動開戰時，可把軍隊放在自家主堡區；開戰階段不攻擊防禦塔，改為將移除的武力片數值換成等值分數（不觸發無人防守與克制）。"><span class="fx">可駐軍主堡<br><svg class="ic xs"><use href="#i-sword"/></svg>直接換<svg class="ic xt"><use href="#i-trophy"/></svg></span></button>
+      </div>
+      <div class="trow mix el-mix-we" data-track="wind-earth">
+        <span></span><span></span><span></span><span></span>
+        <span class="tc forkc"><svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 40 70 50 100 50" stroke="var(--wind)"/><path d="M50 100C50 60 70 50 100 50" stroke="var(--earth)"/></svg></span>
+        <button class="tc ms mixend" data-tier="mix" data-title="風地 · 6★ 混線" data-effect="每回合開始時，自由選擇獲得 1 張風或 1 張地。每個武力片結算時額外 +2 分。混線終點，不可再推進。"><span class="fx">每回合得<svg class="ic ew"><use href="#i-wind"/></svg>或<svg class="ic ee"><use href="#i-earth"/></svg><br>每<svg class="ic xs"><use href="#i-sword"/></svg> +2<svg class="ic xt"><use href="#i-trophy"/></svg></span><span class="pawns s5" data-step="5"><svg class="pw c-bottom" data-seat="bottom"><use href="#pawn-1"/></svg></span><span class="pawns s6" data-step="6"></span></button>
+        <span class="tl"><svg class="ic"><use href="#i-wind"/></svg><svg class="ic"><use href="#i-earth"/></svg></span><span></span>
+      </div>
+      <div class="trow main el-earth" data-track="earth" data-name="地">
+        <div class="tc start" data-step="0"><span class="tl"><svg class="ic"><use href="#i-earth"/></svg></span></div>
+        <div class="tc" data-step="1"><span class="pawns"><svg class="pw c-right" data-seat="right"><use href="#pawn-4"/></svg></span></div>
+        <button class="tc ms basic mine" data-step="2" data-tier="basic" data-title="地 · 2★ 基礎" data-effect="地「戰爭效果」改為：扣除指定對象（全場任一玩家）4 分，不會加到自己身上。"><span class="fx">指定任一人<br>−4<svg class="ic xt"><use href="#i-trophy"/></svg></span><span class="pawns"><svg class="pw c-left" data-seat="left"><use href="#pawn-2"/></svg><svg class="pw c-top" data-seat="top"><use href="#pawn-3"/></svg></span></button>
+        <div class="tc" data-step="3"></div>
+        <button class="tc ms adv mine" data-step="4" data-tier="adv" data-title="地 · 4★ 進階" data-effect="執行研發時，擲骰數字 +1。執行地行動後，返還 1 張地入手。（X行動包含【開戰】與【研發】）"><span class="fx">研發<svg class="ic xd"><use href="#i-dice"/></svg>+1<br>行動後返1<svg class="ic ee"><use href="#i-earth"/></svg></span></button>
+        <div class="tc" data-step="5"></div>
+        <div class="tc" data-step="6"></div>
+        <div class="tc" data-step="7"></div>
+        <button class="tc ms final" data-step="8" data-tier="final" data-title="地 · 8★ 專線" data-effect="每回合開始時，指定左鄰或右鄰一座最前線存活防禦塔直接 −5 HP（無視防禦，打爆一樣拿摧毀獎勵）。"><span class="fx">每回合鄰敵<br>前線塔 −5<svg class="ic xh"><use href="#i-heart"/></svg></span></button>
+      </div>
+      <div class="trow main el-water" data-track="water" data-name="水">
+        <div class="tc start" data-step="0"><span class="tl"><svg class="ic"><use href="#i-water"/></svg></span><span class="pawns"><svg class="pw c-left" data-seat="left"><use href="#pawn-2"/></svg></span></div>
+        <div class="tc" data-step="1"></div>
+        <button class="tc ms basic mine" data-step="2" data-tier="basic" data-title="水 · 2★ 基礎" data-effect="執行研發與開戰時，手牌中的水視為萬能色（可替代任意屬性）。"><span class="fx">開戰研發時<br><svg class="ic ea"><use href="#i-water"/></svg>＝<svg class="ic"><use href="#i-any"/></svg></span><span class="pawns"><svg class="pw c-right" data-seat="right"><use href="#pawn-4"/></svg></span></button>
+        <div class="tc" data-step="3"></div>
+        <button class="tc ms adv mine" data-step="4" data-tier="adv" data-title="水 · 4★ 進階" data-effect="執行研發後，抽 1 張牌。執行水行動後，返還 1 張水入手。（X行動包含【開戰】與【研發】）"><span class="fx">研發後<svg class="ic xc"><use href="#i-draw"/></svg>1<br>行動後返1<svg class="ic ea"><use href="#i-water"/></svg></span></button>
+        <div class="tc" data-step="5"><span class="pawns"><svg class="pw c-top" data-seat="top"><use href="#pawn-3"/></svg></span></div>
+        <div class="tc" data-step="6"></div>
+        <div class="tc" data-step="7"></div>
+        <button class="tc ms final mine here" data-step="8" data-tier="final" data-title="水 · 8★ 專線" data-effect="每回合開始時獲得 2 張水；貿易階段可拿 1 張水作為任意屬性資源「額外賣出」1 次（該屬性價格 −1 並拿分）。"><span class="fx">每回合 +2<svg class="ic ea"><use href="#i-water"/></svg><br>可額外賣1次</span><span class="pawns"><svg class="pw c-bottom" data-seat="bottom"><use href="#pawn-1"/></svg></span></button>
+      </div>
+      <div class="trow mix el-mix-wf" data-track="water-fire">
+        <span></span><span></span><span></span><span></span>
+        <span class="tc forkc"><svg class="fork" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0C50 40 70 50 100 50" stroke="var(--water)"/><path d="M50 100C50 60 70 50 100 50" stroke="var(--fire)"/></svg></span>
+        <button class="tc ms mixend" data-tier="mix" data-title="水火 · 6★ 混線" data-effect="每回合開始時，自由選擇獲得 1 張水或 1 張火。招募時改為從招募區拿 3 張牌。混線終點，不可再推進。"><span class="fx">每回合得<svg class="ic ea"><use href="#i-water"/></svg>或<svg class="ic ef"><use href="#i-fire"/></svg><br>招募改拿3<svg class="ic xc"><use href="#i-cards"/></svg></span><span class="pawns s5" data-step="5"></span><span class="pawns s6" data-step="6"><svg class="pw c-left" data-seat="left"><use href="#pawn-2"/></svg></span></button>
+        <span class="tl"><svg class="ic"><use href="#i-water"/></svg><svg class="ic"><use href="#i-fire"/></svg></span><span></span>
+      </div>
+      <div class="trow main el-fire" data-track="fire" data-name="火">
+        <div class="tc start" data-step="0"><span class="tl"><svg class="ic"><use href="#i-fire"/></svg></span></div>
+        <div class="tc" data-step="1"><span class="pawns"><svg class="pw c-top" data-seat="top"><use href="#pawn-3"/></svg></span></div>
+        <button class="tc ms basic mine here" data-step="2" data-tier="basic" data-title="火 · 2★ 基礎" data-effect="火「戰爭效果」改為：直接拿取招募區 1 張牌（拿完補牌）。"><span class="fx">戰爭效果改拿<br>招募區1<svg class="ic xc"><use href="#i-cards"/></svg></span><span class="pawns"><svg class="pw c-bottom" data-seat="bottom"><use href="#pawn-1"/></svg></span></button>
+        <div class="tc" data-step="3"><span class="pawns"><svg class="pw c-right" data-seat="right"><use href="#pawn-4"/></svg></span></div>
+        <button class="tc ms adv" data-step="4" data-tier="adv" data-title="火 · 4★ 進階" data-effect="往後每新解鎖任一軌道的 2★ 基礎技能，就獲得 1 份火盃（每份 +4 分；跑分時最多消耗 1 份讓 1 片武力片 ×2）。執行火行動後，返還 1 張火入手。（X行動包含【開戰】與【研發】）"><span class="fx">新解2★得<svg class="ic xp"><use href="#i-chalice"/></svg><br>行動後返1<svg class="ic ef"><use href="#i-fire"/></svg></span></button>
+        <div class="tc" data-step="5"></div>
+        <div class="tc" data-step="6"></div>
+        <div class="tc" data-step="7"></div>
+        <button class="tc ms final" data-step="8" data-tier="final" data-title="火 · 8★ 專線" data-effect="每回合執行完行動階段後，可以再執行一次行動階段。"><span class="fx">每回合可<br>行動2次</span></button>
+      </div>
+  </section>
+
+  <!-- [4] 下半部：左欄（左鄰座位＋左下戰線格）｜中欄（貿易・招募・戰鬥速查／主玩家座位）｜右欄（右鄰座位＋右下戰線格） -->
+  <div id="lower">
+    <div class="side-col" id="col-left">
+      <section class="seat seat-side c-left" id="seat-left" data-seat="left">
+        <div class="seat-hd">
+          <span class="ptag"><svg class="ic"><use href="#pawn-2"/></svg>4P</span>
+          <span class="stat cup"><svg class="ic"><use href="#i-chalice"/></svg><b>2</b></span>
+          <span class="stat score" title="總分（含火盃 +4）"><svg class="ic"><use href="#i-trophy"/></svg><b>17</b></span>
+          <span class="stat cards"><svg class="ic"><use href="#i-cards"/></svg><b>6</b></span>
+        </div>
+        <div class="tower outer" data-flank="top" data-tier="outer" style="--v:100"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">10</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="top" data-tier="mid" style="--v:100"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">12</em></span><span class="hp"><i></i></span></div>
+        <div class="tower inner" data-flank="top" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower keep" data-tier="keep"><svg class="ic ti"><use href="#t-keep"/></svg><span class="tm"><em class="hpn">主堡</em></span><span class="keep-army" data-lane="keep"></span></div>
+        <div class="tower inner" data-flank="bottom" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="bottom" data-tier="mid" style="--v:75"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">9</em></span><span class="hp"><i></i></span></div>
+        <div class="tower outer" data-flank="bottom" data-tier="outer" style="--v:30"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">3</em></span><span class="hp"><i></i></span></div>
+      </section>
+      <div class="lane" id="lane-bl" data-lane="bl">
+        <span class="vs"><svg class="ic"><use href="#i-clash"/></svg></span>
+        <div class="side c-left" data-seat="left"><span class="own"><svg class="ic"><use href="#pawn-2"/></svg>4P</span><div class="chip el-fire" data-el="fire" data-val="6" data-count="1"><svg class="ic el"><use href="#i-fire"/></svg><b>6</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×1</i></div></div>
+        <div class="side c-bottom" data-seat="bottom"><span class="own"><svg class="ic"><use href="#pawn-1"/></svg>3P</span><div class="chip el-water" data-el="water" data-val="4" data-count="2"><svg class="ic el"><use href="#i-water"/></svg><b>4</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×2</i><span class="blind" title="克制盲抽暗牌"><svg class="ic"><use href="#i-facedown"/></svg></span></div></div>
+      </div>
+    </div>
+
+    <div id="center">
+      <!-- 貿易區域：--p 為價格 1~10。.used＝本回合一般買賣已用；.has-extra＝可用水專線額外賣出；.extra-mode＝正在額外賣出 -->
+      <section class="panel has-extra" id="trade-board">
+        <span class="plaque">貿易</span>
+        <button class="tag-btn" id="btn-extra-sell" data-act="extra-sell"><svg class="ic"><use href="#i-water"/></svg>額外賣出 ×1</button>
+        <div class="mkt el-wind" data-el="wind" style="--p:3">
+          <span class="mkt-el"><svg class="ic"><use href="#i-wind"/></svg>風</span><b class="price">3</b>
+          <span class="scale"><i></i></span>
+          <span class="mkt-btns"><button class="btn-buy" data-act="buy" data-el="wind">買</button><button class="btn-sell" data-act="sell" data-el="wind">賣</button></span>
+        </div>
+        <div class="mkt el-earth" data-el="earth" style="--p:5">
+          <span class="mkt-el"><svg class="ic"><use href="#i-earth"/></svg>地</span><b class="price">5</b>
+          <span class="scale"><i></i></span>
+          <span class="mkt-btns"><button class="btn-buy" data-act="buy" data-el="earth">買</button><button class="btn-sell" data-act="sell" data-el="earth">賣</button></span>
+        </div>
+        <div class="mkt el-water" data-el="water" style="--p:1">
+          <span class="mkt-el"><svg class="ic"><use href="#i-water"/></svg>水</span><b class="price">1</b>
+          <span class="scale"><i></i></span>
+          <span class="mkt-btns"><button class="btn-buy" data-act="buy" data-el="water">買</button><button class="btn-sell" data-act="sell" data-el="water">賣</button></span>
+        </div>
+        <div class="mkt el-fire" data-el="fire" style="--p:9">
+          <span class="mkt-el"><svg class="ic"><use href="#i-fire"/></svg>火</span><b class="price">9</b>
+          <span class="scale"><i></i></span>
+          <span class="mkt-btns"><button class="btn-buy" data-act="buy" data-el="fire">買</button><button class="btn-sell" data-act="sell" data-el="fire">賣</button></span>
+        </div>
+      </section>
+
+      <!-- 招募區域：data-max＝本次可拿張數（招募 2、水火混線 3、開局輪抽 2） -->
+      <section class="panel" id="recruit-board" data-max="2">
+        <span class="plaque">招募</span>
+        <button class="tag-btn brass" id="recruit-confirm" data-act="recruit" disabled>拿取 <b id="recruit-count">0</b>/2</button>
+        <button class="card el-fire" data-el="fire" data-slot="0"><svg class="ic"><use href="#i-fire"/></svg><span class="cn">火</span></button>
+        <button class="card el-wind" data-el="wind" data-slot="1"><svg class="ic"><use href="#i-wind"/></svg><span class="cn">風</span></button>
+        <button class="card el-water" data-el="water" data-slot="2"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+        <button class="card el-earth" data-el="earth" data-slot="3"><svg class="ic"><use href="#i-earth"/></svg><span class="cn">地</span></button>
+        <button class="card el-wind" data-el="wind" data-slot="4"><svg class="ic"><use href="#i-wind"/></svg><span class="cn">風</span></button>
+        <div class="deck" title="各屬性 15 張，共 60 張；抽完將棄牌堆重洗">
+          <svg class="ic"><use href="#i-facedown"/></svg>
+          <span>牌庫 <b id="deck-count">31</b></span><span>棄牌 <b id="discard-count">5</b></span>
+        </div>
+      </section>
+
+      <!-- 戰鬥速查：相剋環＋開戰成本＋戰爭效果＋摧毀獎勵＋火盃。.war-row.up＝主玩家已解鎖該屬性 2★，改顯示新戰爭效果（.u2） -->
+      <section class="panel" id="cheat">
+        <span class="plaque">戰鬥速查</span>
+        <div id="counter-ring" title="風剋地、地剋水、水剋火、火剋風">
+          <svg viewBox="0 0 64 64">
+            <defs><marker id="arr" viewBox="0 0 6 6" refX="4" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 6 3 0 6z" fill="#f1dca0"/></marker></defs>
+            <g fill="none" stroke="#f1dca0" stroke-width="1.6" marker-end="url(#arr)">
+              <path id="arc" d="M43.3 13.1A22 22 0 0 1 50.9 20.7"/>
+              <use href="#arc" transform="rotate(90 32 32)"/><use href="#arc" transform="rotate(180 32 32)"/><use href="#arc" transform="rotate(270 32 32)"/>
+            </g>
+            <g fill="#11141d" stroke-width="1.2">
+              <circle cx="32" cy="10" r="8.5" stroke="var(--wind)"/><circle cx="54" cy="32" r="8.5" stroke="var(--earth)"/>
+              <circle cx="32" cy="54" r="8.5" stroke="var(--water)"/><circle cx="10" cy="32" r="8.5" stroke="var(--fire)"/>
+            </g>
+            <use href="#i-wind" x="26.5" y="4.5" width="11" height="11" style="color:var(--wind)"/>
+            <use href="#i-earth" x="48.5" y="26.5" width="11" height="11" style="color:var(--earth)"/>
+            <use href="#i-water" x="26.5" y="48.5" width="11" height="11" style="color:var(--water)"/>
+            <use href="#i-fire" x="4.5" y="26.5" width="11" height="11" style="color:var(--fire)"/>
+            <text x="32" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#c9a55c" font-family="serif">剋</text>
+          </svg>
+        </div>
+        <div class="cheat-body">
+          <span class="cheat-cap"><svg class="ic xc"><use href="#i-discard"/></svg>3 同色 ➔ 武力×回合｜效果（<em>金色</em>＝已解鎖 2★）</span>
+          <div class="war-grid">
+            <span class="war-row el-wind up" data-el="wind"><svg class="ic"><use href="#i-wind"/></svg><b>2</b><svg class="ic sw"><use href="#i-sword"/></svg>×6<i class="u">回合</i><span class="fxl u0">全場最低分者自選 <svg class="ic xc"><use href="#i-discard"/></svg>1</span><span class="fxs u0">最低分<svg class="ic xc"><use href="#i-discard"/></svg>1</span><span class="fxl u2">開戰對象隨機 <svg class="ic xc"><use href="#i-discard"/></svg>1</span><span class="fxs u2">對象<svg class="ic xc"><use href="#i-discard"/></svg>1</span></span>
+            <span class="war-row el-earth up" data-el="earth"><svg class="ic"><use href="#i-earth"/></svg><b>3</b><svg class="ic sw"><use href="#i-sword"/></svg>×3<i class="u">回合</i><span class="fxl u0">開戰對象 −3<svg class="ic tr"><use href="#i-trophy"/></svg></span><span class="fxs u0">對象−3<svg class="ic tr"><use href="#i-trophy"/></svg></span><span class="fxl u2">指定任一玩家 −4<svg class="ic tr"><use href="#i-trophy"/></svg></span><span class="fxs u2">任一人−4<svg class="ic tr"><use href="#i-trophy"/></svg></span></span>
+            <span class="war-row el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><b>4</b><svg class="ic sw"><use href="#i-sword"/></svg>×2<i class="u">回合</i><span class="fxl u0">免費生成 1<svg class="ic"><use href="#i-any"/></svg> 並賣出</span><span class="fxs u0">免費賣1<svg class="ic"><use href="#i-any"/></svg></span></span>
+            <span class="war-row el-fire up" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><b>6</b><svg class="ic sw"><use href="#i-sword"/></svg>×1<i class="u">回合</i><span class="fxl u0">自己 <svg class="ic xc"><use href="#i-draw"/></svg>1</span><span class="fxs u0"><svg class="ic xc"><use href="#i-draw"/></svg>1</span><span class="fxl u2">拿招募區 1<svg class="ic xc"><use href="#i-cards"/></svg></span><span class="fxs u2">招募區1<svg class="ic xc"><use href="#i-cards"/></svg></span></span>
+          </div>
+          <div class="reward"><span>摧毀</span><span>外塔 <b>+5</b><svg class="ic tr"><use href="#i-trophy"/></svg></span><span>中塔 <b>+12</b><svg class="ic tr"><use href="#i-trophy"/></svg></span><span>內塔 <b>+15</b><svg class="ic tr"><use href="#i-trophy"/></svg></span><span>＋<svg class="ic xc"><use href="#i-draw"/></svg>1</span></div>
+          <div class="cupnote"><svg class="ic"><use href="#i-chalice"/></svg><span>火盃：每份 <b>+4</b><svg class="ic tr"><use href="#i-trophy"/></svg>；跑分時可耗 1 份使 1 片武力 <b>×2</b></span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="seat seat-h c-bottom active-turn" id="seat-bottom" data-seat="bottom">
+      <div class="seat-hd">
+        <span class="ptag"><svg class="ic"><use href="#pawn-1"/></svg>3P 你</span>
+        <span class="stat score" title="總分（含火盃 +4）"><svg class="ic"><use href="#i-trophy"/></svg><b>24</b></span>
+        <span class="stat cards"><svg class="ic"><use href="#i-cards"/></svg><b>7</b></span>
+        <span class="stat cup"><svg class="ic"><use href="#i-chalice"/></svg><b>0</b></span>
+      </div>
+      <div class="towers">
+        <div class="tower outer" data-flank="l" data-tier="outer" style="--v:70"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">7</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="l" data-tier="mid" style="--v:100"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">12</em></span><span class="hp"><i></i></span></div>
+        <div class="tower inner" data-flank="l" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower keep" data-tier="keep"><svg class="ic ti"><use href="#t-keep"/></svg><span class="tm"><em class="hpn">主堡</em></span><span class="keep-army" data-lane="keep"></span></div>
+        <div class="tower inner" data-flank="r" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="r" data-tier="mid" style="--v:50"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">6</em></span><span class="hp"><i></i></span></div>
+        <div class="tower outer destroyed" data-flank="r" data-tier="outer" style="--v:0"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">0</em></span><span class="hp"><i></i></span></div>
+      </div>
+    </section>
+
+    <div class="side-col" id="col-right">
+      <section class="seat seat-side c-right" id="seat-right" data-seat="right">
+        <div class="seat-hd">
+          <span class="ptag"><svg class="ic"><use href="#pawn-4"/></svg>2P</span>
+          <span class="stat cup"><svg class="ic"><use href="#i-chalice"/></svg><b>0</b></span>
+          <span class="stat score" title="總分（含火盃 +4）"><svg class="ic"><use href="#i-trophy"/></svg><b>15</b></span>
+          <span class="stat cards"><svg class="ic"><use href="#i-cards"/></svg><b>4</b></span>
+        </div>
+        <div class="tower outer" data-flank="top" data-tier="outer" style="--v:80"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">8</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="top" data-tier="mid" style="--v:100"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">12</em></span><span class="hp"><i></i></span></div>
+        <div class="tower inner" data-flank="top" data-tier="inner" style="--v:100"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">15</em></span><span class="hp"><i></i></span></div>
+        <div class="tower keep" data-tier="keep"><svg class="ic ti"><use href="#t-keep"/></svg><span class="tm"><em class="hpn">主堡</em></span><span class="keep-army" data-lane="keep"></span></div>
+        <div class="tower inner" data-flank="bottom" data-tier="inner" style="--v:87"><svg class="ic ti"><use href="#t-inner"/></svg><span class="tm"><b class="sh">2</b><em class="hpn">13</em></span><span class="hp"><i></i></span></div>
+        <div class="tower mid" data-flank="bottom" data-tier="mid" style="--v:17"><svg class="ic ti"><use href="#t-mid"/></svg><span class="tm"><b class="sh">1</b><em class="hpn">2</em></span><span class="hp"><i></i></span></div>
+        <div class="tower outer destroyed" data-flank="bottom" data-tier="outer" style="--v:0"><svg class="ic ti"><use href="#t-outer"/></svg><span class="tm"><b class="sh">0</b><em class="hpn">0</em></span><span class="hp"><i></i></span></div>
+      </section>
+      <div class="lane" id="lane-br" data-lane="br">
+        <span class="vs"><svg class="ic"><use href="#i-clash"/></svg></span>
+        <div class="side c-bottom" data-seat="bottom"><span class="own"><svg class="ic"><use href="#pawn-1"/></svg>3P</span><div class="chip el-wind fresh" data-el="wind" data-val="2" data-count="4"><svg class="ic el"><use href="#i-wind"/></svg><b>2</b><svg class="ic sw"><use href="#i-sword"/></svg><i class="stk">×4</i></div></div>
+        <div class="side c-right" data-seat="right"><span class="own"><svg class="ic"><use href="#pawn-4"/></svg>2P</span><span class="none">無駐軍</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [5] 主玩家控制與手牌。#view-game[data-phase] = war | trade | action 決定哪一區可操作
+       招募＝在招募區點牌後按「拿取」；開戰／研發＝先選手牌再按鍵，進入選擇＋確認浮層 -->
+  <section class="panel" id="control">
+    <div id="phase-bar">
+      <span class="phase done" data-phase="war" data-hint="開戰階段：駐軍自動跑分，可選擇是否消耗火盃 ×2">開戰階段</span>
+      <span class="phase done" data-phase="trade" data-hint="貿易階段：買或賣 1 次，也可直接結束">貿易階段</span>
+      <span class="phase current" data-phase="action" data-hint="招募區拿 2 張，或選手牌後 ➔">行動階段</span>
+      <span class="dice" id="dice" title="研發骰"><svg class="ic"><use href="#i-dice"/></svg></span>
+      <button class="btn ghost" data-act="skip"><svg class="ic"><use href="#i-skip"/></svg>結束階段</button>
+    </div>
+    <div id="act-row">
+      <span class="hand-n">手牌 <b id="hand-count">7</b>/8</span>
+      <span id="phase-hint">招募區拿 2 張，或選手牌後 ➔</span>
+      <span class="sel-n">已選 <b id="sel-count">0</b></span>
+      <button class="btn" data-act="war" title="3 張同屬性"><svg class="ic"><use href="#i-clash"/></svg>開戰</button>
+      <button class="btn" data-act="research" title="2 張研發屬性＋2 張任意"><svg class="ic"><use href="#i-research"/></svg>研發</button>
+    </div>
+    <div id="player-hand">
+      <button class="card el-wind" data-el="wind"><svg class="ic"><use href="#i-wind"/></svg><span class="cn">風</span></button>
+      <button class="card el-earth" data-el="earth"><svg class="ic"><use href="#i-earth"/></svg><span class="cn">地</span></button>
+      <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+      <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+      <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+      <button class="card el-fire" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><span class="cn">火</span></button>
+      <button class="card el-fire" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><span class="cn">火</span></button>
+      <span class="card empty"></span>
+    </div>
+  </section>
+
+  <!-- 輕量底部浮層：UI.openSheet('discard' | 'fork' | 'war' | 'research' | 'choose') / UI.closeSheet() -->
+  <aside id="bottom-sheet" data-mode="discard" aria-hidden="true">
+    <div class="sheet-grip"></div>
+
+    <div class="sheet-pane pane-discard">
+      <h3 class="sheet-title">手牌超過上限</h3>
+      <p class="sheet-desc">目前 9 張，上限 8 張。請選擇 <b>1</b> 張棄置。</p>
+      <div class="sheet-cards" id="sheet-discard-cards">
+        <button class="card el-wind" data-el="wind"><svg class="ic"><use href="#i-wind"/></svg><span class="cn">風</span></button>
+        <button class="card el-wind" data-el="wind"><svg class="ic"><use href="#i-wind"/></svg><span class="cn">風</span></button>
+        <button class="card el-earth" data-el="earth"><svg class="ic"><use href="#i-earth"/></svg><span class="cn">地</span></button>
+        <button class="card el-earth" data-el="earth"><svg class="ic"><use href="#i-earth"/></svg><span class="cn">地</span></button>
+        <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+        <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+        <button class="card el-water" data-el="water"><svg class="ic"><use href="#i-water"/></svg><span class="cn">水</span></button>
+        <button class="card el-fire" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><span class="cn">火</span></button>
+        <button class="card el-fire" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><span class="cn">火</span></button>
+      </div>
+    </div>
+
+    <div class="sheet-pane pane-fork">
+      <h3 class="sheet-title">研發岔路 · 風 4★</h3>
+      <p class="sheet-desc">推進到 5★ 之前，請選擇後續路線（每條混線每人只能進 1 個標記）。</p>
+      <div class="pick-row">
+        <button class="pick el-wind" data-fork="pure"><svg class="ic"><use href="#i-wind"/></svg><b>風 專線</b><span>續走主軌至 8★ 終點</span></button>
+        <button class="pick el-mix-we" data-fork="mix"><span><svg class="ic"><use href="#i-wind"/></svg><svg class="ic"><use href="#i-earth"/></svg></span><b>風地 混線</b><span>6★ 即終點；研發屬性可用風或地</span></button>
+      </div>
+    </div>
+
+    <div class="sheet-pane pane-war">
+      <h3 class="sheet-title">開戰 · 選擇屬性與戰線</h3>
+      <div class="pick-row" id="war-el">
+        <button class="pick sm el-wind" data-el="wind"><svg class="ic"><use href="#i-wind"/></svg><b>風 2⚔</b><span>× 6 片</span></button>
+        <button class="pick sm el-earth" data-el="earth"><svg class="ic"><use href="#i-earth"/></svg><b>地 3⚔</b><span>× 3 片</span></button>
+        <button class="pick sm el-water selected" data-el="water"><svg class="ic"><use href="#i-water"/></svg><b>水 4⚔</b><span>× 2 片</span></button>
+        <button class="pick sm el-fire" data-el="fire"><svg class="ic"><use href="#i-fire"/></svg><b>火 6⚔</b><span>× 1 片</span></button>
+      </div>
+      <div class="pick-row" id="war-lane">
+        <button class="pick sm" data-lane="bl"><b>◄ 左線</b><span>進攻 4P</span></button>
+        <button class="pick sm selected" data-lane="br"><b>右線 ►</b><span>進攻 2P</span></button>
+        <button class="pick sm" data-lane="keep" disabled><b>主堡</b><span>需風 8★</span></button>
+      </div>
+      <p class="sheet-desc" id="war-summary">棄 3 張水 ➔ 右線放置 <b>2 片 水4⚔</b>；戰爭效果：免費生成 1 張任意屬性並直接賣出。</p>
+    </div>
+
+    <div class="sheet-pane pane-research">
+      <h3 class="sheet-title">研發 · <span id="research-track">風</span>軌</h3>
+      <p class="sheet-desc">棄置已選的 4 張手牌（其中 2 張須為研發屬性，另 2 張任意），擲骰前進：<b>1–2</b> ➔ +1★　<b>3–4</b> ➔ +2★　<b>5–6</b> ➔ +3★</p>
+    </div>
+
+    <div class="sheet-pane pane-choose">
+      <h3 class="sheet-title" id="choose-title">風地混線 · 回合開始</h3>
+      <p class="sheet-desc" id="choose-desc">請選擇要獲得的資源。</p>
+      <div class="pick-row" id="choose-options">
+        <button class="pick sm el-wind selected"><svg class="ic"><use href="#i-wind"/></svg><b>風</b></button>
+        <button class="pick sm el-earth"><svg class="ic"><use href="#i-earth"/></svg><b>地</b></button>
+      </div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="btn ghost" data-sheet-close>取消</button>
+      <button class="btn" id="sheet-confirm" data-sheet-close>確認</button>
+    </div>
+  </aside>
+</section>
+
+<!-- =========================================================
+     視圖 3：遊戲日誌
+     ========================================================= -->
+<section class="view" id="view-log">
+  <header class="log-hd">
+    <h2>戰局日誌</h2>
+    <button class="btn" data-view="view-game"><svg class="ic"><use href="#i-back"/></svg>返回戰場</button>
+  </header>
+  <ol class="panel" id="log-list">
+    <li class="round">第 6 回合</li>
+    <li class="c-bottom"><time>貿易階段</time><b class="c-bottom">3P</b> 買入 <span class="el el-wind"><svg class="ic"><use href="#i-wind"/></svg></span>，花費 3 分，風價 2 → 3。</li>
+    <li class="c-bottom"><time>開戰階段</time><b class="c-bottom">3P</b> 右線 <span class="el el-wind"><svg class="ic"><use href="#i-wind"/></svg></span>2⚔ 跑分：對面無人防守，補 1 片；2P 右外塔已毀，攻擊中塔 −1。</li>
+    <li class="c-bottom"><time>回合開始</time><b class="c-bottom">3P</b> 水專線：獲得 2 張 <span class="el el-water"><svg class="ic"><use href="#i-water"/></svg></span>。</li>
+    <li class="c-right"><time>行動階段</time><b class="c-right">2P</b> 棄 3 張 <span class="el el-wind"><svg class="ic"><use href="#i-wind"/></svg></span> 開戰右線，放置 6 片 風2⚔；最低分者棄 1 張手牌。</li>
+    <li class="c-top"><time>行動階段</time><b class="c-top">1P</b> 研發 <span class="el el-water"><svg class="ic"><use href="#i-water"/></svg></span>，擲出 4，前進 2 格至 5★。</li>
+    <li class="c-top"><time>開戰階段</time><b class="c-top">1P</b> 左線 <span class="el el-water"><svg class="ic"><use href="#i-water"/></svg></span>4⚔ 攻擊 4P 外塔，造成 4 點傷害。</li>
+    <li class="round">第 5 回合</li>
+    <li class="c-left"><time>行動階段</time><b class="c-left">4P</b> 棄 3 張 <span class="el el-fire"><svg class="ic"><use href="#i-fire"/></svg></span> 開戰左線，放置 1 片 火6⚔，並抽 1 張牌。</li>
+    <li class="c-left"><time>開戰階段</time><b class="c-left">4P</b> 的 <span class="el el-earth"><svg class="ic"><use href="#i-earth"/></svg></span>3⚔ 克制對面 <span class="el el-water"><svg class="ic"><use href="#i-water"/></svg></span>，盲抽 1 張暗牌壓在軍隊旁。</li>
+    <li class="c-bottom"><time>行動階段</time><b class="c-bottom">3P</b> 招募 2 張，手牌 7 張。</li>
+    <li class="c-right"><time>開戰階段</time><b class="c-right">2P</b> 摧毀 3P 右外塔：+5 分並抽 1 張牌。</li>
+    <li class="round">開局</li>
+    <li><time>輪抽</time>1P～4P 依序從招募區各拿 2 張，起始分數 3／4／5／6。</li>
+  </ol>
+</section>
+
+</div>
+
+<!-- =========================================================
+     UI 外殼腳本：僅視圖切換、手牌選取、浮層開關、動畫觸發（無遊戲規則）
+     對外介面：window.UI.showView(id) / setPhase(p) / setFocus(f) / openSheet(mode) / closeSheet() / syncHand() / syncRecruit() / fx(el, 'hit'|'score'|'roll')
+     ========================================================= -->
+<script id="ui-shell">
+(function(){
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return document.querySelectorAll(s)};
+  var sheet=$('#bottom-sheet'), game=$('#view-game'), tech=$('#tech-board'), trade=$('#trade-board'), recruit=$('#recruit-board');
+  var UI={
+    showView:function(id){ $$('.view').forEach(function(v){v.classList.toggle('active',v.id===id)}); if(id!=='view-game')UI.closeSheet(); },
+    openSheet:function(mode){ if(mode)sheet.dataset.mode=mode; sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); },
+    closeSheet:function(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); if(game.dataset.focus==='attack')UI.setFocus(); },
+    /* 主次焦點：war | trade | action | research | attack；不帶參數＝回到目前階段的預設焦點 */
+    setFocus:function(f){ game.dataset.focus=f||game.dataset.phase; },
+    /* 切換階段：war | trade | action（CSS 依 #view-game[data-phase] 決定哪一區亮起、哪些按鈕可按） */
+    setPhase:function(p){ game.dataset.phase=p; game.dataset.focus=p; var seen=false;
+      $$('#phase-bar .phase').forEach(function(el){ var cur=el.dataset.phase===p; if(cur){seen=true;$('#phase-hint').textContent=el.dataset.hint;}
+        el.classList.toggle('current',cur); el.classList.toggle('done',!cur&&!seen); });
+      tech.classList.remove('targeting'); trade.classList.remove('extra-mode'); },
+    /* 依手牌選取數量，啟用／停用「開戰」「研發」 */
+    syncHand:function(){ var n=$$('#player-hand .card.selected').length; $('#sel-count').textContent=n;
+      $('#control').classList.toggle('has-selection',n>0);
+      $$('#act-row [data-act]').forEach(function(b){b.disabled=!n}); },
+    /* 招募區多選：上限取自 data-max */
+    syncRecruit:function(){ var n=$$('#recruit-board .card.selected').length;
+      $('#recruit-count').textContent=n; $('#recruit-confirm').disabled=!n; },
+    fx:function(el,name){ if(!el)return; var c='fx-'+name; el.classList.remove(c); void el.offsetWidth; el.classList.add(c);
+      el.addEventListener('animationend',function(){el.classList.remove(c)},{once:true}); }
+  };
+  document.addEventListener('click',function(e){
+    var t=e.target, el;
+    if(el=t.closest('[data-sheet-close]')){ UI.closeSheet(); return; }
+    if(el=t.closest('[data-view]')){ UI.showView(el.dataset.view); if(el.dataset.sheet)UI.openSheet(el.dataset.sheet); return; }
+    if(el=t.closest('#player-hand .card:not(.empty)')){ el.classList.toggle('selected'); UI.syncHand(); return; }
+    if(el=t.closest('#bottom-sheet .card')){ el.classList.toggle('selected'); return; }
+    if(el=t.closest('.pick')){ [].forEach.call(el.parentNode.children,function(p){p.classList.toggle('selected',p===el)}); return; }
+    if(el=t.closest('#recruit-board .card')){ if(game.dataset.phase!=='action')return;
+      if(el.classList.contains('selected')||$$('#recruit-board .card.selected').length<+recruit.dataset.max)el.classList.toggle('selected');
+      UI.syncRecruit(); return; }
+    /* 研發：按鍵後進入選軌模式，點主軌列 ➔ 確認浮層 */
+    if(el=t.closest('#act-row [data-act="research"]')){ UI.setFocus(tech.classList.toggle('targeting')?'research':''); return; }
+    if(tech.classList.contains('targeting')&&(el=t.closest('#tech-board .trow.main'))){ tech.classList.remove('targeting'); UI.setFocus();
+      $('#research-track').textContent=el.dataset.name; UI.openSheet('research'); return; }
+    /* 開戰：選屬性（水可當萬能色）＋戰線 ➔ 確認 */
+    if(el=t.closest('#act-row [data-act="war"]')){ tech.classList.remove('targeting'); UI.setFocus('attack'); UI.openSheet('war'); return; }
+    if(el=t.closest('#btn-extra-sell')){ trade.classList.toggle('extra-mode'); return; }
+    /* 以下僅為預覽示範，接入引擎後可移除：點階段標籤切換階段、點塔／分數／骰子播放動畫 */
+    if(el=t.closest('#phase-bar .phase')){ UI.setPhase(el.dataset.phase); return; }
+    if(el=t.closest('.tower:not(.destroyed)')){ UI.fx(el,'hit'); return; }
+    if(el=t.closest('.stat.score b')){ UI.fx(el,'score'); return; }
+    if(el=t.closest('#dice')){ UI.fx(el,'roll'); return; }
+  });
+  UI.syncHand(); UI.syncRecruit();
+  window.UI=UI;
+})();
+</script>
+
+<script id="game-engine">// GROK_LOGIC_HERE</script>
+</body>
+</html>

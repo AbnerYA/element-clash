@@ -1,0 +1,435 @@
+<style>
+/* =========================================================
+   0. 設計變數
+   ========================================================= */
+:root{
+  --bg:#0b0d13; --slate:#161a24; --slate2:#1f2431; --slate3:#2a3040; --line:#3a4154;
+  --brass:#c9a55c; --brass-hi:#f1dca0; --brass-d:#6f5827;
+  --ink:#ece6d4; --mute:#8b91a4; --parch:#e8dbb9; --parch-d:#c9b98d; --inkdark:#2b2418;
+  --wind:#63d6b4; --earth:#cf8a3a; --water:#4fa8ef; --fire:#f0603f;
+  --p1:#ffd866; --p2:#b98bff; --p3:#eef2f8; --p4:#ff7eb6;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","Source Han Serif TC",Georgia,serif;
+  --sans:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050609;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#app svg{fill:currentColor}
+svg.ic{width:1em;height:1em;fill:currentColor;flex:none;display:inline-block;vertical-align:-.12em}
+
+.el-wind{--el:var(--wind)} .el-earth{--el:var(--earth)} .el-water{--el:var(--water)} .el-fire{--el:var(--fire)}
+.el-mix-we{--el:var(--wind);--el2:var(--earth)} .el-mix-wf{--el:var(--water);--el2:var(--fire)}
+/* 玩家顏色綁座位，不綁順位 */
+.c-bottom{--pc:var(--p1)} .c-left{--pc:var(--p2)} .c-top{--pc:var(--p3)} .c-right{--pc:var(--p4)}
+
+/* =========================================================
+   1. App 外框與視圖切換
+   ========================================================= */
+#app{
+  position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;overflow:hidden;
+  font-size:clamp(9px,min(2.7vw,1.5vh),13px);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 70% at 50% 42%,#222838 0%,#141823 55%,#0a0c12 100%);
+  box-shadow:0 0 60px #000;
+}
+.view{position:absolute;inset:0;display:none}
+.view.active{display:flex;flex-direction:column}
+
+/* 共用：黃銅銘牌面板 */
+.panel{
+  position:relative;border:1px solid var(--brass-d);border-radius:.6em;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.18)),var(--slate);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,220,160,.12),0 2px 6px rgba(0,0,0,.5);
+}
+.plaque{
+  position:absolute;top:-.62em;left:.7em;z-index:2;padding:0 .55em;height:1.25em;line-height:1.25em;
+  font:700 .78em/1.25em var(--serif);letter-spacing:.18em;color:#1c1608;border-radius:.2em;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass) 55%,#9a7a38);
+  box-shadow:0 1px 2px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;
+  font-family:var(--serif);font-weight:700;letter-spacing:.08em;border-radius:.5em;
+  color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass) 60%,#94742f);
+  border:1px solid #3d300f;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 .2em 0 #4d3c14,0 .35em .5em rgba(0,0,0,.5);
+  transition:transform .08s,box-shadow .08s,filter .15s;
+}
+.btn:active{transform:translateY(.18em);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 .02em 0 #4d3c14}
+.btn.ghost{color:var(--ink);background:linear-gradient(180deg,var(--slate3),var(--slate2));border-color:var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 .2em 0 #0c0e14,0 .35em .5em rgba(0,0,0,.5)}
+.btn[disabled]{filter:grayscale(.8) brightness(.6);pointer-events:none}
+
+/* =========================================================
+   2. 主頁視圖
+   ========================================================= */
+#view-home{align-items:center;justify-content:center;gap:2.2em;padding:3em 2.4em;text-align:center;overflow-y:auto}
+.home-emblem{width:11em;height:11em;filter:drop-shadow(0 0 1.2em rgba(201,165,92,.25))}
+.home-title{font:900 3.6em/1 var(--serif);letter-spacing:.22em;margin-right:-.22em;
+  background:linear-gradient(180deg,#fff3c9,var(--brass) 60%,#8a6a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{font:400 1.05em var(--serif);letter-spacing:.5em;margin-right:-.5em;color:var(--mute);margin-top:.9em}
+#btn-start{font-size:1.5em;padding:.75em 2.6em}
+.rules{width:100%;text-align:left}
+.rules summary{list-style:none;cursor:pointer;padding:.8em 1em;font:700 1.1em var(--serif);letter-spacing:.15em;color:var(--brass-hi);display:flex;justify-content:space-between}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"＋";color:var(--brass)} .rules[open] summary::after{content:"－"}
+.rules ul{padding:0 1.2em 1em 2.4em;font-size:1em;line-height:1.75;color:#c9c4b4}
+.dev-tools{display:flex;flex-wrap:wrap;gap:.6em;padding:0 1em 1em}
+.dev-tools .btn{font-size:.9em;padding:.5em .9em}
+
+/* =========================================================
+   3. 遊戲主視圖：5 層網格
+   ========================================================= */
+#view-game.active{display:grid;grid-template-rows:3em auto minmax(0,1fr) auto auto;gap:.35em;padding:.35em}
+#view-game>*{min-height:0;min-width:0}
+
+/* --- 3.1 頂部導航列 --- */
+#top-bar{display:flex;align-items:center;gap:.5em;padding:0 .5em;border-radius:.5em;
+  background:linear-gradient(180deg,#2a2f3e,#191d28);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.round{font:700 1.05em var(--serif);color:var(--brass-hi);white-space:nowrap}
+.round b{font:700 1.35em var(--num)}
+.strip{display:flex;align-items:center;gap:.2em;padding:.15em .4em;border-radius:1em;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.strip .lbl{font-size:.75em;color:var(--mute);margin-right:.15em}
+.strip .sep{color:var(--line);font-size:.8em}
+.ord{display:inline-flex;align-items:center;gap:.1em;font:700 .85em var(--num);color:var(--pc);opacity:.55}
+.ord.now{opacity:1;text-shadow:0 0 .6em var(--pc)} .ord.now svg{animation:bob 1s ease-in-out infinite}
+#rank-strip{margin-left:auto}
+#rank-strip .ord{opacity:1} #rank-strip .ord b{color:var(--ink);font-weight:400;margin-left:.05em}
+#rank-strip .lbl{margin-right:.3em}
+.icon-btn{width:2.3em;height:2.3em;border-radius:.45em;display:grid;place-items:center;flex:none;font-size:1em;
+  background:linear-gradient(180deg,var(--slate3),var(--slate));border:1px solid var(--brass-d);color:var(--brass-hi)}
+.icon-btn svg{font-size:1.3em} .icon-btn:active{transform:scale(.92)}
+
+/* --- 3.2 座位共用 --- */
+.seat{position:relative;border-radius:.6em;border:1px solid color-mix(in srgb,var(--pc) 35%,#222);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 9%,transparent),transparent 60%),rgba(12,14,20,.72);
+  box-shadow:inset 0 0 1.2em rgba(0,0,0,.6)}
+.seat.active-turn{box-shadow:inset 0 0 1.2em rgba(0,0,0,.6),0 0 0 1px var(--pc),0 0 1em color-mix(in srgb,var(--pc) 45%,transparent)}
+.seat-hd{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;white-space:nowrap}
+.ptag{display:inline-flex;align-items:center;gap:.15em;padding:.05em .4em .05em .25em;border-radius:.3em;font:700 .95em var(--num);
+  color:#12141b;background:var(--pc);box-shadow:inset 0 -1px 0 rgba(0,0,0,.3)}
+.ptag svg{color:#12141b;font-size:.8em}
+.stat{display:inline-flex;align-items:center;gap:.12em;font:700 1em var(--num)}
+.stat svg{font-size:.95em}
+.stat.score svg{color:var(--brass-hi)} .stat.cards svg{color:#9fb0cf} .stat.cup svg{color:var(--fire)}
+.stat.score b{display:inline-block}
+
+/* 防禦塔元件 */
+.tower{position:relative;display:grid;align-items:center;--stone:color-mix(in srgb,var(--pc) 32%,#aab1c2)}
+.tower .ti{color:var(--stone);filter:drop-shadow(0 1px 1px #000);transition:filter .3s,opacity .3s}
+.tower .sh{display:grid;place-items:center;width:1.3em;height:1.45em;font:700 .8em/1 var(--num);color:#10131a;
+  background:linear-gradient(180deg,#e9eef7,#8f9bb3);clip-path:polygon(50% 0,100% 14%,100% 55%,50% 100%,0 55%,0 14%)}
+.tower .hpn{font:700 .9em var(--num);color:#f2f4f8;font-style:normal}
+.tower.keep .hpn{font:.68em var(--serif);color:var(--mute);letter-spacing:.1em}
+.tower .hp{height:.34em;border-radius:.2em;background:#07080c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.tower .hp i{display:block;height:100%;width:calc(var(--v)*1%);border-radius:inherit;
+  background:hsl(calc(var(--v)*1.25) 72% 52%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tower.outer .ti{font-size:2em} .tower.mid .ti{font-size:2.35em} .tower.inner .ti{font-size:2.7em} .tower.keep .ti{font-size:3.1em;color:color-mix(in srgb,var(--pc) 60%,#c9cfdd)}
+.tower.keep .ti{filter:drop-shadow(0 0 .25em color-mix(in srgb,var(--pc) 60%,transparent))}
+/* 已摧毀殘垣 */
+.tower.destroyed .ti{clip-path:polygon(0 100%,0 66%,16% 56%,30% 72%,46% 50%,60% 70%,76% 54%,100% 68%,100% 100%);color:#4a4f5c;filter:none}
+.tower.destroyed .sh,.tower.destroyed .hpn{visibility:hidden}
+.tower.destroyed .hp{opacity:.25} .tower.destroyed .hp i{width:0}
+.tower.destroyed::after{content:"";position:absolute;left:10%;bottom:8%;width:.9em;height:.3em;border-radius:50%;background:#33384a;box-shadow:.9em .1em 0 -.05em #2a2e3c}
+
+/* 武力片籌碼：中央＝單片武力，右上＝剩餘片數（＝還能跑分幾回合），左下＝克制暗牌（每支軍隊最多 1 張），左上「新」＝新軍隊指示片 */
+.chip{position:relative;width:2.35em;height:2.35em;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 35% 30%,#3a4154,#12151d 70%);
+  border:.22em solid var(--el);outline:1px dashed rgba(0,0,0,.55);outline-offset:-.2em;
+  box-shadow:0 .14em 0 color-mix(in srgb,var(--el) 55%,#000),0 .28em 0 #07080c,0 .4em .4em rgba(0,0,0,.6)}
+.chip svg.el{position:absolute;top:.05em;left:50%;transform:translateX(-50%);font-size:.7em;color:var(--el)}
+.chip b{font:700 1.05em/1 var(--num);margin-top:.35em;color:#fff}
+.chip .sw{position:absolute;right:-.05em;bottom:.05em;font-size:.6em;color:#dfe5f0}
+.chip .stk{position:absolute;top:-.5em;right:-.95em;padding:0 .3em;border-radius:.6em;font:700 .8em/1.35 var(--num);font-style:normal;
+  color:#12141b;background:var(--brass-hi);box-shadow:0 1px 2px #000}
+.chip .blind{position:absolute;left:-.75em;bottom:-.35em;font-size:1.25em;color:#7c5cc4;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px #000)}
+.blind svg{display:block}
+/* 新軍隊指示片：剛派出、尚未做過「戰前檢查」的軍隊加 .fresh；檢查完移除 */
+.chip.fresh::before{content:"新";position:absolute;z-index:1;top:-.65em;left:-.75em;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;
+  font:700 .7em/1 var(--serif);color:#fff;background:#d0463a;border:1px solid #0b0d12;box-shadow:0 1px 2px #000}
+
+/* --- 3.3 上下排：戰線格｜座位｜戰線格（四個角落＝四條交火線） --- */
+.row-h{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;gap:.35em}
+.row-h>*{min-width:0}
+#row-top{min-height:7.9em}
+.seat-h{display:flex;flex-direction:column;gap:.25em;padding:.3em .2em .35em}
+.seat-h .seat-hd{justify-content:center}
+.seat-h .towers{display:flex;align-items:flex-end;justify-content:space-around}
+.seat-h .tower{min-width:0;justify-items:center;grid-template-columns:auto;gap:.1em}
+.seat-h .tower .tm{display:flex;align-items:center;gap:.12em;height:1.3em}
+.seat-h .tower .hp{width:2.2em}
+.seat-h .tower.keep{padding-bottom:.44em}
+#seat-top .towers{font-size:.8em}
+#seat-bottom .towers{font-size:.92em}
+/* 主堡駐軍（風 8★ 專線）：把 .chip 放進 .keep-army */
+.keep-army{position:absolute;top:-.3em;right:-1.1em;font-size:.6em}
+.keep-army:empty{display:none}
+/* 戰線格：左右兩半各屬一位玩家，雙方駐軍並排對峙 */
+.lane{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:.6em;border:1px solid rgba(240,96,63,.5);
+  background:repeating-linear-gradient(135deg,rgba(240,96,63,.08) 0 .3em,transparent .3em .6em),rgba(12,14,20,.75)}
+.lane::after{content:"";position:absolute;top:1em;bottom:.5em;left:50%;border-left:1px solid rgba(240,96,63,.45)}
+.lane .vs{position:absolute;z-index:2;left:50%;top:-.6em;transform:translateX(-50%);width:1.3em;height:1.3em;display:grid;place-items:center;
+  border-radius:50%;background:#1a1e29;border:1px solid var(--fire);color:var(--fire);font-size:.85em}
+.lane .side{min-width:0;display:flex;flex-direction:column;align-items:center;padding:.3em 0 .2em}
+.lane .own{display:inline-flex;align-items:center;gap:.1em;font:700 .68em/1.3 var(--num);color:var(--pc)}
+.lane .chip{font-size:.74em;margin-top:.45em}
+.lane .chip+.chip{margin-top:.2em}
+.side-col .lane .chip{font-size:.84em;margin-top:.6em}
+.side-col .lane .chip+.chip{margin-top:.45em}
+.side-col .lane .own{font-size:.78em}
+.lane .none{margin-top:.6em;font-size:.62em;line-height:1.2;color:#5d6375;width:1em;text-align:center}
+.lane.targetable{box-shadow:0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.45)}
+
+/* --- 3.4 下半部：左右欄（精簡鄰座＋向下延伸的戰線格）｜中欄 --- */
+#lower{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;grid-template-rows:auto auto;gap:.35em}
+#lower>*{min-height:0;min-width:0}
+#col-left{grid-column:1;grid-row:1/3} #col-right{grid-column:3;grid-row:1/3}
+#center{grid-column:2;grid-row:1} #seat-bottom{grid-column:2;grid-row:2}
+.side-col{display:flex;flex-direction:column;gap:.75em}
+.side-col .lane{flex:1 0 6.5em;min-height:0}   /* 高度＝中欄內容高度扣掉鄰座，約可放 4 支軍隊 */
+.seat-side{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:.05em;padding:.3em .25em}
+.seat-side .seat-hd{justify-content:center;gap:.05em .3em;font-size:.88em;margin-bottom:.15em}
+.seat-side .tower{flex:0 1 1.85em;min-height:0;grid-template-columns:2em 1fr;grid-template-rows:auto auto;align-content:center;column-gap:.2em;padding:0 .1em;border-radius:.3em}
+.seat-side .tower .ti{grid-row:1/3;justify-self:center}
+.seat-side .tower .tm{display:flex;align-items:center;gap:.2em}
+.seat-side .tower .sh{font-size:.7em} .seat-side .tower .hpn{font-size:.8em}
+.seat-side .tower.outer .ti{font-size:1.25em} .seat-side .tower.mid .ti{font-size:1.4em} .seat-side .tower.inner .ti{font-size:1.55em} .seat-side .tower.keep .ti{font-size:1.75em}
+.seat-side .tower.keep{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc) 14%,transparent),transparent)}
+#center{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:.75em;padding-top:.5em}
+
+/* 研發區域：表格式軌道（小欄＝一般格，寬欄＝2★/4★/6★/8★ 里程碑） */
+/* 棋子大小與列距跟著研發區高度縮放（--ps），螢幕越長棋子越大 */
+#tech-board{container-type:size;margin-top:.4em;min-height:0;display:flex;flex-direction:column;gap:0;padding:.75em .3em .3em;
+  background:#11141d}
+.trow{position:relative;display:grid;grid-template-columns:1.5fr 1fr 2.6fr 1fr 2.6fr 1fr 2.6fr 1fr 2.6fr;gap:.15em;align-items:stretch;flex:1;min-height:0}
+.trow.thead{flex:none;align-items:end}
+.trow{--ps:clamp(1.15em,6.4cqh,1.9em);margin-bottom:calc(var(--ps)*.72)}
+.thead span{min-width:0;display:grid;justify-content:center;justify-items:center;text-align:center;font:700 .75em/1 var(--num);color:var(--mute);white-space:nowrap}
+.thead span small{display:block;font:700 .9em/1.25 var(--serif);color:inherit}
+.thead span.mk{color:var(--brass-hi)}
+.trow:not(.thead):not(.mix){border-radius:.25em;background:linear-gradient(90deg,color-mix(in srgb,var(--el) 10%,transparent),color-mix(in srgb,var(--el) 24%,transparent))}
+.trow.mix{flex:.85}
+.tl{display:grid;place-items:center;color:var(--el);font-size:1.5em;filter:brightness(1.25)}
+.trow.mix .tl{font-size:1.3em;grid-auto-flow:row;gap:.05em;justify-self:start;align-self:center;margin-left:.25em} .trow.mix .tl svg:last-child{color:var(--el2)}
+.tc{position:relative;min-width:0;display:grid;place-items:center;padding:0}
+/* 里程碑格 */
+.ms{border-radius:.25em;color:#fff;border:1px solid color-mix(in srgb,var(--el) 70%,#000);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%),color-mix(in srgb,var(--el) 42%,#141823);
+  box-shadow:0 1px 2px rgba(0,0,0,.5);transition:transform .1s}
+.ms:active{transform:scale(.94)}
+.ms .fx{font:700 .76em/1.25 var(--sans);text-shadow:0 1px 1px rgba(0,0,0,.7);white-space:nowrap}
+.ms .fx .ic{font-size:1.25em;vertical-align:-.2em;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.fx .ew{color:#8ff0d2} .fx .ee{color:#ffb866} .fx .ea{color:#8fd0ff} .fx .ef{color:#ff9478}
+.fx .xt,.fx .xd{color:var(--brass-hi)} .fx .xc{color:#c9d6f0} .fx .xp{color:#ff9478} .fx .xh{color:#ff7a8a} .fx .xs{color:#fff}
+.ms.adv{border-width:1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.5);background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),color-mix(in srgb,var(--el) 58%,#141823)}
+.ms.final{border-color:var(--brass-hi);background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 50%),color-mix(in srgb,var(--el) 78%,#141823);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 .6em color-mix(in srgb,var(--el) 70%,transparent)}
+.ms.final::before{content:"★";position:absolute;top:-.55em;right:-.2em;font-size:.8em;color:var(--brass-hi);text-shadow:0 1px 1px #000}
+.ms.mixend{grid-column:span 2;border-color:var(--brass);
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(90deg,color-mix(in srgb,var(--el) 55%,#141823),color-mix(in srgb,var(--el2) 55%,#141823))}
+/* 主玩家進度：已解鎖效果亮金框＋勾；未解鎖壓暗；.here＝標記所在格 */
+.ms:not(.mine){border-color:color-mix(in srgb,var(--el) 40%,#000);box-shadow:none;background:color-mix(in srgb,var(--el) 20%,#141823)}
+.ms.mixend:not(.mine){background:linear-gradient(90deg,color-mix(in srgb,var(--el) 22%,#141823),color-mix(in srgb,var(--el2) 22%,#141823))}
+.ms:not(.mine) .fx{opacity:.55}
+.ms.final:not(.mine)::before{opacity:.5}
+.ms.mine{border-color:var(--brass-hi);box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .7em rgba(241,220,160,.55);z-index:1}
+.ms.mine::after{content:"✓";position:absolute;top:-.55em;left:-.35em;width:1.25em;height:1.25em;border-radius:50%;display:grid;place-items:center;
+  font:700 .7em/1 var(--sans);color:#1c1608;background:var(--brass-hi);box-shadow:0 1px 2px #000}
+.tc.here:not(.ms)::after{content:"";position:absolute;inset:0 -.05em;border-radius:.25em;border:1.5px solid var(--brass-hi);box-shadow:0 0 .5em rgba(241,220,160,.5)}
+.pw.c-bottom{width:calc(var(--ps)*1.25);height:calc(var(--ps)*1.25);z-index:1;filter:drop-shadow(0 0 .15em #fff) drop-shadow(0 0 .35em var(--brass-hi)) drop-shadow(0 1px 1px #000)}
+.tech-cost{position:absolute;top:-.8em;right:.7em;z-index:2;padding:0 .7em;height:1.7em;line-height:1.7em;border-radius:.85em;white-space:nowrap;
+  font-size:.72em;color:#d6d9e2;background:#1f2431;border:1px solid var(--brass-d);box-shadow:0 1px 2px #000}
+.tech-cost b{color:var(--brass-hi);font-family:var(--num)} .tech-cost .ic{color:#c9d6f0;font-size:1.2em}
+#tech-board.targeting .tech-cost{display:none}
+/* 研發選軌模式：可推進的主軌整列發亮，點該列即選定 */
+#tech-board.targeting .trow.main{cursor:pointer;box-shadow:0 0 0 1px var(--el),0 0 .8em var(--el)}
+#tech-board.targeting .trow.main .tl{animation:bob 1s ease-in-out infinite}
+#tech-board.targeting .plaque::after{content:"：點選要推進的軌道"}
+.fork{position:absolute;inset:-.15em 0;width:100%;height:calc(100% + .3em);overflow:visible;pointer-events:none}
+.fork path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.pawns{position:absolute;z-index:3;left:50%;bottom:calc(var(--ps)*-.68);transform:translateX(-50%);display:flex;align-items:flex-end;pointer-events:none}
+.pawns.s5{left:22%} .pawns.s6{left:72%}
+.pw{width:var(--ps);height:var(--ps);color:var(--pc);margin:0 -.1em;filter:drop-shadow(0 1px 1px #000)}
+
+/* 貿易區域 */
+#trade-board{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35em;padding:.8em .4em .4em}
+.mkt{min-width:0;--heat:hsl(calc(205 - (var(--p) - 1)*22.5) 78% 58%);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:.2em .15em;
+  padding:.5em .3em .3em;border-radius:.3em;color:var(--inkdark);
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),linear-gradient(180deg,var(--parch),var(--parch-d));
+  box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 .8em rgba(110,80,20,.35),0 2px 3px rgba(0,0,0,.6)}
+.mkt::before,.mkt::after{content:"";position:absolute;top:-.45em;width:1px;height:.6em;background:var(--brass);box-shadow:0 0 0 .5px #000}
+.mkt::before{left:22%} .mkt::after{right:22%}
+.mkt-el{display:flex;align-items:center;gap:.15em;font:700 .9em var(--serif)}
+.mkt-el svg{font-size:1.25em;color:color-mix(in srgb,var(--el) 75%,#000)}
+.price{grid-row:1;grid-column:2;min-width:1.3em;text-align:center;font:700 1.6em/1 var(--num);color:#fff;border-radius:.15em;padding:.02em .15em;
+  background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 45%),color-mix(in srgb,var(--heat) 80%,#000);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 .5em color-mix(in srgb,var(--heat) 60%,transparent);text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.scale{grid-column:1/3;height:.4em;border-radius:.1em;background:rgba(43,36,24,.25);overflow:hidden;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 1px),transparent calc(10% - 1px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 1px),transparent calc(10% - 1px) 10%)}
+.scale i{display:block;height:100%;width:calc(var(--p)*10%);background:linear-gradient(90deg,hsl(205 78% 50%),hsl(120 60% 45%) 35%,hsl(45 90% 50%) 65%,hsl(3 80% 52%));background-size:calc(1000%/var(--p)) 100%}
+.mkt-btns{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:.25em}
+.mkt-btns button{font:700 .9em/1.7 var(--serif);border-radius:.25em;color:#fff;border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.4)}
+.mkt-btns button:active{transform:translateY(1px);filter:brightness(.85)}
+.btn-buy{background:linear-gradient(180deg,#4f8f5b,#2d5f3a)} .btn-sell{background:linear-gradient(180deg,#a8554a,#74322b)}
+/* 面板右上角的小標籤鍵 */
+.tag-btn{position:absolute;top:-.75em;right:.7em;z-index:2;display:inline-flex;align-items:center;gap:.2em;padding:0 .7em;height:1.6em;border-radius:.8em;
+  font:700 .76em/1.6 var(--serif);color:#fff;background:linear-gradient(180deg,#3d7fc0,#255a92);border:1px solid #0b0d12;box-shadow:0 1px 2px #000}
+.tag-btn.brass{color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass))}
+.tag-btn[disabled]{filter:grayscale(.9) brightness(.55)}
+.tag-btn:active{transform:translateY(1px)}
+/* 貿易狀態：一般買賣（每回合 1 次）與水專線額外賣出分開處理 */
+#btn-extra-sell{display:none}
+#view-game[data-phase="trade"] #trade-board.has-extra #btn-extra-sell{display:inline-flex}
+#view-game[data-phase="trade"] #trade-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game:not([data-phase="trade"]) .mkt-btns,#trade-board.used:not(.extra-mode) .mkt-btns{opacity:.35;pointer-events:none}
+#trade-board.extra-mode #btn-extra-sell{box-shadow:0 0 0 2px var(--brass-hi),0 0 .8em var(--water)}
+#trade-board.extra-mode .btn-buy{display:none}
+#trade-board.extra-mode .btn-sell{grid-column:1/3;background:linear-gradient(180deg,#3d7fc0,#255a92)}
+
+/* 招募區域 + 牌庫 */
+#recruit-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 3.3em;gap:.3em;align-items:center;padding:.8em .4em .4em}
+#recruit-board .card.selected{transform:translateY(-.3em)}
+#view-game[data-phase="action"] #recruit-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game:not([data-phase="action"]) #recruit-confirm{display:none}
+.deck{display:flex;flex-direction:column;align-items:center;font:.68em/1.35 var(--sans);color:var(--mute);white-space:nowrap}
+.deck svg{font-size:2.6em;color:#7c5cc4;filter:drop-shadow(.08em .08em 0 #3d2c66) drop-shadow(.08em .08em 0 #2a1e47)}
+.deck b{color:var(--ink);font-family:var(--num)}
+/* 戰鬥速查 */
+#cheat{min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5em;align-items:center;padding:.8em .5em .4em}
+#counter-ring{width:4.6em} #counter-ring svg{display:block;width:100%;height:auto}
+.cheat-body{min-width:0;display:flex;flex-direction:column;gap:.3em;font-size:.76em;color:#d6d9e2}
+.cheat-cap{color:var(--mute);font-size:.92em;white-space:nowrap}
+.war-grid{display:grid;grid-template-columns:1fr;gap:.25em .6em}
+.war-row{display:flex;align-items:center;gap:.15em;white-space:nowrap;min-width:0}
+.war-row>svg:first-child{color:var(--el);font-size:1.3em} .war-row b{font:700 1.15em var(--num);color:#fff} .war-row .sw{font-size:.85em}
+.war-row .u{font-style:normal} .war-row .fxl,.war-row .fxs{margin-left:.5em;color:#bfc5d4;overflow:hidden;text-overflow:ellipsis} .war-row .fxs{display:none}
+.war-row .ic.xc,.cheat-cap .ic,.reward .ic.xc{font-size:1.2em;color:#c9d6f0}
+.war-row .u2{display:none;color:var(--brass-hi);font-weight:700}
+.war-row.up .fxl.u0{display:none} .war-row.up .fxl.u2{display:inline}
+.war-row.up .u2::before{content:"2★ ";font:700 .85em var(--num);color:#1c1608;background:var(--brass-hi);border-radius:.3em;padding:0 .3em;margin-right:.3em}
+.cheat-cap em{font-style:normal;color:var(--brass-hi)}
+.ic.tr{color:var(--brass-hi);font-size:.95em;margin-left:.1em}
+.reward,.cupnote{display:flex;gap:.3em;white-space:nowrap;color:var(--mute);border-top:1px solid var(--line);padding-top:.3em}
+.reward{justify-content:space-between} .cupnote{align-items:center;white-space:normal;line-height:1.25}
+.cupnote>svg{color:var(--fire);font-size:1.3em}
+.reward b,.cupnote b{color:var(--brass-hi);font-family:var(--num)}
+
+/* 卡牌 */
+.card{position:relative;aspect-ratio:5/7;min-width:0;border-radius:.4em;display:grid;place-items:center;color:var(--inkdark);
+  background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 40%),linear-gradient(180deg,var(--parch),var(--parch-d));
+  box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 0 .22em color-mix(in srgb,var(--el) 70%,#5b4a22),inset 0 0 .9em rgba(110,80,20,.4),0 2px 3px rgba(0,0,0,.6);
+  transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+.card>svg{font-size:2em;color:color-mix(in srgb,var(--el) 78%,#000);filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.card .cn{position:absolute;bottom:.25em;right:.4em;font:700 .75em/1 var(--serif);opacity:.7}
+.card:active{transform:scale(.95)}
+.card.selected{transform:translateY(-.6em);box-shadow:inset 0 0 0 1px #8b7748,inset 0 0 0 .22em var(--el),0 0 0 2px var(--brass-hi),0 0 1em var(--el),0 .8em .8em rgba(0,0,0,.6)}
+.card.empty{background:none;box-shadow:none;border:1px dashed rgba(255,255,255,.18)}
+
+/* --- 3.5 主玩家控制與手牌（無獨立行動按鈕區） --- */
+#control{display:flex;flex-direction:column;gap:.4em;padding:.4em .45em .45em}
+#phase-bar{display:flex;align-items:center;gap:.3em}
+.phase{flex:1;text-align:center;font:700 .88em/1.8 var(--serif);letter-spacing:.1em;color:var(--mute);border-radius:.3em;
+  background:rgba(0,0,0,.35);clip-path:polygon(0 0,calc(100% - .6em) 0,100% 50%,calc(100% - .6em) 100%,0 100%,.6em 50%)}
+.phase:first-child{clip-path:polygon(0 0,calc(100% - .6em) 0,100% 50%,calc(100% - .6em) 100%,0 100%)}
+.phase.done{color:#6d7386;text-decoration:line-through}
+.phase.current{color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass));text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.dice{font-size:1.7em;color:var(--parch);flex:none;filter:drop-shadow(0 1px 2px #000)} .dice svg{display:block}
+#phase-bar .btn{flex:none;font-size:.85em;padding:.3em .6em;white-space:nowrap}
+#act-row{display:flex;align-items:center;gap:.5em;font-size:.85em;color:var(--mute);white-space:nowrap}
+#act-row b{color:var(--ink);font-family:var(--num)}
+#phase-hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;color:#bfc5d4}
+#act-row .btn{flex:none;font-size:1.1em;padding:.25em .8em}
+#control:not(.has-selection) .sel-n{display:none}
+#view-game:not([data-phase="action"]) #act-row .btn{filter:grayscale(.8) brightness(.6);pointer-events:none}
+#player-hand{display:grid;grid-template-columns:repeat(8,1fr);gap:.3em;padding-top:.5em}
+#player-hand .card{font-size:1.05em}
+
+/* --- 3.6b 主次焦點：依 #view-game[data-focus] 把「現在不用看」的區塊壓暗去色 ---
+   war＝跑分（開戰階段）　trade＝貿易　action＝行動階段待選（招募區＋手牌）
+   research＝選研發軌　attack＝選開戰屬性與戰線 */
+#top-bar,#row-top,#tech-board,#trade-board,#recruit-board,#cheat,.seat-side,.side-col .lane,#seat-bottom,#control{transition:filter .3s,opacity .3s}
+#view-game[data-focus="war"] :is(#row-top,#tech-board,#trade-board,#recruit-board),
+#view-game[data-focus="trade"] :is(#row-top,#tech-board,#recruit-board,#cheat,.seat-side,.side-col .lane),
+#view-game[data-focus="action"] :is(#row-top,#trade-board,#cheat,.seat-side),
+#view-game[data-focus="research"] :is(#row-top,#trade-board,#recruit-board,#cheat,.seat-side,.side-col .lane,#seat-bottom),
+#view-game[data-focus="attack"] :is(#row-top,#tech-board,#trade-board,#recruit-board){filter:saturate(.22) brightness(.5)}
+/* 行動階段待選時：研發區與自己的戰線是「另外兩個選項」，列為次要（半暗），不是全暗 */
+#view-game[data-focus="action"] :is(#tech-board,.side-col .lane){filter:saturate(.6) brightness(.78)}
+/* 焦點區加金框 */
+#view-game[data-focus="research"] #tech-board,#view-game[data-focus="war"] #cheat,#view-game[data-focus="attack"] #cheat,
+#view-game:is([data-focus="war"],[data-focus="attack"]) .side-col .lane{box-shadow:0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.4)}
+#view-game:not([data-focus="action"]) #recruit-board,#view-game:not([data-focus="trade"]) #trade-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,220,160,.12),0 2px 6px rgba(0,0,0,.5)}
+/* 手牌：只有需要出牌的時候才亮 */
+#view-game[data-focus="war"] #player-hand{filter:saturate(.22) brightness(.5)}
+
+/* --- 3.7 輕量底部浮層 --- */
+#bottom-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;max-height:48%;display:flex;flex-direction:column;gap:.6em;padding:.4em 1em 1em;
+  border-radius:1em 1em 0 0;border-top:2px solid var(--brass);
+  background:linear-gradient(180deg,#2b3142,#171b25);box-shadow:0 -.6em 2em rgba(0,0,0,.75);
+  transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s}
+#bottom-sheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.sheet-grip{width:3em;height:.3em;border-radius:1em;background:var(--line);margin:0 auto}
+.sheet-pane{display:none;flex-direction:column;gap:.6em}
+#bottom-sheet[data-mode="discard"] .pane-discard,#bottom-sheet[data-mode="fork"] .pane-fork,#bottom-sheet[data-mode="war"] .pane-war,
+#bottom-sheet[data-mode="research"] .pane-research,#bottom-sheet[data-mode="choose"] .pane-choose{display:flex}
+.sheet-title{font:700 1.2em var(--serif);letter-spacing:.12em;color:var(--brass-hi)}
+.sheet-desc{font-size:.9em;color:#bfc5d4}
+.sheet-cards{display:grid;grid-template-columns:repeat(9,1fr);gap:.3em;padding-top:.8em}
+.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5em}
+.pick{padding:.7em;border-radius:.6em;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.3);display:flex;flex-direction:column;gap:.25em}
+.pick b{font:700 1.05em var(--serif);color:var(--el)} .pick span{font-size:.8em;color:var(--mute)} .pick svg{font-size:1.4em;color:var(--el)} .pick svg+svg{color:var(--el2)}
+.pick.sm{padding:.45em .3em;align-items:center;text-align:center;gap:.1em}
+.pick[disabled]{opacity:.4;pointer-events:none}
+.pick.selected{border-color:var(--brass-hi);background:rgba(201,165,92,.12);box-shadow:0 0 .8em rgba(201,165,92,.35)}
+.sheet-foot{display:flex;gap:.6em;justify-content:flex-end}
+.sheet-foot .btn{padding:.5em 1.4em}
+
+/* =========================================================
+   4. 日誌視圖
+   ========================================================= */
+#view-log{padding:1em;gap:.8em}
+.log-hd{display:flex;align-items:center;justify-content:space-between}
+.log-hd h2{font:700 1.5em var(--serif);letter-spacing:.2em;color:var(--brass-hi)}
+.log-hd .btn{padding:.5em 1em}
+#log-list{flex:1;min-height:0;overflow-y:auto;list-style:none;padding:1em 1em 1em 1.6em}
+#log-list li{position:relative;padding:0 0 1em 1.2em;border-left:1px solid var(--line);font-size:1em;line-height:1.5}
+#log-list li::before{content:"";position:absolute;left:-.38em;top:.35em;width:.7em;height:.7em;border-radius:50%;background:var(--pc,var(--brass));box-shadow:0 0 0 .2em var(--slate)}
+#log-list li.round{padding-bottom:.7em;font:700 .9em var(--serif);letter-spacing:.2em;color:var(--brass)}
+#log-list li.round::before{border-radius:.1em;transform:rotate(45deg);background:var(--brass)}
+#log-list time{display:block;font-size:.72em;color:var(--mute);letter-spacing:.08em}
+#log-list li>b{color:var(--pc)} #log-list svg{font-size:1.05em} #log-list .el{color:var(--el)}
+
+/* =========================================================
+   5. 微互動動畫（供引擎以 class 觸發）
+   ========================================================= */
+@keyframes pulse{50%{opacity:.35;transform:scale(.88)}}
+@keyframes bob{50%{transform:translateY(-.15em)}}
+@keyframes twinkle{50%{filter:brightness(1.6) drop-shadow(0 0 .3em var(--el))}}
+@keyframes hit{0%{transform:translate(0)}15%{transform:translate(-.25em,.1em) rotate(-4deg);filter:brightness(3) saturate(0)}35%{transform:translate(.2em,-.1em) rotate(3deg)}55%{transform:translate(-.12em,0)}100%{transform:none;filter:none}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.9) translateY(-.2em);color:#fff;text-shadow:0 0 .5em var(--brass-hi)}100%{transform:scale(1)}}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.35)}100%{transform:rotate(1080deg) scale(1)}}
+.fx-hit{animation:hit .45s ease-out}
+.fx-score{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.fx-roll{animation:roll .7s cubic-bezier(.3,.8,.3,1)}
+/* 矮螢幕（約 9:16，如 375×667、360×640）：壓縮卡牌高度與速查區，確保整頁不滾動 */
+
+/* 精簡模式（JS 依實際可用高度切換 #app.compact） */
+#app.compact .cupnote{white-space:nowrap}
+#app.compact #player-hand .card{aspect-ratio:1/1.1}
+#app.compact #recruit-board .card{aspect-ratio:1/1}
+#app.compact .mkt .scale{display:none}
+#app.compact #center{gap:.7em}
+#app.compact #cheat{grid-template-columns:minmax(0,1fr);padding:.7em .5em .25em}
+#app.compact #counter-ring,#app.compact .cheat-cap,#app.compact .war-row .u,#app.compact .war-row .fxl{display:none}
+#app.compact .war-row .fxs.u0{display:inline}
+#app.compact .war-row.up .fxs.u0{display:none}
+#app.compact .war-row.up .fxs.u2{display:inline}
+#app.compact .war-row .fxl.u2,#app.compact .war-row.up .fxl.u2{display:none}
+#app.compact .war-grid{grid-template-columns:1fr 1fr}
+#app.compact .cheat-body{gap:.2em;font-size:.72em}
+#app.compact .reward,#app.compact .cupnote{padding-top:.2em}
+#app.compact .side-col .lane .chip{font-size:.78em;margin-top:.45em}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

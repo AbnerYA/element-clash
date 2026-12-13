@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>實體桌遊示意</title>
+<style>
+
+.tradeA4{width:297mm;height:210mm;box-sizing:border-box;padding:7mm;margin:18px auto;overflow:hidden}.tradeA4 .track{grid-template-columns:15mm repeat(13,19mm);gap:1.2mm;margin-bottom:1.2mm;justify-content:center}.tradeA4 .lbl svg{width:13mm!important;height:18.2mm!important}#tradePanel .slot{border-color:#222;background:#f7f7f7}#tradePanel .pill{background:#fff;color:#222}#tradePanel .price{color:#9a7a30}#tradePanel .mini{background:#777}
+:root{--bg:#1b1d22;--panel:#26292f;--ink:#e9e4d8;--dim:#9a958a;--line:#4a4d55;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+.wrap{max-width:1900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:34px 0 10px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:14px;margin:18px 0 8px;color:var(--ink)}
+.sub,.note{color:var(--dim);font-size:13px}.note{margin-top:8px}
+.tag{display:inline-block;background:#3a3d45;border-radius:4px;padding:0 6px;font-size:12px;margin-right:4px;color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+svg text{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+.track{display:grid;grid-template-columns:46px repeat(13,1fr);gap:4px;align-items:center;margin-bottom:6px}
+.slot{aspect-ratio:5/7;border:1px dashed var(--line);border-radius:4px;position:relative}
+.rc{position:absolute;inset:2px;border-radius:3px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px #0008}
+.rc svg{width:60%;height:60%}
+.price{font-size:12px;text-align:center;color:var(--gold)}
+.lbl{display:flex;align-items:center;gap:4px;font-size:12px}
+.rule{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:#0d0f13;border:1px solid #8a6c3e;border-radius:14px;padding:3px 10px;display:flex;align-items:center;gap:5px;font-size:12px}
+.mini{width:10px;height:14px;border-radius:2px;background:#ccc;display:inline-block}
+.cards{display:flex;flex-wrap:wrap;gap:12px}
+.cards svg{width:170px;height:238px;filter:drop-shadow(0 3px 5px #000a)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.legend div{display:flex;align-items:center;gap:8px;background:#0d0f13;border-radius:6px;padding:6px 8px;font-size:13px}
+.legend .legend-group{grid-column:1/-1;color:var(--gold);font-weight:800;margin-top:6px;border-bottom:1px solid var(--line)}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.comp div{background:#0d0f13;border-radius:6px;padding:8px 10px;font-size:13px}
+.comp b{color:var(--gold)}
+.ic{width:24px;height:24px;flex:none}
+.print-button{margin-top:12px;padding:7px 12px;border:1px solid var(--gold);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.print-sheet h2{margin:0 0 2mm;padding:0;border:0;color:#222;font-size:13pt;line-height:6mm}
+.skip-print{outline:3px dashed #d0543f}.skip-tag{margin-left:3mm;padding:0 2mm;background:#d0543f;color:#fff;font-size:10pt;border-radius:2px}
+.print-sheet h3{margin:0 0 .5mm;color:#222;font-size:8pt;line-height:3.2mm}
+.print-cards{display:grid;grid-template-columns:repeat(6,46mm);gap:1mm;justify-content:center}
+.print-cards>svg{display:block;width:46mm;height:64.4mm;outline:.2mm solid #9a958a}
+.print-captains{grid-template-columns:repeat(4,63mm)}.print-dip{grid-template-columns:repeat(5,46mm)}
+.print-captains>svg{width:63mm;height:88mm}
+.print-accessories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1mm 4mm}
+.print-token-group{margin-bottom:1mm}
+.print-tokens{display:grid;grid-template-columns:repeat(8,15.5mm);gap:.55mm}
+.print-tokens svg{display:block;width:15.5mm;height:15.5mm}
+.print-closures{display:grid;grid-template-columns:repeat(4,53.2mm);gap:1mm 3mm;justify-content:center}
+.print-closures svg{display:block;width:53.2mm;height:21.66mm}.print-relic-extra{grid-column:2/5;align-self:start;padding-left:2mm}.print-relic-extra .print-tokens{grid-template-columns:repeat(11,15.5mm)}.tradeA4 .print-closures{grid-template-columns:repeat(4,46mm)}.tradeA4 .print-closures svg{width:46mm;height:18.7mm}.tradeA4 h3{font-size:8pt;margin:1mm 0 .5mm}
+#legend-sheet h2{margin:0 0 2mm;padding:0 0 2mm;border-bottom:.3mm solid #b6a580;color:#222;font-size:16pt}
+#legend-sheet .legend-quads{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,141mm);gap:0}#legend-sheet .legend-quads>.legend{box-sizing:border-box;padding:2mm;border:.3mm dashed #999;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8mm 1.2mm!important;align-content:start;overflow:hidden}#legend-sheet .legend-quads .legend>div.x,#legend-sheet .legend-quads>.legend>div{min-height:4.6mm!important;box-sizing:border-box;padding:.5mm 1.2mm!important;gap:1.2mm!important;font-size:7pt!important;line-height:1.15}#legend-sheet .legend-quads .legend .legend-group{grid-column:1/-1;margin:.6mm 0 0!important;font-size:7.5pt!important;font-weight:800}#legend-sheet .legend-quads .legend div .ic{width:3.6mm!important;height:3.6mm!important;flex:none}
+#legend-sheet .legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6mm 2.2mm}
+#legend-sheet .legend div{min-height:13mm;padding:1.5mm 2.5mm;gap:2mm;background:white;border:.25mm solid #d8d1c6;border-radius:1.5mm;font-size:10.5pt;break-inside:avoid}
+#legend-sheet .legend .legend-group{min-height:0;margin:2mm 0 0;background:#f3ebdc;color:#473c28;font-size:11pt}
+#legend-sheet .legend .ic{width:7mm!important;height:7mm!important}
+@media screen{
+ #print-sheets,#legend-sheet{overflow-x:auto}
+ .a4-paper{width:297mm;min-height:210mm;margin:18px auto;padding:7mm;background:white;color:#222}
+ #legend-sheet .legend-page{width:210mm;min-height:297mm}
+}
+@page{size:A4 landscape;margin:7mm}@page legend{size:A4 portrait;margin:7mm}
+@media print{
+ body{margin:0;background:white;color:#222;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wrap{max-width:none;margin:0;padding:0}
+ .wrap>:not(#print-sheets):not(#legend-sheet){display:none}
+ #legend-sheet .legend-page{page:legend;width:196mm;padding:0;margin:0;break-after:page}#legend-sheet .legend-quads{grid-template-rows:repeat(2,141mm)}
+ .print-sheet{break-after:page;break-inside:avoid}
+ .print-sheet:last-child{break-after:auto}
+ .skip-print{display:none!important}
+ .print-legend #print-sheets,.print-legend .print-button{display:none}
+ .print-legend .wrap>#legend-sheet{display:block}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-wind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9b98a6"/><path d="M5 9h9a2.5 2.5 0 1 0-2.5-2.5M5 13h12a2.5 2.5 0 1 1-2.5 2.5M5 17h6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#8a5a44"/><path d="M4 17l5-8 3 4 2-3 6 7z" fill="#111"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86b0"/><path d="M12 4c3 4.5 5 7 5 9.5a5 5 0 0 1-10 0C7 11 9 8.5 12 4z" fill="#fff"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e8c21e"/><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .5 2 1.5 2.5 2 3 .5-3-1-5 1-8z" fill="#111"/></symbol>
+<symbol id="i-anyel" viewBox="0 0 24 24"><path d="M12 12V1A11 11 0 0 1 23 12z" fill="#a9773f"/><path d="M12 12h11a11 11 0 0 1-11 11z" fill="#3f86c9"/><path d="M12 12v11A11 11 0 0 1 1 12z" fill="#d4543f"/><path d="M12 12H1A11 11 0 0 1 12 1z" fill="#ececec"/><circle cx="12" cy="12" r="4" fill="#fff"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9b04a" stroke="#8a6c1e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#8a6c1e" stroke-width="2"/></symbol>
+<symbol id="i-keepx" viewBox="0 0 24 24"><use href="#i-keep" width="24" height="24"/><use href="#i-x" x="3" y="3" width="18" height="18"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.6z" fill="#c9a45c" stroke="#6a5020" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 7.6l1.4 3.1 3.4.3-2.6 2.3.8 3.3L12 14.8l-3 1.8.8-3.3-2.6-2.3 3.4-.3z" fill="#fff"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/></symbol>
+<symbol id="i-cardq" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">?</text><path d="M3 4l18 16M21 4L3 20" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M3 4l18 16M21 4L3 20" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-cardsteal" viewBox="0 0 24 24"><rect x="2" y="2" width="13" height="18" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/><text x="8.5" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">?</text><path d="M12 14h9M17 10l4 4-4 4" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14h9M17 10l4 4-4 4" stroke="#c0392b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6b2a22" stroke="#3a120e" stroke-width="1"/><circle cx="12" cy="12" r="9" fill="none" stroke="#e6d3a8" stroke-width=".8"/><path d="M7.5 17v-5h1v-1.5h1V12h1.2V9.5L12 7.5l1.3 2V12h1.2v-1.5h1V12h1v5z" fill="#e6d3a8"/><circle cx="17" cy="9" r=".9" fill="#e6d3a8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2b2f45" stroke="#e0c34a" stroke-width="1.5"/><path d="M13 3l-6 10h5l-1 8 6-10h-5z" fill="#e0c34a"/></symbol>
+<symbol id="i-boltpoints" viewBox="0 0 24 24"><use href="#i-bolt"/><circle cx="17.5" cy="16.5" r="5.1" fill="#e0c34a" stroke="#2b2f45" stroke-width=".9"/><text x="17.5" y="19.1" text-anchor="middle" font-size="7.5" font-weight="900" fill="#2b2f45">2</text></symbol>
+<symbol id="i-doublepip" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#555"/><use href="#i-sword" x="2" y="6" width="11" height="11"/><text x="21" y="15" text-anchor="end" font-size="7.5" font-weight="900" fill="#222">×2</text></symbol>
+<symbol id="i-strikes" viewBox="0 0 24 24"><use href="#i-sword" x="0" y="0" width="11" height="11"/><use href="#i-sword" x="0" y="12" width="11" height="11"/><path d="M10 5h7m-2-2 2 2-2 2m-5 10h7m-2-2 2 2-2 2" fill="none" stroke="#555" stroke-width="1.2"/><rect x="19" y="1" width="3" height="10" rx="1" fill="#d4543f"/><rect x="19" y="13" width="3" height="10" rx="1" fill="#d4543f"/></symbol>
+<symbol id="i-frontmove" viewBox="0 0 24 24"><path d="M2 17h20m-18 0v4m8-4v4m8-4v4M6 11h12m-4-3 4 3-4 3" fill="none" stroke="#555" stroke-width="1.4"/><path d="M8 2h8l-4 5z" fill="#c9a45c" stroke="#555" stroke-width=".8"/></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="M19 3l-9 9-2-2-2 2 3 3-4 4 2 2 4-4 3 3 2-2-2-2 9-9V3z" fill="#b9c2cc" stroke="#2a2a2a" stroke-width=".8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#6f7c8c" stroke="#333" stroke-width="1.2"/></symbol>
+<symbol id="i-both" viewBox="0 0 24 24"><path d="M11 20L3 6M13 20l8-14M3 12V6h6M21 12V6h-6" stroke="#333" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star3ok" viewBox="0 0 24 24" overflow="visible"><rect x="-2" y="1" width="28" height="13" rx="2.5" fill="#fff" stroke="#333" stroke-width="1.6"/><text x="12" y="11" text-anchor="middle" font-size="8.5" font-weight="900" fill="#333">3★↑</text><path d="M7 18.5l3.5 3.5L18 15" stroke="#2e9e4a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-tshield1" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#d9a520" stroke="#333" stroke-width="1.4" stroke-dasharray="2.5 1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" stroke="#333" stroke-width=".6">1</text></symbol>
+<symbol id="i-tshield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#d9a520" stroke="#333" stroke-width="1.4" stroke-dasharray="2.5 1.5"/><path d="M12 6v11M8 10h8" stroke="#fff" stroke-width="2.4"/></symbol>
+<symbol id="i-boom" viewBox="0 0 24 24"><path d="M12 1l2.5 6 6-2.5-3 5.5 5.5 2-5.5 2.5 3 5.5-6-2.5L12 23l-2.5-6-6 2.5 3-5.5L1 12l5.5-2.5-3-5.5 6 2.5z" fill="#e8742f"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" fill="#d4543f"/></symbol>
+<symbol id="i-heartzero" viewBox="0 0 24 24"><use href="#i-heart"/><text x="12" y="14.5" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">0</text></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><g stroke="#2a2a2a" stroke-width="1"><path d="M3 17v2.5a9 3 0 0 0 18 0V17" fill="#a3a8b0"/><ellipse cx="12" cy="17" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 12.5v2.5a9 3 0 0 0 18 0v-2.5" fill="#a3a8b0"/><ellipse cx="12" cy="12.5" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 8v2.5a9 3 0 0 0 18 0V8" fill="#a3a8b0"/><ellipse cx="12" cy="8" rx="9" ry="3" fill="#e2e5e9"/></g></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><circle cx="12" cy="14" r="4.2" fill="#8a3a3a"/><path d="M4 24c0-4.5 3.5-6.5 8-6.5s8 2 8 6.5z" fill="#8a3a3a"/></symbol>
+<symbol id="i-self" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#2f6fb5"/><path d="M3 24c0-6 4-9 9-9s9 3 9 9z" fill="#2f6fb5"/></symbol>
+<symbol id="i-foe"viewBox="0 0 24 24"><use href="#i-head"/><path d="M12 8V1M9 4l3-3 3 3"stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-foe2" viewBox="0 0 24 24"><use href="#i-head"/><path d="M10 8L4 2M14 8l6-6M4 6V2h4M20 6V2h-4"stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-foeone" viewBox="0 0 24 24"><use href="#i-head"/><path d="M10 8L4 2M4 6V2h4" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 8l6-6" stroke="#333" stroke-width="1.8" stroke-dasharray="2 1.5"/><path d="M20 6V2h-4" stroke="#333" stroke-width="1.8" fill="none" opacity=".55"/></symbol>
+<symbol id="i-anyfoe" viewBox="0 0 24 24"><use href="#i-head"/><text x="12" y="9" text-anchor="middle" font-size="10" font-weight="900" fill="#333">?</text></symbol>
+<symbol id="i-anyfoe2" viewBox="0 0 24 24"><use href="#i-head"/><text x="12" y="8.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#333">2x？</text></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V8h3v3h3V8h2v3h2V8h2v3h3V8h3v13z" fill="#777"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5" stroke="#555" stroke-width="2.5" fill="none"/><path d="M14 3h5v5" stroke="#555" stroke-width="2.5" fill="none"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-emptyline" viewBox="0 0 24 24" overflow="visible"><g transform="translate(5 -1) scale(.58)"><use href="#i-pip"/><path d="M3 3l18 18M21 3L3 21" stroke="#d03a30" stroke-width="3.4" stroke-linecap="round"/></g><path d="M3 18h16M14 13.5l5 4.5-5 4.5" stroke="#333" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2e9e4a" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">B</text></symbol>
+<symbol id="i-ls" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#d03a30" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12C5 6 19 6 22.5 12 19 18 5 18 1.5 12z" fill="#fff" stroke="#333" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="#2f6fb5"/><circle cx="12" cy="12" r="1.8" fill="#111"/></symbol>
+<symbol id="i-eyenew" viewBox="0 0 24 24" overflow="visible"><use href="#i-newtag" x="2" y="5" width="20" height="20"/><use href="#i-eye" x="5" y="-5" width="14" height="14"/></symbol>
+<symbol id="i-atk" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#c0392b" stroke="#fff" stroke-width="1"/><path d="M18 4l-8 8-2-2-1.5 1.5 2.5 2.5-3.5 3.5 1.5 1.5 3.5-3.5 2.5 2.5L14.5 16l-2-2 8-8V4z" fill="#fff"/></symbol>
+<symbol id="i-def" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#2f6fb5" stroke="#fff" stroke-width="1"/><path d="M12 4l6.5 2.4v4.8c0 4-2.8 7.2-6.5 8.8-3.7-1.6-6.5-4.8-6.5-8.8V6.4z" fill="#fff"/></symbol>
+<symbol id="i-eqres" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2ecdf" stroke="#555" stroke-width="2"/><path d="M9 10.3h6M9 13.7h6" stroke="#333" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-card1" viewBox="0 0 24 24" overflow="visible"><use href="#i-card"/><text x="23" y="5" font-size="8" font-weight="900" fill="#222">1</text></symbol>
+<symbol id="i-pipnew" viewBox="0 0 24 24" overflow="visible"><use href="#i-pip" x="1" y="5" width="22" height="22"/><use href="#i-newtag" x="5" y="-4" width="14" height="14"/></symbol>
+<symbol id="i-counterself" viewBox="0 0 24 24" overflow="visible"><use href="#i-counter" x="-3" y="1" width="13" height="13"/><use href="#i-self" x="7" y="3" width="18" height="18"/></symbol>
+<symbol id="i-qres"viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2ecdf" stroke="#9a958a" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="900" fill="#333">?</text></symbol>
+<symbol id="i-shieldx1"viewBox="0 0 24 24" overflow="visible"><rect x="-4" y="2" width="32" height="19.5" rx="3" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="3" y="17.5" text-anchor="middle" font-size="15" font-weight="900" fill="#222">1</text><use href="#i-shield" x="9" y="3" width="17" height="17"/><path d="M0 4l24 16M24 4L0 20" stroke="#d03a30" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-boomself"viewBox="0 0 24 24" overflow="visible"><g transform="translate(12 12) scale(1.3) translate(-12 -12)"><use href="#i-boom"/></g><g transform="translate(6.5 5.5) scale(.46)"><circle cx="12" cy="12" r="12" fill="#fff"/><g transform="translate(2.4 1.2) scale(.8)"><use href="#i-self"/></g></g></symbol>
+<symbol id="i-boltx" viewBox="0 0 24 24"><use href="#i-bolt"/><path d="M4 4l16 16M20 4L4 20" stroke="#d03a30" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-start"viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3d7a4a"/><path d="M9 7l8 5-8 5z" fill="#fff"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7a3d3d"/><rect x="8" y="8" width="8" height="8" fill="#fff"/></symbol>
+<symbol id="i-newtag" viewBox="3.5 2.5 17 17" overflow="visible"><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="#e0c34a" stroke="#7a5a1e" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="6.5" font-weight="900" fill="#333">新</text></symbol>
+<symbol id="i-counter" viewBox="0 0 24 24"><g stroke="#2a2a2a" stroke-width="1.2" stroke-linejoin="round"><path d="M11 2.1L12.5 7 9.5 10.5 12 14 10 17.5 11 21.9A10 10 0 0 1 11 2.1z" fill="#8a8f97" transform="translate(-1.2 0)"/><path d="M13 2.1A10 10 0 0 1 13 21.9L12 17.5 14 14 11.5 10.5 14.5 7z" fill="#a9aeb6" transform="translate(1.2 0)"/></g><path d="M12 1L13.3 7 10.6 10.5 13 14 11 17.5 12 23" stroke="#d03a30" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="i-newtag2" viewBox="3.5 2.5 17 17" overflow="visible"><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="#e0c34a" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="none" stroke="#7a5a1e" stroke-width=".8"/><path d="M9 8.5l6 6M15 8.5l-6 6" stroke="#56b4e9" stroke-width="3" stroke-linecap="round"/><path d="M9 8.5l6 6M15 8.5l-6 6" stroke="#d03a30" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-x"viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#b04030" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-no"viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#b04030" stroke-width="2.5"/><path d="M6 6l12 12" stroke="#b04030" stroke-width="2.5"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M7 22V9H5V3h3v2h2V3h4v2h2V3h3v6h-2v13z" fill="currentColor" stroke="#000" stroke-width=".8"/><rect x="10.5" y="13" width="3" height="5" rx="1.5" fill="#000" fill-opacity=".5"/></symbol>
+<symbol id="i-keep" viewBox="0 0 24 24"><path d="M1 22V10h3V7h2v3h2V4h2v2h1V2h2v4h1V4h2v6h2V7h2v3h3v12z" fill="currentColor" stroke="#000" stroke-width=".8"/><path d="M10 22v-5a2 2 0 0 1 4 0v5z" fill="#000" fill-opacity=".5"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<h1>實體桌遊示意 · 灰盒版</h1>
+<button type="button" class="print-button" onclick="window.print()">列印整套 A4</button>
+<div class="sub">依 V4 規則＋測試模式 1、2（現行唯一規則：外交得標可選任一公開隊長、聖物於出戰階段兌換（1 戰略點＋9 分）、公開隊長／聖物被拿走立即補、起始隊長暗牌、火 3★ 改為鬥火（出戰得 1 戰略點、不限次數），無炎座）與遊戲內現行卡片資料（隊長 8、外交卡 15、聖物 5、外交軌技能 12）。圖示為暫定，正式卡面再換美術。</div>
+
+<div id="print-sheets"></div>
+<div id="legend-sheet">
+<section class="a4-paper legend-page">
+<div class="legend-quads" id="legend"></div>
+</section>
+</div>
+
+<h2>① 桌面俯視：共用外交軌板（A4）＋ 四塊高地板</h2>
+<div class="panel" style="overflow-x:auto"><svg id="table" viewBox="0 0 1960 934" style="width:100%;min-width:1100px;display:block"></svg>
+</div>
+
+<div class="grid2" style="display:none">
+<div>
+<h2>② 傭兵貿易軌板（＝唯一的資源牌庫）</h2>
+<div class="panel tradeA4" id="tradePanel" style="border:2px solid #c9a45c;background:#fff;color:#222"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px"><div style="display:inline-block;padding:3px 14px;border:1.5px solid #c9a45c;border-radius:5px;background:rgba(201,164,92,.25);color:#c9a45c;font-weight:900;font-size:15px">2.傭兵貿易</div><div class="rule" style="margin:0">
+ <div class="pill"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:900;margin-right:4px">1</span><span class="mini"></span>→ <span style="display:inline-flex;align-items:center;gap:1px">+<svg width="18" height="18" style="vertical-align:middle"><use href="#i-ls" width="18" height="18"/></svg><svg width="18" height="18" style="vertical-align:middle"><use href="#i-coin" width="18" height="18"/></svg></span></div>
+ <div class="pill"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:900;margin-right:4px">2</span><span class="mini"></span><span class="mini"></span></div>
+ <div class="pill"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#111;color:#fff;font-size:11px;font-weight:900;margin-right:4px">3</span><span class="mini"></span><span class="mini"></span><span class="mini" style="background:#2e9e4a;border-color:#2e9e4a"></span>→ <span style="display:inline-flex;align-items:center;gap:1px">−<svg width="18" height="18" style="vertical-align:middle"><use href="#i-lb" width="18" height="18"/></svg><svg width="18" height="18" style="vertical-align:middle"><use href="#i-coin" width="18" height="18"/></svg></span></div>
+</div></div>
+<div id="trade"></div>
+<div class="rule">
+ <div style="align-self:center;font-size:13px">賣出／回收 → 放回 <b style="color:var(--gold)">最右空格</b></div>
+ <div id="tradeNote" style="display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+
+</div>
+
+<script>
+const EL=['wind','earth','water','fire'],ELN={wind:'風',earth:'地',water:'水',fire:'火'},
+COL={wind:'#9b98a6',earth:'#8a5a44',water:'#2f86b0',fire:'#e8c21e'},PC=['#c0303f','#a66bd3','#e8742a','#f2f2f2'],PCT=['#c0303f','#9a5ec8','#e0702a','#7a7a7a'],PN=['1P','2P','3P','4P'];
+const u=(id,s=24)=>`<svg class="ic" style="width:${s}px;height:${s}px"><use href="#i-${id}"/></svg>`;
+/* tokens：字串＝圖示 id；以 # 開頭＝文字 */
+function tw(t,s){if(t[0]==='%')return tw('@'+t.slice(1),s*.5)+2;if(t[0]==='~')return (t.length-1)*s*.34+1;if(t==='['||t===']')return s*.35;if(t[0]==='@'){const m=t.slice(1).replace(/[0-9.]/g,'');return m.length*s*.66+(t.length-1-m.length)*s*.36+s*1.6}if(t==='#/')return s*.34;if(t==='arrow')return s*.7;return t[0]==='#'?[...t.slice(1)].reduce((a,c)=>a+(c==='−'?s*.48:c.charCodeAt(0)>255?s*.78:s*.5),0)+2:s+1}
+function toks(arr,x,y,s,col='#222',maxW){let w=arr.reduce((a,t)=>a+tw(t,s),0);if(maxW&&w>maxW){s=s*maxW/w;w=maxW}
+ let o='',cx=x,bx=0;arr.forEach(t=>{if(t[0]==='%'){o+=toks(['@'+t.slice(1)],cx,y+s*.25,s*.5,col).svg;cx+=tw(t,s);return}if(t[0]==='~'){o+=`<text x="${cx}" y="${y+s*.68}" font-size="${s*.6}" font-weight="800" fill="${col}">${t.slice(1)}</text>`}else if(t==='['){bx=cx}else if(t===']'){o+=`<rect x="${bx+1}" y="${y-1}" width="${cx+s*.35-bx-2}" height="${s+2}" rx="${s*.2}" fill="none" stroke="#9a958a" stroke-width="1.2"/>`}else if(t[0]==='@'){const PH={開:'#d0543f',傭:'#c9a45c',外:'#56b4e9',出:'#4caf6a',聖:'#9b6bc9'},c=PH[t.replace(/^@[0-9.]*/,'')[0]]||'#666',ww=tw(t,s);o+=`<rect x="${cx+s*.35}" y="${y+1}" width="${ww-s*.7}" height="${s-2}" rx="${s*.2}" fill="${c}" fill-opacity="${t.includes('聖')?1:.25}" stroke="${c}" stroke-width="1.5"/><text x="${cx+ww/2}" y="${y+s*.7}" font-size="${s*.66}" font-weight="900" fill="${t.includes('聖')?'#fff':c}" text-anchor="middle">${t.slice(1)}</text>`}else if(t[0]==='#'){o+=`<text x="${cx}" y="${y+s*.72}" font-size="${s*.78}" font-weight="800" fill="${col}">${t.slice(1)}</text>`}else o+=`<use href="#i-${t}" x="${t==='arrow'?cx-s*.15:cx}" y="${y}" width="${s}" height="${s}"/>`;cx+=tw(t,s)});return {svg:o,w}}
+function ctoks(arr,cx,y,s,col,maxW){const m=toks(arr,0,y,s,col,maxW);return toks(arr,cx-m.w/2,y,s,col,maxW).svg}
+
+/* ---------- 資料 ---------- */
+const CAPT=[
+ {n:'暗影刺客',o:'游擊',lv:[['foe','cardq'],['anyfoe','cardq'],['anyfoe2','#各','cardq']]},
+ {n:'竊盜者',o:'劫掠',lv:[['foe','#−1','coin','arrow','self','#+1','coin'],['foe','#−2','coin','arrow','self','#+2','coin'],['foe','#−4','coin','#/','self','#+4','coin']]},
+ {n:'十字軍',o:'堅守',lv:[['#+1','tshield'],['#+2','tshield'],['#+2','tshield','/n','#離場','tshield','arrow','anyfoe','#，','self','#+4','coin']]},
+ {n:'戰略家',o:'調查',lv:[['newtag','#→','x'],['newtag','arrow','foeone','pip','#/','x'],['newtag2','arrow','foeone','pip','#/','x']]},
+ {n:'牧師',o:'築壘',lv:[['heart','#+3'],['heart','#+6'],['heart','#+6','#,','both','#+1','tshield1']]},
+ {n:'神射手',o:'突襲',lv:[['foe','boom','#2'],['foeone','boom','#2'],['foeone','boom','#2','#，破壞','again']]},
+ {n:'長征騎士',o:'伏擊',lv:[['foe','#−1','pip'],['foeone','#−1','pip'],['foeone','#−1','pip','#，','self','#+1','pip']]},
+ {n:'召喚師',o:'徵召',lv:[['#價格≤2','card'],['card'],['foe','cardsteal','self','#/','card']]}];
+const BEATS={wind:'earth',earth:'water',water:'fire',fire:'wind'};
+const ARMY={wind:[6,1],earth:[4,2],water:[3,3],fire:[2,5]};
+const one=(el,n,cup,any)=>({eff:[el,'#+'+n+'★'].concat(any?['anyel','#+1★']:[]),cup}),
+ tri=(a,b,c)=>({eff:[a,b,c,'#+1★']}),anyc=(n,cup)=>({eff:['anyel','#+'+n+'★'],cup});
+const RC=[null,one('wind',2,0),one('water',2,1),one('earth',2,0),one('fire',2,1),anyc(2,0),
+ tri('wind','earth','water'),tri('earth','water','fire'),tri('water','fire','wind'),tri('fire','wind','earth'),anyc(2,1),
+ one('earth',2,0,1),one('fire',2,0,1),one('water',2,0,1),one('wind',2,0,1),anyc(3,1)];
+const RREQ=[null,[['fire','wind'],0],[['fire','water'],0],[['fire','earth'],0],[['fire','fire'],0],[['fire','fire'],2],
+ [['water','earth'],0],[['water','water'],0],[['water','fire'],0],[['water','wind'],0],[['fire','fire'],2],
+ [['earth','earth'],0],[['earth','fire'],0],[['earth','water'],0],[['earth','wind'],0],[['water','water'],2]];
+const RELICS=[['疾風',['wind','wind'],11],['嵐岩',['wind','earth'],10],['潮風',['wind','water'],9],['沃土',['earth','water'],8],['烈風',['wind','fire'],8]];
+const SK={wind:{2:['纏印',['star3ok','arrow','bolt']],3:['蓄雷',['counter','arrow','bolt']],5:['雷爆',['start','#/','end','boltx','arrow','boom','#5']]},
+ earth:{2:['岩壁',['emptyline','#+1','shield']],3:['地脈',['boomself','arrow','card1','# ']],5:['不朽',['start','#1','tower','#：2','coin']]},
+ water:{2:['擬態',['%4.出戰','water','#=','anyel']],3:['泉湧',['lb','~−1','coin','#/','ls','~+1','coin']],5:['洪流',['end','card']]},
+ fire:{2:['灼熱',['sword','# ','shieldx1','# ']],3:['鬥火',['pipnew','arrow','sp']],5:['燎原',['sword','#+3']]}};
+
+/* ---------- 卡面 ---------- */
+let CLIP=0;
+function captSVG(c,on,w=190,h=266){const id='cl'+(CLIP++);let s=`<rect width="${w}" height="${h}" rx="10" fill="#f2ecdf"/>
+ <clipPath id="${id}"><rect x="6" y="6" width="${w-12}" height="112" rx="7"/></clipPath>
+ <rect x="6" y="6" width="${w-12}" height="112" rx="7" fill="#3a3d45"/>
+ <image href="設計稿素材/隊長/${c.n}.png" x="6" y="6" width="${w-12}" height="112" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id})"/>
+ <rect x="6" y="92" width="${w-12}" height="26" fill="#000" fill-opacity=".55" clip-path="url(#${id})"/>
+ <rect x="10" y="10" width="40" height="20" rx="4" fill="#c9a45c" stroke="#5a4520"/><text x="30" y="24" font-size="12" font-weight="800" fill="#222" text-anchor="middle">隊長</text>
+ <text x="14" y="111" font-size="16" font-weight="800" fill="#fff">${c.n}</text><text x="${w-14}" y="111" font-size="11" fill="#ddd" text-anchor="end">${c.o}</text>`;
+ c.lv.forEach((r,i)=>{const y=122+i*47;s+=`${i?`<line x1="8" y1="${y}" x2="${w-8}" y2="${y}" stroke="#cfc6b3"/>`:''}
+  ${i===on?`<rect x="4" y="${y+2}" width="${w-8}" height="43" rx="6" fill="#e9d9a8"/>`:''}
+  <circle cx="20" cy="${y+24}" r="11" fill="${i===on?'#c9a45c':'#333'}"/><text x="20" y="${y+28}" font-size="11" fill="${i===on?'#222':'#f2ecdf'}" text-anchor="middle" font-weight="800">${['Ⅰ','Ⅱ','Ⅲ'][i]}</text>
+  ${r.includes('/n')?(()=>{const k=r.indexOf('/n');return toks(r.slice(0,k),37,y+3,19,'#222',w-45).svg+toks(r.slice(k+1),37,y+24,19,'#222',w-45).svg})():toks(r,37,y+12,24,'#222',w-45).svg}`});return s}
+function captBackSVG(w=190,h=266){const id='cb'+(CLIP++),G='#c9a45c';
+ const star=(cx,cy,r)=>{let d='';for(let k=0;k<8;k++){const a=k*Math.PI/4,a2=a+Math.PI/8;d+=(k?'L':'M')+(cx+r*Math.sin(a)).toFixed(1)+','+(cy-r*Math.cos(a)).toFixed(1)+'L'+(cx+r*.42*Math.sin(a2)).toFixed(1)+','+(cy-r*.42*Math.cos(a2)).toFixed(1)}return `<path d="${d}Z" fill="${G}"/>`};
+ let s=`<defs><radialGradient id="${id}" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#3b3f4c"/><stop offset="1" stop-color="#14161b"/></radialGradient>
+ <pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 7H14M7 0V14" stroke="${G}" stroke-opacity=".09" stroke-width="1"/></pattern></defs>
+ <rect width="${w}" height="${h}" rx="10" fill="url(#${id})"/><rect width="${w}" height="${h}" rx="10" fill="url(#${id}p)"/>
+ <rect x="7" y="7" width="${w-14}" height="${h-14}" rx="7" fill="none" stroke="${G}" stroke-width="2"/>
+ <rect x="12" y="12" width="${w-24}" height="${h-24}" rx="5" fill="none" stroke="${G}" stroke-width=".8" stroke-dasharray="3 3"/>
+ ${[[12,12],[w-12,12],[12,h-12],[w-12,h-12]].map(([x,y])=>`<path d="M${x} ${y-7}L${x+7} ${y}L${x} ${y+7}L${x-7} ${y}Z" fill="${G}"/>`).join('')}
+ <circle cx="${w/2}" cy="100" r="50" fill="none" stroke="${G}" stroke-width="2.5"/><circle cx="${w/2}" cy="100" r="43" fill="none" stroke="${G}" stroke-width="1" stroke-dasharray="2 3"/>
+ ${star(w/2,100,36)}
+ <path d="M${w/2-17} 108L${w/2-21} 88L${w/2-9} 97L${w/2} 82L${w/2+9} 97L${w/2+21} 88L${w/2+17} 108Z" fill="#1c1e24" stroke="${G}" stroke-width="1.5"/>
+ <line x1="22" y1="168" x2="${w-22}" y2="168" stroke="${G}" stroke-width="1"/>`;
+ [1,2,3].forEach((n,i)=>{const y=185+i*24;s+=`<circle cx="30" cy="${y}" r="9" fill="none" stroke="${G}" stroke-width="1.5"/>
+  ${Array.from({length:n},(_,j)=>`<circle cx="${30+(j-(n-1)/2)*4.6}" cy="${y}" r="1.8" fill="${G}"/>`).join('')}
+  <line x1="46" y1="${y}" x2="${w-24}" y2="${y}" stroke="${G}" stroke-opacity=".35" stroke-dasharray="2 4"/>`});
+ return s}function rcSVG(k){const r=RC[k],q=RREQ[k],t=k<=5?'Ⅰ':k<=10?'Ⅱ':'Ⅲ';
+ let s=`<rect width="190" height="266" rx="10" fill="#e8dfcb" stroke="#8a6c3e" stroke-width="2"/>
+ <text x="12" y="24" font-size="14" font-weight="800" fill="#555">${t}</text><text x="178" y="24" font-size="12" fill="#888" text-anchor="end">外交 #${k}</text>
+ <rect x="10" y="34" width="170" height="80" rx="8" fill="#d8ccb0"/><text x="95" y="50" font-size="10" fill="#777" text-anchor="middle">出價需求</text>
+ ${ctoks(q[0].concat(q[1]?['#+'+q[1],'coin']:[]),95,60,40,'#222',160)}
+ <text x="95" y="136" font-size="10" fill="#777" text-anchor="middle">▼ 得標</text>
+ ${ctoks(r.eff,95,148,r.eff.length>4?24:34,'#222',170)}
+ ${r.cup?ctoks(['#+1','bolt'],95,196,32,'#222'):''}
+ <use href="#i-sp" x="80" y="230" width="30" height="30"/>`;return s}
+function relicSVG(r){return `<rect width="190" height="266" rx="10" fill="#e6e0f2"/><text x="12" y="24" font-size="16" font-weight="800" fill="#222">${r[0]}</text>
+ <rect x="86" y="8" width="96" height="22" rx="11" fill="#c9b3e6" stroke="#6b4a99"/><text x="98" y="24" font-size="11" font-weight="800" fill="#3a245a">聖物</text><line x1="128" y1="11" x2="128" y2="27" stroke="#6b4a99"/>${toks(['flag','#−'+r[2]],132,11,16,'#8a1c2e',46).svg}
+ <rect x="10" y="38" width="170" height="216" rx="8" fill="#d4cbe6"/><text x="95" y="54" font-size="10" fill="#666" text-anchor="middle">支付</text>
+ ${ctoks(['sp','#1','coin','#9'],95,62,28,'#222')}
+ <line x1="22" y1="101" x2="168" y2="101" stroke="#a99bc4" stroke-dasharray="4 3"/>
+ <rect x="18" y="111" width="32" height="126" rx="5" fill="#fff2c4" stroke="#a99bc4"/>
+ <text x="34" y="168" text-anchor="middle" font-size="19" font-weight="800" fill="#382450"><tspan x="34">折</tspan><tspan x="34" dy="24">抵</tspan></text>
+ <g aria-label="依卡面元素按賣價折抵 0–2 張">
+  ${ctoks(['#按','ls','coin','#折抵'],112,121,14,'#444')}
+  ${ctoks(r[1],112,145,42)}
+ </g>
+ <text x="112" y="205" text-anchor="middle" font-size="11" font-weight="800" fill="#382450">額外</text>
+ ${ctoks(['sp','#1','arrow','#−1','coin'],112,210,18,'#444')}`}
+function resSVG(kind){const g={wind:COL.wind,earth:COL.earth,water:COL.water,fire:COL.fire};
+ if(kind==='all')return `<rect width="190" height="266" rx="10" fill="#333"/><use href="#i-anyel" x="35" y="60" width="120" height="120"/><text x="95" y="220" font-size="22" fill="#fff" font-weight="800" text-anchor="middle">四色</text>`;
+ if(kind.length===2)return `<defs><linearGradient id="g${kind.join('')}" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" stop-color="${g[kind[0]]}"/><stop offset=".5" stop-color="${g[kind[1]]}"/></linearGradient></defs><rect width="190" height="266" rx="10" fill="url(#g${kind.join('')})"/><use href="#i-${kind[0]}" x="22" y="80" width="70" height="70"/><use href="#i-${kind[1]}" x="98" y="80" width="70" height="70"/><text x="95" y="220" font-size="22" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-weight="800" text-anchor="middle">${ELN[kind[0]]}${ELN[kind[1]]}雙色</text>`;
+ return `<rect width="190" height="266" rx="10" fill="${g[kind]}"/><use href="#i-${kind}" x="40" y="55" width="110" height="110"/><text x="95" y="215" font-size="30" fill="${kind==='wind'?'#333':'#fff'}" font-weight="800" text-anchor="middle">${ELN[kind]}</text>`}
+const wrapS=(inner)=>`<svg viewBox="0 0 190 266">${inner}</svg>`;
+{const sm=k=>`<svg viewBox="0 0 190 266" style="width:34px;height:48px">${resSVG(k)}</svg>`;document.getElementById('tradeNote').innerHTML=sm(['wind','water'])+sm(['earth','fire'])+'<span>雙色：每排 2 張</span><span style="width:14px"></span>'+sm('all')+'<span>四色：每排 1 張</span>';}
+
+
+/* ---------- 共用血條 0–20（刻度說明只在最上方畫一次） ---------- */
+const HX=38,CW=17;const cx=i=>HX+i*CW;
+function hpBar(y,p,val){let s=`<text x="10" y="${y+12}" font-size="11" fill="${PCT[p]}" font-weight="800">${PN[p]}</text>`;
+ for(let i=0;i<=20;i++){const m=[0,8,10,15,20].includes(i);s+=`<rect x="${cx(i)}" y="${y}" width="${CW-2}" height="16" rx="2" fill="${i===0?'#333':m?'#777':'#fff'}" stroke="#222" stroke-width=".8"/><text x="${cx(i)+CW/2-1}" y="${y+12}" font-size="8" fill="${m?'#fff':'#222'}" text-anchor="middle">${i}</text>`}
+ if(val!==null)s+=`<rect x="${cx(val)-1}" y="${y-1}" width="${CW}" height="18" rx="2" fill="none" stroke="${PCT[p]}" stroke-width="2.5"/>`;return s}
+function hpScale(y){ // 括號線：塔 10–15、堡壘 15–20；格上標攻／防
+ const br=(a,b,yy,ic,t)=>{const x1=cx(a)+CW/2-1,x2=cx(b)+CW/2-1,m=(x1+x2)/2,gw=t.length*6+12;return `<path d="M${x1} ${yy+8}v-5H${m-gw}M${m+gw} ${yy+3}H${x2}v5" fill="none" stroke="#222" stroke-width="1.5"/><use href="#i-${ic}" x="${m-gw+2}" y="${yy-4}" width="14" height="14" style="color:#222"/><text x="${m-gw+18}" y="${yy+7}" font-size="10" fill="#222">${t}</text>`};
+ let s=br(10,15,y,'tower','塔')+br(15,20,y+0.01,'keep','堡壘');
+ s+=`<text x="${cx(8)+CW/2-1}" y="${y+4}" font-size="9" fill="#666" text-anchor="middle">高地</text>`;
+ const mk=(i,ics)=>ics.map((ic,k)=>`<use href="#i-${ic}" x="${cx(i)+CW/2-7+(k-(ics.length-1)/2)*13}" y="${y+12}" width="13" height="13" opacity=".5"/>`).join('');
+ s+=mk(8,['atk','def'])+mk(10,['atk'])+mk(15,['def','atk'])+mk(20,['def']);
+ return s}
+
+function closureFace(back){
+ return back
+  ? ctoks(['no','#封線'],0,0,22,'#8a3630',82)
+    +ctoks(['def','#溢傷-','coin','#　','atk','#轉軍'],0,22,8.5,'#8a3630',82)
+  : ctoks(['keepx','arrow','#翻面'],0,0,22,'#333',82);
+}
+
+function closurePiece(back){
+ return `<rect width="86" height="35" rx="5" fill="${back?'#f6d9d5':'#fff'}" stroke="#8a3630"/><g transform="translate(43,3)">${closureFace(back)}</g>`;
+}
+
+function armyArea(x,p){
+ const width=143, cellWidth=31, gap=2;
+ const defense=toks(['shield','#=','pip'],0,0,13,'#222');
+ let s=`<rect x="${x}" y="202" width="${width}" height="79" rx="8" fill="none" stroke="#d0543f" stroke-width="2.5" stroke-dasharray="10 5"/>
+  <text x="${x+7}" y="216" font-size="10" font-weight="800" fill="${PCT[p]}">${PN[p]} 軍隊區</text>
+  <text x="${x+55}" y="216" font-size="8" font-weight="700" fill="#444">塊數×武力</text>`
+  +toks(['shield','#=','pip'],x+width-defense.w-5,206,13,'#222').svg;
+ EL.forEach((el,i)=>{
+  const left=x+6+i*(cellWidth+gap), [power,cubes]=ARMY[el];
+  const edge=el==='wind'?'#82808b':COL[el];
+  s+=`<g aria-label="${ELN[el]}軍隊，起始 ${cubes} 塊，每塊武力 ${power}">
+   <rect x="${left}" y="222" width="${cellWidth}" height="53" rx="3" fill="${COL[el]}" fill-opacity=".14" stroke="${edge}" stroke-width=".8"/>
+   <path d="M${left+2} 239h${cellWidth-4}" stroke="${edge}" stroke-width=".65"/>
+   ${ctoks([el,'#'+cubes+'×'+power],left+cellWidth/2,224,10.5,'#222',cellWidth-3)}
+  </g>`;
+ });
+ return s;
+}
+
+function recycleArea(x,p){
+ return `<g aria-label="${PN[p]} 回收區，上下兩層">
+  <rect x="${x}" y="207" width="38" height="64" rx="5" fill="#f6f6f6" stroke="#72747a" stroke-width="1.1"/>
+  <path d="M${x} 239h38" stroke="#72747a" stroke-width="1"/>
+  <use href="#i-start" x="${x+11}" y="215" width="16" height="16"/>
+ </g>`;
+}
+
+/* ---------- 高地板 400×300（每條戰線一塊，共 4 塊） ---------- */
+function highland(a,b,front){
+ let s=`<rect width="480" height="340" rx="12" fill="#ffffff" stroke="#c9a45c"/><g transform="translate(40,0)">
+ <text x="8" y="58" font-size="13" font-weight="800" fill="${PCT[a]}">◀${PN[a]}</text><text x="392" y="58" font-size="13" font-weight="800" fill="${PCT[b]}" text-anchor="end">${PN[b]}▶</text>`;
+ const segs=[['keep',a],['tower',a],['hl',-1],['tower',b],['keep',b]];
+ const tok=(x,y,ring,t)=>`<circle cx="${x}" cy="${y}" r="13" fill="#f5f5f5" stroke="#999" stroke-width="2"/><text x="${x}" y="${y+4}" font-size="9" fill="#555" text-anchor="middle">${t}</text>`;
+ segs.forEach(([ic,p],i)=>{const x=46+i*62;s+=`<rect x="${x}" y="28" width="58" height="50" rx="6" fill="${p<0?'#555':'#ffffff'}" stroke="${p<0?'#222':'#999'}" stroke-width="1.2"/>`;
+  if(p<0){s+=`<text x="${x+29}" y="58" font-size="13" fill="#fff" text-anchor="middle" font-weight="800">高地</text>`+tok(x+14,95,a,'−8')+tok(x+44,95,b,'−8')}
+  else{const foe=p===a?b:a;s+=`<use href="#i-${ic}" x="${x+14}" y="31" width="30" height="30" style="color:#9a9a9a"/><text x="${x+29}" y="72" font-size="9" font-weight="800" fill="${PCT[p]}" text-anchor="middle">${PN[p]}</text>`+tok(x+29,95,foe,ic==='keep'?'−20':'−15')}});
+ const fx=46+front*62+29;s+=`<polygon points="${fx},28 ${fx+7},20 ${fx-7},20" fill="#777" stroke="#000"/>`;
+ s+=`<g transform="translate(0,-10)">`;
+ s+=hpScale(128)+hpBar(156,a,null)+hpBar(178,b,null);
+ s+=armyArea(10,a)+armyArea(247,b);
+ s+=`<g transform="translate(200,228)"><rect x="-43" y="-3" width="86" height="35" rx="5" fill="#fff" stroke="#8a3630" stroke-dasharray="3 2"/>${closureFace(false)}<text x="0" y="26" text-anchor="middle" font-size="8" fill="#8a3630">封線片放置位</text></g>`;
+ s+=`</g>`;
+ const opening=toks(['@1.開戰'],12,283,17,'#222');
+ const checksX=12+opening.w+3;
+ const newArmyChecks=toks(['eyenew','[','counterself','arrow','#−','pip',']','[','foe','emptyline','arrow','card',']'],checksX,285,13,'#222');
+ const combatX=checksX+newArmyChecks.w+9;
+ s+=`<rect x="6" y="275" width="388" height="59" rx="6" fill="#f5f5f5" stroke="#222"/>`
+  +opening.svg+newArmyChecks.svg
+  +toks(['boltx','arrow','doublepip','#　','strikes','#−','shield','arrow','heartzero','frontmove'],combatX,283,17,'#222',388-combatX).svg
+  +toks(['@2.傭兵貿易','@3.外交','@4.出戰','eqres','eqres','eqres','arrow','pipnew','#，','@聖物'],12,308,17,'#222',376).svg;
+ return s+'</g>'+recycleArea(8,a)+recycleArea(434,b)
+  +`<use href="#i-start" x="9" y="290" width="28" height="28"/><text x="23" y="332" font-size="11" font-weight="800" fill="#3d7a4a" text-anchor="middle">開始</text><use href="#i-end" x="443" y="290" width="28" height="28"/><text x="457" y="332" font-size="11" font-weight="800" fill="#7a3d3d" text-anchor="middle">結束</text>`}
+
+/* ---------- 玩家區（不用玩家板）：堡壘卡 + 隊長 ×2 + 戰略點／雷印放資源格 ---------- */
+function keepCard(pi){return `<rect width="190" height="266" rx="10" fill="#2f2a20" stroke="${PCT[pi]}" stroke-width="4"/>
+ <use href="#i-castle" x="55" y="20" width="80" height="80"/><text x="95" y="122" font-size="20" font-weight="800" fill="${PCT[pi]}" text-anchor="middle">${PN[pi]} 堡壘</text>
+ <rect x="16" y="140" width="158" height="110" rx="8" fill="none" stroke="#d4543f" stroke-dasharray="5 4"/><use href="#i-fire" x="24" y="150" width="26" height="26"/><text x="56" y="168" font-size="13" fill="#222">3★ 炎座駐守區</text>
+ <text x="95" y="200" font-size="11" fill="#555" text-anchor="middle">防禦同時加在左右兩線</text><text x="95" y="220" font-size="11" fill="#555" text-anchor="middle">每回合跑 2 片換分</text>`}
+function playerArea(pi,caps,sp,cups){
+ let s=`<rect width="400" height="290" rx="12" fill="none" stroke="${PCT[pi]}" stroke-opacity=".5" stroke-dasharray="6 5"/><text x="12" y="20" font-size="14" font-weight="800" fill="${PCT[pi]}">${PN[pi]} 座位</text><text x="388" y="20" font-size="10" fill="#777" text-anchor="end">手牌拿在手上</text>`;
+ s+=`<rect x="266" y="30" width="124" height="168" rx="8" fill="#ffffff"/><text x="276" y="52" font-size="11" fill="#c9a45c" font-weight="800">起始隊長</text><text x="276" y="70" font-size="10" fill="#555">背面朝上放</text><text x="276" y="86" font-size="10" fill="#555">出戰發動時才翻開</text><text x="276" y="102" font-size="10" fill="#555">翻開前對手不能借</text>`;
+ [0,1].forEach(i=>{const x=10+i*128;s+=`<rect x="${x}" y="30" width="120" height="168" rx="8" fill="none" stroke="#c9a45c" stroke-dasharray="5 4"/><text x="${x+60}" y="118" font-size="12" fill="#c9a45c" text-anchor="middle">隊長 ${i+1}</text>`;
+  if(caps[i]!=null)s+=`<svg x="${x}" y="30" width="120" height="168" viewBox="0 0 190 266">${captSVG(CAPT[caps[i][0]],caps[i][1])}</svg>`});
+ [[10,'sp','戰略點',sp],[205,'bolt','雷印（=2分）',cups]].forEach(([x,ic,t,n])=>{s+=`<rect x="${x}" y="208" width="185" height="72" rx="10" fill="#ffffff" stroke="#222"/><text x="${x+10}" y="226" font-size="11" fill="#555">${t}：拿到就放進來</text>`;
+  for(let i=0;i<n;i++)s+=`<use href="#i-${ic}" x="${x+12+i*30}" y="238" width="28" height="28"/>`});
+ return s}
+
+/* ---------- 共用外交軌板（A4 橫 640×452）：三邊分數軌 + 外交軌 + 精簡開戰說明 ---------- */
+function shared(){
+ const W=640,H=452,c=26,cw=W/23,ch=(H-2*c)/15;let s=`<rect width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#c9a45c" stroke-width="2"/>`;
+ // 分數軌 0–60：上（左→右）、右（上→下）、下（右→左），左邊空
+ const pos=[];
+ for(let i=0;i<23;i++)pos.push([cw*i+cw/2,c/2,cw,c]);
+ for(let j=0;j<15;j++)pos.push([W-cw/2,c+j*ch+ch/2,cw,ch]);
+ for(let k=0;k<23;k++)pos.push([W-cw/2-k*cw,H-c/2,cw,c]);
+ pos.forEach((p,i)=>{const st=i===0||i===60;s+=`<rect x="${p[0]-p[2]/2+1}" y="${p[1]-p[3]/2+1}" width="${p[2]-2}" height="${p[3]-2}" rx="3" fill="${st?'#fbf3de':i%5?'#fff':'#efe6cf'}" stroke="#222" stroke-width=".8"/>`+(st?`<use href="#i-${i?'flag':'coin'}" x="${p[0]-12}" y="${p[1]-7}" width="13" height="13"/><text x="${p[0]+6}" y="${p[1]+4}" font-size="9" font-weight="900" fill="#222" text-anchor="middle">${i}</text>`:`<text x="${p[0]}" y="${p[1]+4}" font-size="10" fill="${i%5?'#666':'#c9a45c'}" text-anchor="middle">${i}</text>`)});
+ const X0=12,IW=W-cw-23-X0,WS=[28,28,(IW-28-28*3)/3,0,28,0];WS[3]=WS[2];WS[5]=WS[2];
+ s+=`<text x="${X0}" y="44" font-size="12" fill="#9a7a30" font-weight="800">外交軌（每人每軌一顆方塊）</text>`
+  +toks(['coin','#+','boltpoints','#×枚數','flag','#交會'],200,32,14,'#222',238).svg
+  +ctoks(['coin','#→','flag','#←'],546,30,13,'#222',80)
+  +ctoks(['coin','#↓'],602,194,11,'#222',20)
+  +ctoks(['flag','#↑'],602,210,11,'#222',20)
+  +ctoks(['coin','#←','flag','#→'],496,416,9,'#222',80);
+ EL.forEach((e,r)=>{const y=c+28+r*92;let x=X0;s+=`<rect x="${X0-5}" y="${y-2}" width="${IW+6}" height="87" rx="7" fill="${COL[e]}" fill-opacity=".28" stroke="${COL[e]}" stroke-width="2.5"/><rect x="${X0-5}" y="${y-2}" width="31" height="87" rx="7" fill="${COL[e]}"/><use href="#i-${e}" x="${x}" y="${y+28}" width="24" height="24"/>`;x+=28;
+  for(let n=0;n<=5;n++){const k=SK[e][n],w=WS[n];
+   s+=`<rect x="${x}" y="${y}" width="${w-3}" height="${k?62:84}" rx="5" fill="${k?COL[e]:'#fff'}" stroke="${k?'#222':COL[e]}" stroke-width="${k?1:1.5}"/><text x="${x+4}" y="${y+12}" font-size="10" font-weight="${k?800:400}" fill="${k?(e==='fire'?'#222':'#fff'):'#666'}">${n}★</text>`;
+   const isEarthVein=e==='earth'&&n===3;
+   if(k)s+=`<text x="${x+w-8}" y="${y+12}" font-size="10" font-weight="800" fill="${e==='fire'?'#222':'#fff'}" text-anchor="end">${k[0]}</text><rect x="${x+4}" y="${y+16}" width="${w-11}" height="42" rx="4" fill="#f2ecdf"/>`+(['start','end'].includes(k[1][0])?(()=>{let j=0;while(['start','end','#/'].includes(k[1][j]))j++;const L=toks(k[1].slice(0,j),x+6,y+27,20,'#222',w/2);return L.svg+ctoks(k[1].slice(j),x+(w-3)/2+(L.w||22*j)/2,y+21,32,'#222',w-20-(L.w||22*j))})():ctoks(k[1],x+(w-(isEarthVein?49:3))/2,isEarthVein?y+25:y+21,isEarthVein?23:32,'#222',w-(isEarthVein?58:16)));
+   if(k&&!isEarthVein)s+=`<rect x="${x}" y="${y+66}" width="${w-3}" height="18" rx="5" fill="#fff" stroke="${COL[e]}" stroke-width="1.5"/>`;
+   if(isEarthVein){
+    const used=x+w-53;
+    const lowerRight=x+w-3;
+    const colorBoundary=32/63;
+    s+=`<defs><linearGradient id="earth-vein-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="${colorBoundary}" stop-color="#ead7ce"/><stop offset="${colorBoundary}" stop-color="#fff"/></linearGradient></defs>
+     <path d="M${used+4} ${y+21}h34q4 0 4 4v24q0 4-4 4h-2v13H${lowerRight-5}q5 0 5 5v8q0 5-5 5H${x+5}q-5 0-5-5v-8q0-5 5-5H${used+6}v-13h-2q-4 0-4-4v-24q0-4 4-4Z" fill="url(#earth-vein-fill)" stroke="#684236"/>
+     <text x="${used+21}" y="${y+40}" text-anchor="middle" font-size="9" font-weight="800" fill="#684236">已用</text>
+     <use href="#i-start" x="${used+9}" y="${y+54}" width="11" height="11"/>
+     <path d="M${used+27} ${y+55}v9m-3-3 3 3 3-3" fill="none" stroke="#684236" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+   }
+   if(n===5){
+    const center=x+(w-3)/2;
+    s+=`<circle cx="${center-25}" cy="${y+75}" r="8.5" fill="#fff" stroke="#9a7a30" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+     <text x="${center-25}" y="${y+78}" font-size="7.5" font-weight="900" fill="#9a7a30" text-anchor="middle">+6</text>
+     <circle cx="${center+10}" cy="${y+75}" r="8" fill="#fff2c4" stroke="#9a7a30" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+     <text x="${center+10}" y="${y+78}" font-size="7.5" font-weight="900" fill="#684236" text-anchor="middle">+3</text>
+     <text x="${center+23}" y="${y+78}" font-size="8" font-weight="800" fill="#684236">首達</text>`;
+   }
+   x+=w}
+  });
+ return s}
+
+function battleArea(X0,by,IW,bh,CWd=94){let s='';
+ s+=`<rect x="${X0}" y="${by}" width="${IW}" height="${bh}" rx="8" fill="#fff" stroke="#222" stroke-width="1.5"/>`;
+ // 克制循環（含箭頭）
+ s+=`<g transform="translate(${X0+46},${by+bh/2-6})"><circle r="42" fill="#f0f0f0" stroke="#222"/>`;
+ EL.forEach((e,i)=>{const t=i*Math.PI/2-Math.PI/2,x=Math.cos(t)*27,y=Math.sin(t)*27;s+=`<use href="#i-${e}" x="${x-11}" y="${y-11}" width="22" height="22"/>`;
+  const t2=t+Math.PI/4,ax=Math.cos(t2)*28,ay=Math.sin(t2)*28;s+=`<g transform="translate(${ax},${ay}) rotate(${t2*180/Math.PI+90})"><path d="M-6 0h10M1 -4l4 4-4 4" stroke="#444" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`});
+ s+=`<text y="4" font-size="9" fill="#222" text-anchor="middle">克制</text></g>`;
+ // 四屬性：武力 × 片數，下方留空放武力片供應堆
+ const cmp=CWd<84;
+ EL.forEach((e,i)=>{const x=X0+98+i*(CWd+4),y=by+6;const [p,n]=ARMY[e];
+  s+=`<rect x="${x}" y="${y}" width="${CWd}" height="${bh-12}" rx="7" fill="none" stroke="${e==='wind'?'#222':COL[e]}" stroke-dasharray="4 3"/>`;
+  s+=cmp?`<rect x="${x+3}" y="${y+3}" width="${CWd-6}" height="62" rx="6" fill="${e==='wind'?'#bbb':COL[e]}" fill-opacity=".28" stroke="${e==='wind'?'#222':COL[e]}" stroke-width="1.5"/>`+ctoks([e,e,e],x+CWd/2,y+9,22,'#222',CWd-8)+ctoks(['sword','#'+p,'#×'+n,'pip'],x+CWd/2,y+40,16,'#222',CWd-10):`<rect x="${x+3}" y="${y+3}" width="${CWd-6}" height="46" rx="6" fill="${e==='wind'?'#bbb':COL[e]}" fill-opacity=".28" stroke="${e==='wind'?'#222':COL[e]}" stroke-width="1.5"/><use href="#i-${e}" x="${x+7}" y="${y+8}" width="34" height="34"/><use href="#i-sword" x="${x+44}" y="${y+7}" width="14" height="14"/><text x="${x+60}" y="${y+20}" font-size="14" font-weight="900" fill="#222">${p}</text><text x="${x+44}" y="${y+40}" font-size="13" font-weight="900" fill="#222">×${n}</text><use href="#i-pip" x="${x+66}" y="${y+28}" width="16" height="16"/>`;
+  s+=`<text x="${x+CWd/2}" y="${y+bh-22}" font-size="9" fill="#555" text-anchor="middle">供應堆</text>`});
+ return s}
+
+(function(){
+ let s=`<rect width="1960" height="934" fill="#15171b"/>`;
+ s+=`<g transform="translate(660,10)">${shared()}</g>`;
+ [[0,10,0,1,2],[1320,10,1,2,1],[1320,472,2,3,2],[0,472,3,0,3]].forEach(([x,y,a,b,f])=>s+=`<g transform="translate(${x},${y}) scale(${640/480})">${highland(a,b,f)}</g>`);
+ { // 戰略台（外交與出戰）；卡位 = 實際卡尺寸 63×88mm（A4 寬 297mm = 640 → 136×190）
+  const W=640,H=452,CW=136,CH=190;let g=`<rect width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#56b4e9" stroke-width="2"/>`;
+  // 左欄：階段標籤 + 梯次牌庫
+  g+=toks(['@3.外交'],6,10,17,'#fff',58).svg
+   +`<rect x="8" y="36" width="56" height="186" rx="6" fill="#eaf3fa" stroke="#56b4e9" stroke-width="1.5"/>
+   <rect x="8" y="36" width="56" height="22" rx="6" fill="#56b4e9"/><text x="36" y="52" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">搶奪</text>
+   <text x="36" y="86" font-size="12" font-weight="800" fill="#222" text-anchor="middle">出牌數<tspan fill="#d0543f" font-size="15" font-weight="900">&gt;</tspan></text>
+   <line x1="14" y1="104" x2="58" y2="104" stroke="#8fb8d6" stroke-dasharray="3 2"/>
+   <text x="36" y="128" font-size="11" fill="#222" text-anchor="middle">送原玩家</text>`
+   +ctoks(['card','#/','#2','coin'],36,140,17,'#222',54);
+  // 外交卡 ×4（直式）
+  for(let i=0;i<4;i++){
+   const x=70+i*(CW+6),y=32;
+   const slot=`M${x} 7V${y+CH-8}q0 8 8 8h${CW-16}q8 0 8-8V7`;
+   g+=`<path d="${slot}" fill="#eef6fc" stroke="#56b4e9" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="${x+CW/2}" y="21" font-size="9" fill="#1d4f73" text-anchor="middle">押牌露於上方・領標標記</text>
+    <text x="${x+CW/2}" y="${y+90}" font-size="13" font-weight="800" fill="#56b4e9" text-anchor="middle">外交卡 ${i+1}</text>`;
+  }
+  // 隊長 ×2（直式）
+  const yb=226,hb=28,settlementW=205;
+  g+=`<rect x="8" y="${yb}" width="${settlementW}" height="${hb}" rx="6" fill="#d6e8f5" stroke="#56b4e9"/>`
+   +toks(['#外交成功　多出牌 →','ls','#或','sp'],15,yb+1,11,'#222',190).svg
+   +toks(['#外交失敗　全部押牌 →','sp'],15,yb+14,11,'#222',190).svg;
+  [['#招募隊長','sp','sp'],['#升級','sp'],['#替換同階','sp']].forEach((r,i)=>{
+   const w=(W-16-settlementW-18)/3,x=8+settlementW+6+i*(w+6);
+   g+=`<rect x="${x}" y="${yb}" width="${w}" height="${hb}" rx="7" fill="#eef6fc" stroke="#56b4e9"/>`+ctoks(r,x+w/2,yb+5,17,'#222',w-12);
+  });
+  const y2=yb+hb+6;for(let i=0;i<2;i++){const x=8+i*(CW+6);g+=`<rect x="${x}" y="${y2}" width="${CW}" height="${CH}" rx="8" fill="#f3e4e0" stroke="#6b2a22" stroke-width="2" stroke-dasharray="5 3"/><text x="${x+CW/2}" y="${y2+CH/2+5}" font-size="13" font-weight="800" fill="#6b2a22" text-anchor="middle">公開隊長 ${i+1}</text>`}
+  const bx=8+2*(CW+6),bw=W-8-bx,bh2=H-8-y2;
+ 
+  g+=battleArea(bx,y2,bw,bh2,(bw-98-16)/4)+toks(['@4.出戰'],bx+4,y2+4,16,'#fff',100).svg;
+  s+=`<g transform="translate(660,472)">${g}</g>`;
+ }
+ document.getElementById('table').innerHTML=s;
+})();
+
+/* ---------- A4 列印頁 ---------- */
+{
+ const copies=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+ const token=(body)=>`<svg viewBox="-1 -1 42 42">${body}</svg>`;
+ const disk=(text,fill,stroke)=>token(`<circle cx="20" cy="20" r="18.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="900" fill="#222">${text}</text>`);
+ const icon=(name)=>token(`<use href="#i-${name}" width="40" height="40"/>`);
+ const groups=[
+  ['減需求圓片',24,i=>token(`<circle cx="20" cy="20" r="18.5" fill="#e9e4d8" stroke="#8a6c3e" stroke-width="2.5"/><use href="#i-flag" x="13" y="4" width="14" height="14"/><text x="20" y="32" text-anchor="middle" font-size="13" font-weight="900" fill="#222">${['−8','−15','−20'][Math.floor(i/8)]}</text>`),'（−8、−15、−20 各 8 枚）'],
+  ['佔領獎勵片',16,()=>token('<circle cx="20" cy="20" r="18.5" fill="#f2ecdf" stroke="#8a6c1e" stroke-width="2.5"/><use href="#i-ls" x="3" y="13" width="14" height="14"/><text x="20.5" y="25" font-size="12" font-weight="900" fill="#222" text-anchor="middle">+</text><use href="#i-coin" x="24" y="13" width="14" height="14"/>'),'（佔塔、破堡各拿 1 枚，取得後保留，每枚賣出 +1）']
+ ];
+ const sheet=(title,body)=>`<section class="a4-paper print-sheet"><h2>${title}</h2>${body}</section>`;
+ const cardGrid=(cards,className='')=>`<div class="print-cards ${className}">${cards}</div>`;
+ const diplomacy=RC.slice(1).map((_,i)=>wrapS(rcSVG(i+1)));
+ const relics=RELICS.map(r=>wrapS(relicSVG(r)));
+ const captains=CAPT.map(c=>wrapS(captSVG(c,-1)));
+ const tokenGroup=(name,count,draw,detail='')=>`<div class="print-token-group"><h3>${name} × ${count}${detail}</h3><div class="print-tokens">${copies(count,draw)}</div></div>`;
+ const accessories=groups.map(group=>tokenGroup(...group)).join('');
+ const skip=[['戰略點',24,()=>icon('sp'),'（招募 2，升級／同階替換／兌換聖物各 1）'],['雷印',16,()=>icon('boltpoints'),'（每枚 2 分，耗 1 枚讓 1 片武力 ×2）'],['五星首達分數片',4,()=>disk('+3','#fff2c4','#9a7a30'),'（每條外交軌首位抵達者額外拿 1 枚）'],['禁止片',8,()=>icon('no'),'（隊長已使用標記）']].map(g=>tokenGroup(...g)).join('');
+ const closures=copies(8,i=>`<svg viewBox="0 0 86 35">${closurePiece(i%2===1)}</svg>`);
+ window.__closures=closures;
+ document.getElementById('print-sheets').innerHTML=
+  `<section class="a4-paper print-sheet">${cardGrid(diplomacy.join(''),'print-dip')}</section>`
+  +sheet('聖物・配件',cardGrid(relics.join('')+`<div class="print-relic-extra">${accessories}</div>`,'print-captains'))
+  +sheet('隊長卡',cardGrid(captains.join(''),'print-captains'))
+  +sheet('隊長卡背面 × 8',cardGrid(copies(8,()=>wrapS(captBackSVG())),'print-captains'))
+  +'<section class="a4-paper print-sheet skip-print"><h2>不用印（已有替代品）<span class="skip-tag">不用印</span></h2><div class="print-accessories">'+skip+'</div><h3>資源牌（張數依程式分布）</h3><div class="cards" id="res"></div></section>';
+ document.getElementById('res').innerHTML=['wind','earth','water','fire',['wind','water'],['earth','fire'],'all'].map(k=>wrapS(resSVG(k))).join('');
+}
+
+/* ---------- 貿易 ---------- */
+(function(){const P=[1,1,1,1,2,2,2,3,3,3,4,4,5],fill={wind:99,earth:99,water:99,fire:99},D={wind:['wind','water'],earth:['earth','fire'],water:['wind','water'],fire:['earth','fire']};let h='';
+ EL.forEach(e=>{h+=`<div class="track"><div class="lbl"><svg viewBox="0 0 190 266" style="width:34px;height:48px">${resSVG(e)}</svg></div>`;P.forEach((p,i)=>{let c='';if(i>=fill[e]){const bg=i===12?'conic-gradient(#a9773f 0 25%,#3f86c9 0 50%,#d4543f 0 75%,#ececec 0)':i===11?`linear-gradient(135deg,${COL[D[e][0]]} 50%,${COL[D[e][1]]} 50%)`:COL[e];c=`<div class="rc" style="background:${bg}">${i<11?`<svg><use href="#i-${e}"/></svg>`:''}</div>`}h+=`<div class="slot" style="background:${i===12?`conic-gradient(${COL.earth} 0 25%,${COL.water} 0 50%,${COL.fire} 0 75%,${COL.wind} 0)`:i>=10?(e==='wind'||e==='water'?'#fff':'#111'):'#efe6d2'}">${c}</div>`});h+='</div>'});
+ h+=`<div class="track"><div></div>${P.map(p=>`<div class="price">${p}</div>`).join('')}</div>`;document.getElementById('trade').innerHTML=h;
+ const tp=document.getElementById('tradePanel').cloneNode(true);tp.removeAttribute('id');tp.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));tp.classList.add('print-sheet');tp.insertAdjacentHTML('beforeend',`<h3>雙面封線片 × 4（正反面各印一份，配對黏合）</h3><div class="print-closures">${window.__closures}</div>`);document.getElementById('print-sheets').appendChild(tp)})();
+
+/* ---------- 外交展示板 ---------- */
+(function(){let s=`<text x="10" y="20" font-size="13" fill="#c9a45c">公開隊長／聖物</text>`;
+ const pub=[[CAPT[5],0],[CAPT[6],0],null,[CAPT[4],0]];
+ pub.forEach((p,i)=>{const x=15+i*135;s+=p?`<svg x="${x+12}" y="28" width="96" height="134" viewBox="0 0 190 266">${captSVG(p[0],-1)}</svg><circle cx="${x+110}" cy="152" r="10" fill="#d9b04a" stroke="#8a6c1e"/><text x="${x+110}" y="156" font-size="11" text-anchor="middle">${i}</text>`:`<svg x="${x+12}" y="28" width="96" height="134" viewBox="0 0 190 266">${relicSVG(RELICS[0])}</svg>`});
+ s+=`<text x="280" y="184" font-size="12" fill="#9a958a" text-anchor="middle">得標可選任一公開隊長・聖物於出戰階段兌換・被拿走立即補（同回合可換多張）</text>`;
+ const show=[[3,['fire','earth','wind'],1],[1,null],[2,['fire','water','earth','water'],2],[4,null]];
+ show.forEach(([k,bid,by],i)=>{const x=15+i*135,y=198;if(bid)bid.forEach((e,q)=>{s+=`<rect x="${x+8+q*7}" y="${y+150+q*10}" width="90" height="36" rx="4" fill="${COL[e]}" stroke="#000"/>`});
+  s+=`<svg x="${x}" y="${y}" width="120" height="168" viewBox="0 0 190 266">${rcSVG(k)}</svg>`;if(bid)s+=`<rect x="${x+98}" y="${y+146}" width="18" height="18" rx="3" fill="${PC[by]}" stroke="#000"/>`});
+ s+=`<text x="280" y="425" font-size="11" fill="#9a958a" text-anchor="middle">得標 +1 ◆ 戰略點</text>`;
+ const _r=document.getElementById('research');if(_r)_r.innerHTML=s})();
+
+function printLegend(){
+ document.body.classList.add('print-legend');
+ window.addEventListener('afterprint',()=>document.body.classList.remove('print-legend'),{once:true});
+ window.print();
+}
+
+document.getElementById('legend').innerHTML=[
+ ['資源・分數',[['coin','金幣（分數）'],['flag','聲望'],['sp','戰略點'],['boltpoints','每枚雷印計 2 分'],['boltx','消耗 1 雷印']]],
+ ['手牌',[['card','拿 1 張牌'],['cardq','隨機棄 1 張手牌'],['cardsteal','拿走對手 1 張手牌'],['lb','買（付款）'],['ls','賣（收入）']]],
+ ['對象',[['self','自己'],['foe','本線對手'],['foeone','一實一虛：任選一條戰線'],['anyfoe','任一對手'],['both','兩條戰線']]],
+ ['軍隊',[['pip','軍隊'],['newtag','新軍隊標記'],['pipnew','出戰：新軍隊'],['newtag2','被克制多−1 武力片【戰略家】'],['emptyline','空線（無人防守）']]],
+ ['攻防',[['sword','武力'],['shield','防禦'],['tshield','本軍獲得臨時防禦片【十字軍】'],['tshield1','雙戰線 +1 防禦1回合【牧師】'],['shieldx1','無視 1 防禦'],['boom','傷害 N（打血條）'],['boomself','自己受到傷害'],['heart','血條回復'],['counter','克制'],['counterself','自己被克制']]]
+].map(([h,xs])=>`<div class="legend-group">${h}</div>`+xs.map(x=>`<div>${u(x[0],26)}${x[1]}</div>`).join('')).join('');
+{const L=document.getElementById('legend');L.innerHTML=Array(4).fill(`<div class="legend">${L.innerHTML}</div>`).join('');}
+</script>
+</body></html>

@@ -1,0 +1,178 @@
+<div id="app">
+
+<!-- 視圖 1：主頁 -->
+<section class="view active" id="view-home">
+  <svg class="home-emblem" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="#c9a55c" stroke-width=".6"/>
+    <circle cx="32" cy="32" r="22" fill="none" stroke="#6f5827" stroke-width="1.4" stroke-dasharray="1 2.2"/>
+    <path d="M32 6v52M6 32h52" stroke="#6f5827" stroke-width=".5"/>
+    <use href="#i-wind" x="25" y="3" width="14" height="14" style="color:var(--wind)"/>
+    <use href="#i-earth" x="47" y="25" width="14" height="14" style="color:var(--earth)"/>
+    <use href="#i-water" x="25" y="47" width="14" height="14" style="color:var(--water)"/>
+    <use href="#i-fire" x="3" y="25" width="14" height="14" style="color:var(--fire)"/>
+    <use href="#t-keep" x="22" y="21" width="20" height="20" style="color:#f1dca0"/>
+  </svg>
+  <div>
+    <h1 class="home-title">元素爭霸</h1>
+    <p class="home-sub">四人策略戰棋</p>
+    <p style="margin-top:.8em;font-size:.8em;color:var(--mute)">版本 v3.8（三塔・正式 AI・QA 測試室）（新規則・可對戰）</p>
+  </div>
+  <button class="btn" id="btn-start" data-view="view-game">開始遊戲</button>
+  <button class="btn ghost" id="btn-qa" data-view="view-qa">QA 測試室</button>
+
+  <details class="rules panel">
+    <summary>規則速查</summary>
+    <ul id="rules-list"></ul>
+    <!-- 樣板預覽工具：正式版可整段刪除 -->
+    <div class="dev-tools">
+      <button class="btn ghost" data-view="view-game" data-preview-phase="war">預覽：開戰階段</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="trade">預覽：貿易階段</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="prep">預覽：準備階段</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="action">預覽：行動階段</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="action" data-sheet="war">預覽：出戰確認</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="action" data-sheet="research">預覽：研發確認</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="action" data-sheet="target">預覽：選目標對手</button>
+      <button class="btn ghost" data-view="view-game" data-preview-phase="prep" data-sheet="tactic">預覽：戰術說明</button>
+      <button class="btn ghost" data-view="view-game" data-sheet="discard">預覽：棄牌</button>
+      <button class="btn ghost" data-view="view-game" data-demo="turn">動畫：輪到你＋引導</button>
+      <button class="btn ghost" data-view="view-game" data-demo="deploy">動畫：出戰</button>
+      <button class="btn ghost" data-view="view-game" data-demo="strike">動畫：跑分攻擊</button>
+      <button class="btn ghost" data-view="view-game" data-demo="research">動畫：研發</button>
+      <button class="btn ghost" data-view="view-log">預覽：日誌</button>
+    </div>
+  </details>
+</section>
+
+<!-- 視圖 2：遊戲主視圖（內容全部由 UI.render(state) 依狀態產生） -->
+<section class="view" id="view-game" data-phase="action" data-focus="action">
+
+  <header id="top-bar">
+    <button class="icon-btn" data-view="view-home" aria-label="回主頁"><svg class="ic"><use href="#i-home"/></svg></button>
+    <span class="round">第 <b id="round-num">1</b> 回合</span>
+    <div class="strip" id="turn-order"></div>
+    <div class="strip" id="rank-strip" title="總分含火盃，先達 60 分獲勝"></div>
+    <button class="icon-btn" data-view="view-log" aria-label="日誌"><svg class="ic"><use href="#i-scroll"/></svg></button>
+  </header>
+
+
+  <section class="panel" id="tech-board">
+    <span class="plaque">研發</span>
+    <div id="tech-grid"></div>
+  </section>
+
+  <div id="mid-row">
+    <section class="panel" id="recruit-board" data-max="2">
+      <span class="plaque">招募</span>
+      <button class="tag-btn brass" id="recruit-confirm" data-act="recruit" disabled>拿取 <b id="recruit-count">0</b>/2</button>
+    </section>
+    <section class="panel" id="trade-board">
+      <span class="plaque">貿易</span>
+    </section>
+  </div>
+
+  <div class="row-h" id="row-top">
+    <div class="lane" id="lane-tl" data-lane="tl"></div>
+    <section class="seat seat-h c-top" id="seat-top" data-seat="top"></section>
+    <div class="lane" id="lane-tr" data-lane="tr"></div>
+  </div>
+  <div id="lower">
+    <div class="side-col" id="col-left">
+      <section class="seat seat-side c-left" id="seat-left" data-seat="left"></section>
+      <div class="lane" id="lane-bl" data-lane="bl"></div>
+    </div>
+
+    <div id="center">
+      <section class="panel" id="bid-board">
+        <span class="plaque">研發台</span>
+        <div id="bid-cards"></div>
+      </section>
+      <section class="panel" id="tactic-board">
+        <span class="plaque">戰術</span>
+      </section>
+    </div>
+
+    <section class="seat seat-h c-bottom active-turn" id="seat-bottom" data-seat="bottom"></section>
+
+    <div class="side-col" id="col-right">
+      <section class="seat seat-side c-right" id="seat-right" data-seat="right"></section>
+      <div class="lane" id="lane-br" data-lane="br"></div>
+    </div>
+  </div>
+
+  <section class="panel" id="control">
+    <div id="phase-bar">
+      <span class="phase" data-phase="war" data-hint="開戰：軍隊跑分">開戰</span>
+      <span class="phase" data-phase="trade" data-hint="貿易：選一條軌拿 1～3 張">貿易</span>
+      <span class="phase" data-phase="bid" data-hint="研發：選牌，點研發卡出價">研發</span>
+      <span class="phase" data-phase="action" data-hint="出戰：3 張同色出戰">出戰</span>
+      <button class="btn ghost" data-act="skip"><svg class="ic"><use href="#i-skip"/></svg>結束階段</button>
+    </div>
+    <div id="act-row">
+      <span class="hand-n">手牌 <b id="hand-count">0</b>/<b id="hand-cap">6</b></span>
+      <span id="phase-hint"></span>
+      <span class="sel-n">已選 <b id="sel-count">0</b></span>
+      <button class="btn" data-act="war" title="3 張同色"><svg class="ic"><use href="#i-clash"/></svg>出戰</button>
+    </div>
+    <div id="player-hand"></div>
+  </section>
+
+  <div id="coach"></div>
+  <div id="fx-layer"></div>
+
+  <aside id="bottom-sheet" data-mode="discard" aria-hidden="true">
+    <div class="sheet-grip"></div>
+
+    <div class="sheet-pane pane-discard">
+      <h3 class="sheet-title">手牌超過上限</h3>
+      <p class="sheet-desc">目前 9 張，上限 8 張。請選擇 <b>1</b> 張棄置。</p>
+      <div class="sheet-cards" id="sheet-discard-cards"></div>
+    </div>
+
+    <div class="sheet-pane pane-war">
+      <h3 class="sheet-title">出戰 · 選擇屬性與戰線</h3>
+      <div class="pick-row" id="war-el"></div>
+      <div class="pick-row" id="war-lane"></div>
+      <p class="sheet-desc" id="war-summary"></p>
+      <div class="order" id="war-order"></div>
+    </div>
+
+    <div class="sheet-pane pane-research">
+      <h3 class="sheet-title">研發 · <span id="research-track">風</span>軌</h3>
+      <p class="sheet-desc" id="research-desc"></p>
+    </div>
+
+    <div class="sheet-pane pane-target">
+      <h3 class="sheet-title" id="target-title">游擊 · 選擇目標對手</h3>
+      <p class="sheet-desc" id="target-desc">目標對手隨機棄 1 張手牌。</p>
+      <div class="pick-row" id="target-options"></div>
+    </div>
+
+    <div class="sheet-pane pane-tactic">
+      <h3 class="sheet-title" id="tactic-title">戰術</h3>
+      <div class="sheet-desc" id="tactic-desc"></div>
+      <div class="tac-detail" id="tactic-detail"></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="btn ghost" data-sheet-close>取消</button>
+      <button class="btn" id="sheet-confirm" data-sheet-close>確認</button>
+    </div>
+  </aside>
+</section>
+
+<!-- 視圖 4：QA 測試室（內容由 qa_ui 產生） -->
+<section class="view" id="view-qa"></section>
+
+<!-- 視圖 3：日誌 -->
+<section class="view" id="view-log">
+  <header class="log-hd">
+    <h2>戰局日誌</h2>
+    <button class="btn ghost" id="log-copy">複製</button>
+    <button class="btn" data-view="view-game"><svg class="ic"><use href="#i-back"/></svg>返回戰場</button>
+  </header>
+  <div id="log-filter"><button data-lf="all" class="on">全部</button><button data-lf="me">只看我</button><button data-lf="key">只看重點</button></div>
+  <div id="log-feed"></div>
+  <ol class="panel" id="log-list" hidden></ol>
+</section>
+
+</div>

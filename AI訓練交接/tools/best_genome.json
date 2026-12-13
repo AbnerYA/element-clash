@@ -1,0 +1,26 @@
+{
+  "gen": 20,
+  "winRate": 37.5,
+  "avgScore": 42.7,
+  "genome": {
+    "CARD": 2.2,
+    "SET_BONUS": 3.29,
+    "ARMY_W": 0.63,
+    "PUSH": 3.63,
+    "INNER_BONUS": 6.8,
+    "TECH_W": 1.78,
+    "MARKER_W": 1.32,
+    "EXTRA_TAC_W": 0.77,
+    "POT_MIN": 5,
+    "POT_W": 0.66,
+    "PAY_HI": 2.5,
+    "PAY4_PEN": 1.43,
+    "BID_RISK": 0.72,
+    "GANG_W": 1.41,
+    "LEAD_GAP": 15,
+    "TP_VAL": 1.56,
+    "TP_SPEND_W": 0,
+    "OUTBID_COMP_W": 0.67,
+    "TAC_UP_W": 2.14
+  }
+}

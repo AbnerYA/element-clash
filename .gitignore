@@ -1,0 +1,22 @@
+# 備份與封存（保留在本機，不進 Git）
+/_備份/
+/_封存_20261128/
+/_暫存小檔/
+
+# 原始素材與大型重複檔
+/配樂/
+/四階段配樂整理/
+/參考圖/
+/bgm_preview/
+/output/
+/AI訓練交接/bgm/
+/AI訓練交接/art/
+/AI訓練交接/assets/
+
+# 本機設定與機密
+.claude/settings.local.json
+.env
+*.env
+node_modules/
+Thumbs.db
+desktop.ini

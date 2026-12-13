@@ -1,0 +1,27 @@
+var fs=require('fs'),D=[];fs.readdirSync('full').filter(f=>/^r\d+\.json$/.test(f)).forEach(f=>D=D.concat(JSON.parse(fs.readFileSync(__dirname+'/full/'+f))));
+var N=D.length,avg=a=>a.reduce((x,y)=>x+y,0)/a.length,f1=x=>x.toFixed(1);
+console.log('局數',N,'稽核錯',D.reduce((a,g)=>a+g.audit,0),'平均回合',f1(avg(D.map(g=>g.round))),'最短/最長',Math.min(...D.map(g=>g.round)),Math.max(...D.map(g=>g.round)));
+// sources winners vs others
+var keys={};D.forEach(g=>g.src.forEach(s=>Object.keys(s).forEach(k=>keys[k]=1)));
+var W={},L={};Object.keys(keys).forEach(k=>{W[k]=[];L[k]=[]});
+D.forEach(g=>g.src.forEach((s,i)=>Object.keys(keys).forEach(k=>(i===g.winner?W:L)[k].push(s[k]||0))));
+console.log('\n分數來源（每人每局）  勝者 / 其他');Object.keys(keys).sort((a,b)=>avg(W[b])-avg(W[a])).forEach(k=>console.log(k.padEnd(10),f1(avg(W[k])).padStart(6),f1(avg(L[k])).padStart(6)));
+console.log('勝者總分',f1(avg(D.map(g=>g.score[g.winner]))),'其他平均',f1(avg(D.flatMap(g=>g.score.filter((x,i)=>i!==g.winner)))));
+var t={1:0,2:0,3:0};D.forEach(g=>g.st.take.forEach(o=>{for(var k in o)t[k]+=o[k]}));var tt=t[1]+t[2]+t[3];
+console.log('\n拿牌比例  1張',(t[1]/tt*100).toFixed(0)+'%','2張',(t[2]/tt*100).toFixed(0)+'%','3張',(t[3]/tt*100).toFixed(0)+'%','（每人每局 '+f1(tt/N/4)+' 次）');
+var w1=[],o1=[];D.forEach(g=>g.st.take.forEach((o,i)=>{var s=(o[1]||0)+(o[2]||0)+(o[3]||0);(i===g.winner?w1:o1).push(s?(o[1]||0)/s:0)}));
+console.log('拿1張佔比 勝者',(avg(w1)*100).toFixed(0)+'%','其他',(avg(o1)*100).toFixed(0)+'%');
+var dep=[],dw=[];D.forEach(g=>g.st.deploy.forEach((d,i)=>(i===g.winner?dw:dep).push(d)));
+console.log('\n出兵次數 勝者',f1(avg(dw)),'其他',f1(avg(dep)));
+var tw=[],to=[];D.forEach(g=>g.st.towers.forEach((d,i)=>(i===g.winner?tw:to).push(d)));
+console.log('摧毀塔數 勝者',f1(avg(tw)),'其他',f1(avg(to)),'；每局總摧毀',f1(avg(D.map(g=>g.st.towers.reduce((a,b)=>a+b,0)))));
+var de={};D.forEach(g=>{for(var k in g.deploysEl)de[k]=(de[k]||0)+g.deploysEl[k]});console.log('出兵屬性（每局）',Object.keys(de).map(k=>k+' '+f1(de[k]/N)).join('、'));
+console.log('\n競標次數（每人每局）',f1(avg(D.flatMap(g=>g.st.bids))),'被搶標',f1(avg(D.flatMap(g=>g.st.outbid))));
+var cl={};D.forEach(g=>{for(var k in g.st.claim)cl[k]=(cl[k]||0)+g.st.claim[k]});console.log('得標/戰術事件（每局）',Object.keys(cl).map(k=>k+' '+f1(cl[k]/N)).join('、'));
+var tu={};D.forEach(g=>{for(var k in g.tactUse)tu[k]=(tu[k]||0)+g.tactUse[k]});console.log('戰術觸發（每局）',Object.keys(tu).map(k=>k+' '+f1(tu[k]/N)).join('、'));
+console.log('結束時持有戰術數',f1(avg(D.flatMap(g=>g.tac.map(t=>t.length)))),'平均等級',f1(avg(D.flatMap(g=>g.tac.flatMap(t=>t.map(x=>x.lv))))));
+var tech=D.flatMap(g=>g.tech.map(t=>Math.max(t.wind,t.earth,t.water,t.fire)));console.log('最高研發軌',f1(avg(tech)),'到終局★比例',(tech.filter(x=>x>=5).length/tech.length*100).toFixed(0)+'%');
+var seat=[0,0,0,0];D.forEach(g=>seat[g.order.indexOf(g.winner)]++);console.log('\n座位勝率 1P~4P',seat.map(x=>(x/N*100).toFixed(0)+'%').join(' '));
+console.log('火盃（每人）',f1(avg(D.flatMap(g=>g.cups))));
+var pu=0,bk=0,dd=0;D.forEach(g=>{pu+=g.st.push||0;bk+=g.st.back||0;dd+=g.st.dead||0});console.log('\n前線移動（每局）',f1(pu/N),'其中打退（反推）',f1(bk/N),'主堡崩潰',f1(dd/N));
+var pb=0;D.forEach(g=>pb+=g.st.ptsBid||0);console.log('補分數搶標（每局）',f1(pb/N));

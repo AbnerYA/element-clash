@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元素爭霸 — 靜態設計稿 v6（研發・貿易・手牌 美術套圖）</title>
+  <style>
+    .ed-phone-frame {
+      --ed-wind: #63d6b4;
+      --ed-earth: #cf8a3a;
+      --ed-water: #4fa8ef;
+      --ed-fire: #f0603f;
+
+      --ed-p-bottom: #ffd866;
+      --ed-p-left: #b98bff;
+      --ed-p-top: #eef2f8;
+      --ed-p-right: #ff7eb6;
+
+      --ed-brass-dark: #7d5f2a;
+      --ed-brass-mid: #c9a55c;
+      --ed-brass-light: #f3dfa8;
+      --ed-ink-cream: #f5ebd4;
+      --ed-ink-muted: #b8c2d4;
+      --ed-relic-purple: #6b3fa0;
+      --ed-relic-gold: #f0ca75;
+    }
+
+    .ed-phone-frame,
+    .ed-phone-frame * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #060910;
+      color: #f5ebd4;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    @media (min-width: 420px) and (min-height: 868px) {
+      body {
+        align-items: center;
+        background: radial-gradient(circle at 50% 45%, #151c28 0%, #05070c 75%);
+      }
+      .ed-phone-frame {
+        border-radius: 14px;
+        box-shadow:
+          0 22px 60px rgba(0, 0, 0, 0.88),
+          0 0 0 1px rgba(201, 165, 92, 0.42);
+      }
+    }
+
+    /* 390×844 嚴格高度預算：3 + 26 + 3 + 132 + 3 + 174 + 3 + 366 + 3 + 128 + 3 = 844px */
+    .ed-phone-frame {
+      width: 390px;
+      max-width: 390px;
+      height: 844px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 3px 4px;
+      gap: 3px;
+      font-size: 9px;
+      color: #f5ebd4;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(8, 12, 22, 0.96) 0px,
+          rgba(10, 14, 20, 0.92) 342px,
+          rgba(7, 13, 16, 0.34) 365px,
+          rgba(6, 12, 15, 0.50) 844px
+        ),
+        url("assets/bg_map_ring.png") center bottom / 390px 504px no-repeat,
+        #090e17;
+    }
+
+    .ed-top-status-bar,
+    .ed-research-zone,
+    .ed-trade-zone,
+    .ed-battle-zone,
+    .ed-bottom-hud-zone {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .ed-elem-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .ed-t-wind  { color: var(--ed-wind); }
+    .ed-t-earth { color: var(--ed-earth); }
+    .ed-t-water { color: var(--ed-water); }
+    .ed-t-fire  { color: var(--ed-fire); }
+
+    /* ==================== 1. 頂部狀態列 (26px) ==================== */
+    .ed-top-status-bar {
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      padding: 0 4px;
+      background: linear-gradient(180deg, #161d2e 0%, #0d121d 100%);
+      border: 1px solid rgba(204, 168, 98, 0.42);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .ed-top-bar-scale {
+      width: 100%;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ed-tb-left,
+    .ed-tb-center,
+    .ed-tb-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .ed-tb-icon-btn {
+      width: 18px;
+      height: 19px;
+      border-radius: 5px;
+      background: rgba(24, 31, 48, 0.95);
+      border: 1px solid rgba(201, 165, 92, 0.48);
+      color: #ebd6a3;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ed-tb-round {
+      font-size: 9px;
+      font-weight: 900;
+      color: #f3dfa8;
+      white-space: nowrap;
+    }
+
+    .ed-tb-mode-pill {
+      padding: 0 3px;
+      height: 16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #8364e8 0%, #5c3ec4 100%);
+      border: 1px solid rgba(216, 200, 255, 0.65);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .ed-tb-win-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #b7c3d8;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .ed-tb-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 17px;
+      padding: 0 3px;
+      border-radius: 9px;
+      background: rgba(12, 16, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 9px;
+      font-weight: 800;
+      color: #eef2fa;
+      white-space: nowrap;
+    }
+    .ed-tb-chip.ed-is-lead {
+      background: linear-gradient(180deg, rgba(255, 214, 98, 0.28), rgba(182, 128, 30, 0.36));
+      border-color: #ffd866;
+      color: #fff2c2;
+    }
+
+    .ed-tb-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.7);
+      flex-shrink: 0;
+    }
+
+    /* ==================== 2. 研發區 (132px)：夜空自帶金框、漸粗光帶、呼吸星點、10px 金邊技能牌 ==================== */
+    .ed-research-zone {
+      height: 132px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 7px;
+      padding: 5px 11px 8px 10px;
+      background: url("參考圖/93c0f50f770633ba4463cf039a6b330a8dfc7c57152c870f228318028d535626.jpg") center center / 100% 100% no-repeat;
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .ed-research-header,
+    .ed-research-tracks {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ed-research-header {
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ed-plaque-col {
+      width: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .ed-zone-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+      padding: 0 6px 0 4.5px;
+      border-radius: 8px;
+      background: linear-gradient(115deg, #f6e0a4 0%, #c69648 58%, #9d6f2a 100%);
+      border: 1px solid #fff0c2;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.65),
+        0 1px 4px rgba(0, 0, 0, 0.8);
+      font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #231506;
+      text-shadow: 0 1px 0 rgba(255, 236, 184, 0.65);
+      white-space: nowrap;
+    }
+
+    .ed-star-scale-grid {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: center;
+      text-align: center;
+    }
+
+    .ed-star-tick {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ed-star-tick-inner {
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(235, 243, 255, 0.92);
+      text-shadow: 0 1px 3px #000, 0 0 4px rgba(0, 0, 0, 0.95);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5px;
+      white-space: nowrap;
+    }
+
+    .ed-star-tick.ed-is-skill .ed-star-tick-inner {
+      color: #ffe9a8;
+      text-shadow: 0 1px 3px #000, 0 0 7px rgba(255, 212, 112, 0.65);
+    }
+
+    .ed-star-bonus-pill {
+      display: inline-block;
+      padding: 1px 3px;
+      border-radius: 3.5px;
+      background: linear-gradient(180deg, rgba(255, 218, 112, 0.45), rgba(176, 118, 28, 0.65));
+      border: 1px solid rgba(255, 226, 142, 0.9);
+      color: #fff3c4;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .ed-research-tracks {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-top: 1px;
+    }
+
+    .ed-r-track {
+      height: 24.5px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .ed-r-track-name {
+      width: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ed-r-track-icon-wrap {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 30, 54, 0.82) 0%, rgba(6, 12, 24, 0.68) 100%);
+      border: 1px solid rgba(255, 236, 190, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ed-r-track-label {
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ed-r-track.ed-t-wind .ed-r-track-label  { color: var(--ed-wind);  text-shadow: 0 1px 2px #000, 0 0 8px rgba(99, 214, 180, 0.65); }
+    .ed-r-track.ed-t-earth .ed-r-track-label { color: var(--ed-earth); text-shadow: 0 1px 2px #000, 0 0 8px rgba(207, 138, 58, 0.65); }
+    .ed-r-track.ed-t-water .ed-r-track-label { color: var(--ed-water); text-shadow: 0 1px 2px #000, 0 0 8px rgba(79, 168, 239, 0.65); }
+    .ed-r-track.ed-t-fire .ed-r-track-label  { color: var(--ed-fire);  text-shadow: 0 1px 2px #000, 0 0 8px rgba(240, 96, 63, 0.65); }
+
+    .ed-constellation-lane {
+      flex: 1;
+      min-width: 0;
+      height: 24.5px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .ed-constellation-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* 單層同色柔光（不疊多層 SVG 濾鏡） */
+    .ed-t-wind  .ed-beam-band { filter: drop-shadow(0 0 4px rgba(99, 214, 180, 0.68)); }
+    .ed-t-earth .ed-beam-band { filter: drop-shadow(0 0 4px rgba(207, 138, 58, 0.68)); }
+    .ed-t-water .ed-beam-band { filter: drop-shadow(0 0 4px rgba(79, 168, 239, 0.72)); }
+    .ed-t-fire  .ed-beam-band { filter: drop-shadow(0 0 4px rgba(240, 96, 63, 0.70)); }
+
+    .ed-star-cell {
+      position: relative;
+      height: 24.5px;
+    }
+
+    /* 星點：發光圓點 */
+    .ed-star-node {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #dce8fa 55%, rgba(255, 255, 255, 0.2) 100%);
+      opacity: 0.72;
+      z-index: 2;
+    }
+    .ed-t-wind  .ed-star-node { box-shadow: 0 0 4px 1px rgba(99, 214, 180, 0.65); }
+    .ed-t-earth .ed-star-node { box-shadow: 0 0 4px 1px rgba(207, 138, 58, 0.65); }
+    .ed-t-water .ed-star-node { box-shadow: 0 0 4px 1px rgba(79, 168, 239, 0.65); }
+    .ed-t-fire  .ed-star-node { box-shadow: 0 0 4px 1px rgba(240, 96, 63, 0.65); }
+
+    .ed-star-node.ed-skill-milestone {
+      width: 8px;
+      height: 8px;
+      border: 1px solid currentColor;
+      opacity: 0.80;
+    }
+
+    /* 已到達的星點：更亮＋慢速呼吸動畫 */
+    @keyframes ed-star-breathe {
+      0%, 100% {
+        opacity: 0.82;
+        filter: brightness(0.96);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.34);
+      }
+    }
+
+    .ed-star-node.ed-is-reached {
+      width: 8px;
+      height: 8px;
+      opacity: 1;
+      background: radial-gradient(circle, #ffffff 0%, #fffbe6 52%, rgba(255, 255, 255, 0.35) 100%);
+      animation: ed-star-breathe 3.2s ease-in-out infinite;
+    }
+
+    .ed-star-node.ed-skill-milestone.ed-is-reached {
+      width: 10px;
+      height: 10px;
+      border-width: 1.3px;
+    }
+
+    .ed-t-wind .ed-star-node.ed-is-reached {
+      color: #baffec;
+      box-shadow: 0 0 5px 2px #9efce2, 0 0 11px 3.5px rgba(99, 214, 180, 0.88);
+    }
+    .ed-t-earth .ed-star-node.ed-is-reached {
+      color: #ffe5ad;
+      box-shadow: 0 0 5px 2px #ffd88a, 0 0 11px 3.5px rgba(207, 138, 58, 0.90);
+    }
+    .ed-t-water .ed-star-node.ed-is-reached {
+      color: #ccecff;
+      box-shadow: 0 0 5px 2px #9ad6ff, 0 0 12px 3.5px rgba(79, 168, 239, 0.92);
+    }
+    .ed-t-fire .ed-star-node.ed-is-reached {
+      color: #ffd4c4;
+      box-shadow: 0 0 5px 2px #ff9d80, 0 0 11px 3.5px rgba(240, 96, 63, 0.90);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ed-star-node.ed-is-reached {
+        animation: none;
+      }
+    }
+
+    .ed-p-dots {
+      position: absolute;
+      top: -1.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1.5px;
+      z-index: 4;
+    }
+
+    .ed-p-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      border: 1px solid #060b14;
+    }
+    .ed-p-dot.ed-p-bottom { background: var(--ed-p-bottom); box-shadow: 0 0 4px rgba(255, 216, 102, 0.95); }
+    .ed-p-dot.ed-p-left   { background: var(--ed-p-left);   box-shadow: 0 0 4px rgba(185, 139, 255, 0.95); }
+    .ed-p-dot.ed-p-top    { background: var(--ed-p-top);    box-shadow: 0 0 4px rgba(238, 242, 248, 0.95); }
+    .ed-p-dot.ed-p-right  { background: var(--ed-p-right);  box-shadow: 0 0 4px rgba(255, 126, 182, 0.95); }
+
+    /* 技能牌：放在 2★、3★、5★ 下方，深底金邊，字級 10px */
+    .ed-skill-name {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 11.5px;
+      white-space: nowrap;
+      padding: 0 3.5px;
+      border-radius: 3.5px;
+      background: linear-gradient(180deg, rgba(11, 18, 34, 0.95) 0%, rgba(6, 10, 20, 0.97) 100%);
+      border: 1px solid rgba(212, 173, 94, 0.76);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 185, 0.18),
+        0 1px 3px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 2px #000;
+      z-index: 3;
+    }
+    .ed-skill-name.ed-is-unlocked {
+      border-color: #f3ce78;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 244, 205, 0.32),
+        0 0 5px rgba(243, 206, 120, 0.28),
+        0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+    .ed-t-wind  .ed-skill-name { color: #d2fff2; }
+    .ed-t-earth .ed-skill-name { color: #ffe7c2; }
+    .ed-t-water .ed-skill-name { color: #d5eeff; }
+    .ed-t-fire  .ed-skill-name { color: #ffd9cd; }
+
+    /* ==================== 3. 貿易區 (174px)：市集空木板、木牌格子、金幣圓章、可拿亮框、紫金補位卡 ==================== */
+    .ed-trade-zone {
+      height: 174px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid rgba(208, 170, 98, 0.56);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #140f0b;
+    }
+
+    /* 背景定位精準對齊圖中央空木板 (x: 31..359px, y: 27..110px)，完整露出上方燈籠遮棚與下方木桶寶箱 */
+    .ed-trade-stall-art {
+      height: 136px;
+      width: 100%;
+      position: relative;
+      background: url("參考圖/8337359cfcba20d318477b12a85f1583a2eb63f1ad7666a2c31750cbe78ba1e6.jpg") 52% 44% / 106% 126% no-repeat;
+      flex-shrink: 0;
+    }
+
+    .ed-market-header {
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      right: 6px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .ed-market-motto {
+      padding: 1.5px 6px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, rgba(24, 16, 10, 0.84) 0%, rgba(14, 9, 6, 0.90) 100%);
+      border: 1px solid rgba(226, 188, 114, 0.62);
+      font-size: 9px;
+      font-weight: 800;
+      color: #fae9c3;
+      text-shadow: 0 1px 2px #000;
+      white-space: nowrap;
+    }
+
+    /* 直接疊在底圖中央空木板上，不遮擋木紋 */
+    .ed-trade-board-wood {
+      position: absolute;
+      top: 30px;
+      left: 34px;
+      right: 22px;
+      height: 77px;
+      padding: 1px 2px;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .ed-trade-price-row {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .ed-trade-left-col {
+      width: 19px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-trade-left-col span {
+      display: block;
+      font-size: 9px;
+      font-weight: 900;
+      color: #f7e6c0;
+      text-shadow: 0 1px 2px #000;
+      white-space: nowrap;
+    }
+
+    .ed-trade-13-grid {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 1.5px;
+      align-items: center;
+    }
+
+    /* 價格金幣圓章 */
+    .ed-price-coin {
+      width: 14px;
+      height: 14px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      color: #261402;
+      text-shadow: 0 0.5px 0 rgba(255, 244, 196, 0.55);
+      border: 1px solid #ffe49c;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 252, 224, 0.85),
+        inset 0 -1px 1px rgba(102, 60, 8, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+    .ed-price-coin.ed-p-1 { background: radial-gradient(circle at 35% 30%, #f9e6b3 0%, #c89444 70%, #8c5e1c 100%); }
+    .ed-price-coin.ed-p-2 { background: radial-gradient(circle at 35% 30%, #fcebb8 0%, #d69f42 70%, #96661c 100%); }
+    .ed-price-coin.ed-p-3 { background: radial-gradient(circle at 35% 30%, #fff1be 0%, #e4ab3e 70%, #a46e18 100%); }
+    .ed-price-coin.ed-p-4 { background: radial-gradient(circle at 35% 30%, #fff6c6 0%, #f0b73a 68%, #b27614 100%); }
+    .ed-price-coin.ed-p-5 { background: radial-gradient(circle at 35% 30%, #fffbd6 0%, #ffc83e 65%, #c47e0e 100%); border-color: #fff3bd; }
+
+    .ed-trade-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+
+    .ed-t-row {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .ed-t-row-crest {
+      width: 19px;
+      height: 14px;
+      border-radius: 3.5px;
+      background: linear-gradient(180deg, #3a2718 0%, #22160c 100%);
+      border: 1px solid rgba(215, 178, 112, 0.52);
+      box-shadow: inset 0 1px 0 rgba(255, 226, 175, 0.22), 0 1px 2px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ed-t-row.ed-is-selected-track .ed-t-row-crest {
+      border-color: #ffe28a;
+      background: linear-gradient(180deg, #52381e 0%, #2f1f10 100%);
+      box-shadow: 0 0 5px rgba(255, 216, 102, 0.65), inset 0 1px 0 rgba(255, 240, 196, 0.45);
+    }
+
+    /* 空木槽：凹刻木紋內陰影 */
+    .ed-t-slot-empty {
+      height: 14px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(24, 15, 9, 0.66) 0%, rgba(42, 28, 18, 0.48) 100%);
+      border: 1px solid rgba(122, 88, 52, 0.46);
+      box-shadow:
+        inset 0 1.5px 3px rgba(0, 0, 0, 0.78),
+        inset 0 -0.5px 0 rgba(255, 220, 168, 0.14);
+    }
+
+    /* 通用小資源卡基底 */
+    .ed-res-card {
+      height: 14px;
+      border-radius: 3px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(232, 196, 134, 0.72);
+      overflow: hidden;
+    }
+
+    /* 貿易木牌質感（一般單色卡）：溫潤木牌漸層＋立體內陰影 */
+    .ed-trade-rows .ed-res-card.ed-c-wind {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(99, 214, 180, 0.22) 0%, transparent 72%),
+        linear-gradient(180deg, #8b663f 0%, #6d4d2c 54%, #4f361d 100%);
+      border-color: #cfa66e;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 192, 0.46),
+        inset 0 -1.5px 2px rgba(26, 14, 5, 0.82),
+        0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+    .ed-trade-rows .ed-res-card.ed-c-earth {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(235, 168, 78, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #91693d 0%, #724f2a 54%, #53381c 100%);
+      border-color: #d6ab6e;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 192, 0.46),
+        inset 0 -1.5px 2px rgba(26, 14, 5, 0.82),
+        0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+    .ed-trade-rows .ed-res-card.ed-c-water {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(79, 168, 239, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #87633e 0%, #694b2b 54%, #4c351d 100%);
+      border-color: #cca46e;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 192, 0.46),
+        inset 0 -1.5px 2px rgba(26, 14, 5, 0.82),
+        0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+    .ed-trade-rows .ed-res-card.ed-c-fire {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(240, 96, 63, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #8f643c 0%, #704b29 54%, #51351b 100%);
+      border-color: #d4a66c;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 192, 0.46),
+        inset 0 -1.5px 2px rgba(26, 14, 5, 0.82),
+        0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 補位卡（雙色限2、四色限1）：紫金色與一般木牌明確區隔 */
+    .ed-trade-rows .ed-res-card.ed-c-wind-water,
+    .ed-trade-rows .ed-res-card.ed-c-earth-fire {
+      background: linear-gradient(165deg, #6b3fa2 0%, #482578 54%, #301654 100%);
+      border: 1px solid var(--ed-relic-gold);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 184, 0.52),
+        inset 0 -1.5px 2px rgba(18, 6, 36, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.7);
+      gap: 0.5px;
+    }
+
+    .ed-trade-rows .ed-res-card.ed-c-four {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(244, 204, 114, 0.28) 0%, transparent 65%),
+        linear-gradient(165deg, #7c47b8 0%, #512886 52%, #34175c 100%);
+      border: 1px solid #ffe294;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 244, 200, 0.62),
+        inset 0 -1.5px 2px rgba(18, 6, 36, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.75);
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      grid-template-rows: repeat(2, 6px);
+      place-content: center;
+      gap: 0.5px;
+    }
+
+    /* 目前可拿的那一格（選定軌道最左邊還有牌的格子）：一圈亮框提示 */
+    .ed-trade-rows .ed-res-card.ed-is-pickable {
+      border-color: #fff8cc;
+      box-shadow:
+        0 0 0 1.5px #ffe47a,
+        0 0 7px 2px rgba(255, 214, 88, 0.95),
+        inset 0 1px 0 rgba(255, 250, 220, 0.8);
+      z-index: 4;
+      overflow: visible;
+    }
+
+    /* 說明卡內使用的小木牌色 */
+    .ed-mini-wood-wind  { background: linear-gradient(180deg, #8b663f 0%, #583d21 100%); border-color: #d6ae74; }
+    .ed-mini-wood-earth { background: linear-gradient(180deg, #91693d 0%, #5b3e1f 100%); border-color: #dbb174; }
+    .ed-mini-wood-water { background: linear-gradient(180deg, #87633e 0%, #553c21 100%); border-color: #d2aa72; }
+
+    /* 三張拿牌說明卡（置於石板地中央，不遮左右木桶與寶箱） */
+    .ed-take-examples-strip {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .ed-take-examples-scale {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .ed-take-demo-box {
+      height: 20px;
+      border-radius: 5.5px;
+      padding: 1px 4px;
+      background: linear-gradient(180deg, rgba(22, 16, 12, 0.88) 0%, rgba(12, 9, 7, 0.92) 100%);
+      border: 1px solid rgba(222, 184, 112, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.2), 0 1px 3px rgba(0, 0, 0, 0.75);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .ed-mini-strip {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .ed-mini-card {
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.35);
+    }
+    .ed-mini-card.ed-is-picked {
+      box-shadow: 0 0 0 1px #ffe28a, 0 0 3px rgba(255, 218, 110, 0.8);
+    }
+    .ed-mini-card.ed-is-free-pass {
+      opacity: 0.58;
+    }
+
+    .ed-sym-arrow {
+      font-size: 9px;
+      font-weight: 900;
+      color: #f3dfb4;
+      line-height: 1;
+    }
+
+    .ed-sym-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 0 3px;
+      height: 15px;
+      border-radius: 7.5px;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ed-sym-result.ed-res-plus {
+      background: rgba(255, 212, 100, 0.26);
+      border: 1px solid rgba(255, 218, 114, 0.8);
+      color: #ffe89e;
+    }
+    .ed-sym-result.ed-res-zero {
+      background: rgba(99, 214, 180, 0.24);
+      border: 1px solid rgba(114, 236, 198, 0.76);
+      color: #b5fce6;
+      padding: 0 4px;
+    }
+    .ed-sym-result.ed-res-minus {
+      background: rgba(240, 108, 68, 0.28);
+      border: 1px solid rgba(255, 150, 110, 0.82);
+      color: #ffc5b0;
+    }
+
+    /* 貿易底部規則列（一般拿牌規則＋紫金補位卡規則分開呈現） */
+    .ed-trade-effect-bar {
+      height: 36px;
+      width: 100%;
+      min-width: 0;
+      padding: 2px 4px;
+      background: linear-gradient(180deg, rgba(22, 17, 13, 0.95) 0%, rgba(14, 15, 20, 0.98) 100%);
+      border-top: 1px solid rgba(208, 170, 98, 0.48);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .ed-effect-seal {
+      width: 40px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #2b241c 0%, #181410 100%);
+      border: 1px solid var(--ed-brass-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-effect-seal span {
+      display: block;
+      font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--ed-brass-light);
+      white-space: nowrap;
+    }
+
+    .ed-effect-items {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ed-effect-capsule {
+      height: 14px;
+      width: 100%;
+      min-width: 0;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: rgba(34, 28, 22, 0.82);
+      border: 1px solid rgba(198, 166, 104, 0.42);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .ed-effect-capsule.ed-is-refill-rule {
+      background: linear-gradient(90deg, rgba(64, 34, 98, 0.62) 0%, rgba(32, 22, 48, 0.78) 100%);
+      border-color: rgba(236, 194, 108, 0.62);
+    }
+
+    .ed-effect-text-wrap {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      height: 13px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ed-effect-text {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      color: #f6eedc;
+      white-space: nowrap;
+      line-height: 12px;
+    }
+    .ed-is-refill-rule .ed-effect-text {
+      color: #faecc8;
+    }
+
+    /* 紫金色補位卡圖示 */
+    .ed-refill-special-card {
+      width: 10px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #7c46bc 0%, #4b237d 55%, #301454 100%);
+      border: 1px solid #f5cf76;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 192, 0.55),
+        0 0 4px rgba(176, 112, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffe8a6;
+    }
+
+    /* ==================== 4. 對戰棋盤區 (366px，維持 v4 高度與元件位置) ==================== */
+    .ed-battle-zone {
+      height: 366px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(10, 18, 28, 0.04) 45%, rgba(7, 12, 20, 0.44) 100%),
+        url("assets/bg_map_ring.png") center center / 100% 100% no-repeat;
+      border: 1px solid rgba(204, 168, 96, 0.52);
+      box-shadow:
+        inset 0 0 16px rgba(0, 0, 0, 0.45),
+        0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .ed-b-node {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+    .ed-b-node img {
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
+    }
+
+    .ed-hp-tag {
+      margin-top: -3px;
+      padding: 0 4px;
+      height: 14px;
+      line-height: 12px;
+      border-radius: 6px;
+      background: rgba(14, 19, 28, 0.9);
+      border: 1px solid rgba(215, 185, 125, 0.45);
+      font-size: 9px;
+      font-weight: 800;
+      color: #ebd9b0;
+      white-space: nowrap;
+    }
+
+    .ed-corner-capture-pill {
+      position: absolute;
+      z-index: 4;
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: rgba(11, 16, 24, 0.9);
+      border: 1px solid rgba(208, 174, 108, 0.55);
+      font-size: 9px;
+      font-weight: 800;
+      color: #f0e2c0;
+      white-space: nowrap;
+    }
+
+    .ed-corner-outer-box {
+      position: absolute;
+      z-index: 4;
+      width: 45px;
+      padding: 2px;
+      border-radius: 6px;
+      background: rgba(12, 17, 26, 0.9);
+      border: 1px solid rgba(204, 168, 96, 0.45);
+      font-size: 9px;
+      font-weight: 700;
+      color: #dce4f2;
+      line-height: 1.2;
+    }
+
+    .ed-side-seat-card {
+      position: absolute;
+      z-index: 4;
+      width: 46px;
+      padding: 3px 1px;
+      border-radius: 7px;
+      background: rgba(14, 19, 30, 0.92);
+      border: 1px solid rgba(201, 165, 92, 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .ed-side-seat-head {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .ed-seat-badge {
+      padding: 0 4px;
+      border-radius: 3.5px;
+      color: #16101e;
+      font-weight: 900;
+    }
+
+    .ed-side-seat-vp {
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffe299;
+      white-space: nowrap;
+    }
+
+    .ed-side-seat-res {
+      font-size: 9px;
+      color: #bdc8dc;
+      white-space: nowrap;
+    }
+
+    .ed-lane-tactic-tag {
+      position: absolute;
+      z-index: 4;
+      padding: 1px 2px;
+      border-radius: 5px;
+      background: rgba(18, 22, 34, 0.9);
+      border: 1px solid rgba(208, 172, 98, 0.55);
+      color: #f2dfb2;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .ed-lane-tactic-tag.ed-lt-top {
+      transform: translateX(-50%);
+    }
+
+    .ed-army-token {
+      position: absolute;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #273752, #0d1522);
+      border: 1.4px solid var(--ed-brass-light);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-army-token.ed-a-earth { border-color: #f0b872; }
+    .ed-army-token.ed-a-water { border-color: #8fd0ff; }
+
+    .ed-army-count {
+      position: absolute;
+      top: -3px;
+      right: -5px;
+      padding: 0 2.5px;
+      height: 10px;
+      line-height: 9.5px;
+      border-radius: 4px;
+      background: #20160c;
+      border: 1px solid var(--ed-brass-mid);
+      color: #ffe59e;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .ed-center-board-stack {
+      position: absolute;
+      top: 40px;
+      bottom: 38px;
+      left: 54px;
+      right: 54px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .ed-sanctum-main-box {
+      height: 218px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      padding: 4px 5px;
+      background: linear-gradient(180deg, rgba(16, 22, 32, 0.84) 0%, rgba(13, 18, 27, 0.88) 100%);
+      border: 1px solid rgba(206, 171, 102, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 238, 195, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.55);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
+    }
+    .ed-sanctum-main-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: url("assets/research_bench_bg.jpg") center center / cover no-repeat;
+      opacity: 0.16;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .ed-bench-top {
+      position: relative;
+      z-index: 1;
+      height: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ed-bench-tag {
+      padding: 0.5px 7px;
+      border-radius: 3.5px;
+      background: linear-gradient(180deg, #d7b268, #9c7430);
+      color: #1c1307;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .ed-bench-upper-area {
+      position: relative;
+      z-index: 1;
+      height: 78px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .ed-bench-cards {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .ed-r-card {
+      height: 78px;
+      border-radius: 4.5px;
+      background: url("assets/research_card.png") center center / 100% 100% no-repeat;
+      position: relative;
+      padding: 7px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      color: #2b1c0c;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    .ed-r-card.ed-is-target {
+      box-shadow: 0 0 0 1.5px #ffd866, 0 0 9px rgba(255, 216, 102, 0.65);
+    }
+
+    .ed-rc-need-label {
+      font-size: 9px;
+      font-weight: 800;
+      color: #4b3319;
+      line-height: 1;
+    }
+    .ed-rc-cost-row {
+      display: flex;
+      gap: 1.5px;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-rc-icon-disc {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #1a222f;
+      border: 1px solid rgba(90, 62, 26, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-rc-divider {
+      width: 82%;
+      height: 1px;
+      background: rgba(96, 66, 28, 0.35);
+    }
+    .ed-rc-gain {
+      display: flex;
+      align-items: center;
+      gap: 1.5px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #261708;
+    }
+    .ed-rc-sub {
+      font-size: 9px;
+      font-weight: 800;
+      color: #4f3517;
+      background: rgba(255, 245, 220, 0.58);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .ed-deck-tier-col {
+      width: 22px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      background: rgba(10, 14, 22, 0.75);
+      border: 1px solid rgba(201, 165, 92, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 2px 0;
+      overflow: hidden;
+    }
+    .ed-dt-item {
+      font-size: 9px;
+      font-weight: 800;
+      color: #98a6be;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ed-dt-item.ed-is-cur {
+      color: #ffe39a;
+      padding: 1px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 216, 102, 0.65);
+      background: rgba(255, 212, 98, 0.15);
+    }
+
+    /* 戰術卡：維持在中央面板、研發台下方、升級／替換同階上方 */
+    .ed-bench-tactics-row {
+      position: relative;
+      z-index: 1;
+      height: 80px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .ed-tactic-pair-grid {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .ed-tactic-card {
+      height: 80px;
+      min-width: 0;
+      border-radius: 6px;
+      padding: 4px;
+      position: relative;
+      display: block;
+      background: linear-gradient(180deg, rgba(29, 32, 54, 0.95) 0%, rgba(20, 23, 39, 0.97) 100%);
+      border: 1.1px solid #b89852;
+      overflow: visible;
+    }
+
+    .ed-tc-art {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 19px;
+      height: 19px;
+      border-radius: 3.5px;
+      overflow: hidden;
+      background: #10131f;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+    .ed-tc-art img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .ed-tc-body {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .ed-tc-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
+    }
+
+    .ed-tc-head {
+      height: 19px;
+      padding-left: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .ed-tc-title-grp {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .ed-tc-name {
+      font-size: 10px;
+      font-weight: 900;
+      color: #f0e2c0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ed-tc-cost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      height: 12px;
+      padding: 0 2px;
+      border-radius: 6px;
+      background: #0d101c;
+      border: 1px solid rgba(165, 178, 206, 0.4);
+      font-size: 9px;
+      font-weight: 800;
+      color: #bdc8dc;
+    }
+    .ed-tc-cost-pill svg {
+      width: 8px;
+      height: 8px;
+    }
+    .ed-tc-type-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 12px;
+      padding: 0 2px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #d7be82 0%, #aa8d4b 100%);
+      color: #1c1507;
+      font-size: 9px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .ed-tc-tier1 {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 23px;
+    }
+    .ed-tc-roman-1 {
+      width: 10px;
+      height: 13px;
+      border-radius: 2.5px;
+      background: #7d572e;
+      color: #f7ebd2;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ed-tc-t1-text {
+      font-size: 9px;
+      font-weight: 800;
+      color: #e9eef7;
+      line-height: 11px;
+    }
+    .ed-tc-subtiers {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      height: 25px;
+    }
+    .ed-tc-pill-2 {
+      height: 12px;
+      line-height: 10px;
+      padding: 0 3px;
+      border-radius: 3.5px;
+      background: rgba(34, 41, 64, 0.9);
+      border: 1px solid rgba(128, 144, 178, 0.6);
+      color: #d6dfef;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .ed-tc-pill-3 {
+      height: 12px;
+      line-height: 10px;
+      padding: 0 3px;
+      border-radius: 3.5px;
+      background: rgba(64, 50, 22, 0.82);
+      border: 1px solid rgba(204, 166, 82, 0.75);
+      color: #f3d586;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .ed-side-ctrl-btn {
+      width: 22px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #1b2436 0%, #111826 100%);
+      border: 1px solid rgba(124, 166, 224, 0.45);
+      color: #dce8fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .ed-bench-actions-row {
+      position: relative;
+      z-index: 1;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ed-act-btn {
+      flex: 1;
+      height: 25px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(64, 54, 40, 0.92) 0%, rgba(42, 35, 26, 0.95) 100%);
+      border: 1px solid rgba(196, 162, 98, 0.55);
+      color: #efe2c4;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .ed-act-btn-q {
+      width: 24px;
+      height: 25px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      background: rgba(28, 33, 44, 0.92);
+      border: 1px solid rgba(180, 162, 120, 0.45);
+      color: #e5d8b8;
+      font-size: 10.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-act-btn-m1 {
+      width: 22px;
+      height: 25px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #1b2436 0%, #111826 100%);
+      border: 1px solid rgba(124, 166, 224, 0.45);
+      color: #dce8fc;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .ed-combat-ref-box {
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      padding: 2px 4px;
+      background: rgba(14, 20, 28, 0.82);
+      border: 1px solid rgba(196, 164, 102, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ed-combat-cycle-diamond {
+      width: 30px;
+      height: 30px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .ed-cc-icon {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+    }
+
+    .ed-combat-ref-scale {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      height: 34px;
+    }
+    .ed-combat-ref-inner {
+      width: 100%;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+    }
+    .ed-cr-rules {
+      font-size: 9px;
+      font-weight: 800;
+      color: #d8e2f0;
+      line-height: 12px;
+      white-space: nowrap;
+    }
+    .ed-cr-power {
+      font-size: 9px;
+      font-weight: 700;
+      color: #b9c7dc;
+      line-height: 11px;
+      white-space: nowrap;
+    }
+    .ed-cr-power-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ed-cr-p-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+    .ed-cr-skill-hint {
+      color: #9ef7dd;
+      font-size: 9px;
+      line-height: 11px;
+    }
+
+    .ed-player-self-bar {
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      padding: 0 4px;
+      background: linear-gradient(180deg, rgba(20, 24, 34, 0.94) 0%, rgba(12, 15, 22, 0.96) 100%);
+      border: 1.5px solid #ffd866;
+      box-shadow: 0 0 8px rgba(255, 216, 102, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .ed-ps-scale {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+    }
+    .ed-ps-you-badge {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #ffd866;
+      color: #1c1304;
+      font-size: 9px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .ed-ps-vp-pill {
+      padding: 1px 4px;
+      border-radius: 10px;
+      background: rgba(46, 26, 38, 0.85);
+      border: 1px solid rgba(255, 126, 182, 0.45);
+      font-size: 9px;
+      font-weight: 900;
+      color: #ffe39c;
+      white-space: nowrap;
+    }
+    .ed-ps-res-grp {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #e8eef8;
+      white-space: nowrap;
+    }
+
+    /* ==================== 5. 手牌與階段區 (128px)：森林背景自帶半透明金框面板＋card_*.png 套圖 ==================== */
+    /* 森林底圖金框原比例 x:4.2%..96.6%, y:5.7%..84.3%；以 103% 116% 對位讓金框落在 y:2..119px、x:10..373px，完整收納面板內容 */
+    .ed-bottom-hud-zone {
+      height: 128px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 8px;
+      padding: 7px 14px 10px 14px;
+      background: url("參考圖/af30051eed2e73aee00cb90a1b96905dafffe1372b1876616895009af6f29cf6.jpg") 52% 33% / 103% 116% no-repeat;
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .ed-phase-controls {
+      height: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ed-phase-steps {
+      flex: 1;
+      height: 19px;
+      padding: 0 3px;
+      border-radius: 5.5px;
+      background: rgba(10, 16, 22, 0.80);
+      border: 1px solid rgba(216, 180, 106, 0.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .ed-ph-item {
+      padding: 0.5px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: rgba(226, 235, 248, 0.86);
+      line-height: 1.25;
+    }
+    .ed-ph-item.ed-is-active {
+      background: linear-gradient(180deg, rgba(228, 186, 100, 0.50), rgba(154, 112, 40, 0.62));
+      border: 1px solid rgba(255, 222, 136, 0.92);
+      color: #fff5ce;
+      font-weight: 900;
+      box-shadow: 0 0 7px rgba(255, 206, 96, 0.36);
+    }
+    .ed-ph-sep {
+      font-size: 9px;
+      color: rgba(212, 175, 102, 0.5);
+    }
+
+    .ed-end-phase-btn {
+      height: 19px;
+      padding: 0 8px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #f0d290 0%, #c49644 55%, #996d22 100%);
+      border: 1px solid #fff0c2;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 1.5px 4px rgba(0, 0, 0, 0.72);
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #1f1405;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .ed-hand-meta-bar {
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ed-hand-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ed-hand-stat {
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 8px;
+      background: rgba(10, 16, 24, 0.84);
+      border: 1px solid rgba(224, 194, 132, 0.50);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ed-hand-stat span {
+      font-size: 9px;
+      font-weight: 800;
+      color: #f0f5fc;
+      white-space: nowrap;
+    }
+    .ed-hand-stat.ed-selected-stat {
+      background: rgba(58, 42, 12, 0.90);
+      border-color: rgba(255, 216, 102, 0.85);
+    }
+    .ed-hand-stat.ed-selected-stat span {
+      color: #ffe89a;
+    }
+
+    .ed-phase-hint-inline {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .ed-phase-hint-inline span {
+      padding: 0.5px 5px;
+      border-radius: 6px;
+      background: rgba(10, 16, 20, 0.66);
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff4d4;
+      text-shadow: 0 1px 2px #000;
+      white-space: nowrap;
+    }
+
+    .ed-deploy-btn {
+      height: 17px;
+      padding: 0 6px;
+      border-radius: 4.5px;
+      background: rgba(26, 33, 46, 0.90);
+      border: 1px solid rgba(196, 206, 226, 0.48);
+      color: #dce4f2;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 手牌列：每張 55.5×74px（嚴格 3:4 比例，約 54×74px），完全使用 card_*.png 圖檔 */
+    .ed-hand-cards-tray {
+      height: 74px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ed-hand-card {
+      width: 55.5px;
+      height: 74px;
+      aspect-ratio: 3 / 4;
+      position: relative;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.78));
+    }
+
+    /* 襯在卡框內側的深色底襯，修補原始 PNG 去背時底部深色空欄的微透明孔洞，不影響外框透明輪廓 */
+    .ed-hand-card::before {
+      content: "";
+      position: absolute;
+      background: #060c18;
+      border-radius: 2px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .ed-hand-card.ed-tier-single::before {
+      inset: 3px 3px 3px 3px;
+    }
+    .ed-hand-card.ed-tier-dual::before {
+      inset: 8px 11px 8px 11px;
+    }
+    .ed-hand-card.ed-tier-quad::before {
+      inset: 12px 12px 13px 12px;
+    }
+
+    .ed-hand-card-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* 疊在牌面底部深色空欄（中心約 y=89%）的 HTML 元素圖示：至少 14px、欄內置中、指定元素色 */
+    .ed-hand-elem-slot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 88.8%;
+      transform: translateY(-50%);
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .ed-hand-elem-icon {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.95));
+    }
+    .ed-hand-elem-icon.ed-hi-wind  { color: #63d6b4; }
+    .ed-hand-elem-icon.ed-hi-earth { color: #cf8a3a; }
+    .ed-hand-elem-icon.ed-hi-water { color: #4fa8ef; }
+    .ed-hand-elem-icon.ed-hi-fire  { color: #f0603f; }
+
+    /* 已選手牌：上浮＋金光邊暈＋右上角勾號 */
+    .ed-hand-card.ed-is-selected {
+      transform: translateY(-2px);
+      filter:
+        drop-shadow(0 0 3px rgba(255, 216, 102, 0.92))
+        drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+    }
+    .ed-hand-card.ed-is-selected::after {
+      content: "✓";
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffe68e 0%, #eab63e 100%);
+      border: 1px solid #fff8d6;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      color: #1c1204;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+  
+/* v6：總高度不變，擴大木牌並增加列間留白。 */
+.ed-trade-stall-art { height:142px; }
+.ed-trade-effect-bar { height:30px; padding:1px 4px; }
+.ed-effect-items { gap:1px; }
+.ed-trade-board-wood {
+ top:24px; left:6px; right:6px; height:95px; padding:1px 2px;
+ background:linear-gradient(180deg,#49301c,#25180f);
+ border-radius:3px; box-shadow:inset 0 1px 0 #936b3d,inset 0 -1px 0 #100b07;
+}
+.ed-trade-price-row,.ed-t-row { gap:3px; }
+.ed-trade-left-col,.ed-t-row-crest { width:22px; }
+.ed-trade-13-grid { gap:2px; }
+.ed-trade-rows { gap:3px; }
+.ed-t-row,.ed-t-row-crest,.ed-trade-rows .ed-res-card,.ed-trade-rows .ed-t-slot-empty { height:17px; }
+.ed-trade-rows .ed-res-card > svg { width:13px; height:13px; }
+.ed-trade-rows .ed-c-wind-water > svg,.ed-trade-rows .ed-c-earth-fire > svg { width:9px; height:9px; }
+.ed-trade-rows .ed-c-four > svg { width:6px; height:6px; }
+.ed-trade-rows .ed-res-card.ed-is-pickable { box-shadow:0 0 0 1px #ffe47a,inset 0 1px 0 #fff2b5; }
+.ed-take-examples-strip { bottom:1px; height:20px; }
+.ed-take-demo-box { height:19px; }
+/* 金屬鑲座、寶石切面及微凸起底緣。 */
+.ed-skill-name,.ed-star-bonus-pill {
+ border:1px solid #d8b36a; border-top-color:#fff0b8; border-bottom-color:#8a5b22;
+ border-radius:2px 5px 2px 5px;
+ background:linear-gradient(135deg,#ffffff30,transparent 38%,#00000040 70%),linear-gradient(180deg,#384c50 0%,#162a30 46%,#0c1720 52%,#263135 100%);
+ box-shadow:inset 0 0 0 1px #f7d98b38,inset 0 1px 0 #fff4cf66,inset 0 -2px 0 #050b10,0 1px 0 #a77934,0 2px 2px #000;
+ font-size:10px; font-weight:900; line-height:11.5px; color:#fff0c8; text-shadow:0 1px 1px #000;
+}
+.ed-skill-name { padding:0 4px; }
+.ed-skill-name.ed-is-unlocked {
+ border-color:#ffe6a0;
+ box-shadow:inset 0 0 0 1px #f8db8c66,inset 0 1px 0 #fff4cfa0,inset 0 -2px 0 #11170d,0 1px 0 #c89b4e,0 2px 3px #000;
+}
+.ed-star-bonus-pill {
+ padding:0 3px; background:linear-gradient(135deg,#fff1b1,#d7b15a 40%,#896024 52%,#dab269);
+ color:#231608; text-shadow:0 1px 0 #f6dfa2;
+}
+/* 實心深木卡槽。 */
+.ed-bottom-hud-zone {
+ padding:5px 12px 7px; border:1px solid #c49b52;
+ background:repeating-linear-gradient(2deg,#ffffff03 0 1px,transparent 1px 7px),linear-gradient(180deg,#49311e,#251a12 36%,#17120e);
+ box-shadow:inset 0 0 0 2px #17110c,inset 0 3px 0 #e2bc7355,0 2px 5px #000;
+}
+.ed-phase-steps { background:#191812; border-color:#80663a; }
+.ed-hand-cards-tray {
+ background:linear-gradient(180deg,#100e0b,#2c2015);
+ box-shadow:inset 0 1px 3px #000,inset 0 -1px 0 #896337; border-radius:4px;
+}
+.ed-hand-elem-slot {
+ top:auto; bottom:2px; left:4px; right:4px; transform:none;
+ height:20px; gap:2px; background:#080e17; border-top:1px solid #ad8950; border-radius:0 0 2px 2px;
+}
+.ed-hand-elem-icon { width:18px; height:18px; }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- 研發區四條光帶漸層：從 0★ 到 5★ 亮度由暗到亮 -->
+      <linearGradient id="ed-beam-grad-wind" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#297562" stop-opacity="0.40" />
+        <stop offset="36%" stop-color="#48be9b" stop-opacity="0.72" />
+        <stop offset="72%" stop-color="#63d6b4" stop-opacity="0.94" />
+        <stop offset="100%" stop-color="#d8fff4" stop-opacity="1" />
+      </linearGradient>
+
+      <linearGradient id="ed-beam-grad-earth" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#78491a" stop-opacity="0.40" />
+        <stop offset="36%" stop-color="#b5732b" stop-opacity="0.72" />
+        <stop offset="72%" stop-color="#cf8a3a" stop-opacity="0.94" />
+        <stop offset="100%" stop-color="#ffedb8" stop-opacity="1" />
+      </linearGradient>
+
+      <linearGradient id="ed-beam-grad-water" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#1f518f" stop-opacity="0.40" />
+        <stop offset="36%" stop-color="#3883cc" stop-opacity="0.72" />
+        <stop offset="72%" stop-color="#4fa8ef" stop-opacity="0.94" />
+        <stop offset="100%" stop-color="#dcf3ff" stop-opacity="1" />
+      </linearGradient>
+
+      <linearGradient id="ed-beam-grad-fire" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#872918" stop-opacity="0.40" />
+        <stop offset="36%" stop-color="#cc472b" stop-opacity="0.72" />
+        <stop offset="72%" stop-color="#f0603f" stop-opacity="0.94" />
+        <stop offset="100%" stop-color="#ffe2c8" stop-opacity="1" />
+      </linearGradient>
+
+      <!-- 棋盤與貿易木牌用漸層元素圖示（沿用 v4 / 正式遊戲造型） -->
+      <linearGradient id="ed-grad-wind" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#dcfff4" />
+        <stop offset="55%" stop-color="#63d6b4" />
+        <stop offset="100%" stop-color="#45b896" />
+      </linearGradient>
+      <linearGradient id="ed-grad-earth-main" x1="15%" y1="15%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#ffeab0" />
+        <stop offset="48%" stop-color="#cf8a3a" />
+        <stop offset="100%" stop-color="#9e601c" />
+      </linearGradient>
+      <linearGradient id="ed-grad-earth-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f2c474" />
+        <stop offset="100%" stop-color="#8c5316" />
+      </linearGradient>
+      <linearGradient id="ed-grad-water" x1="25%" y1="10%" x2="78%" y2="92%">
+        <stop offset="0%" stop-color="#9ee0ff" />
+        <stop offset="52%" stop-color="#4fa8ef" />
+        <stop offset="100%" stop-color="#226ec2" />
+      </linearGradient>
+      <linearGradient id="ed-grad-fire-outer" x1="50%" y1="5%" x2="50%" y2="95%">
+        <stop offset="0%" stop-color="#ff9a72" />
+        <stop offset="50%" stop-color="#f0603f" />
+        <stop offset="100%" stop-color="#c63519" />
+      </linearGradient>
+      <linearGradient id="ed-grad-fire-inner" x1="50%" y1="0%" x2="50%" y2="100%">
+        <stop offset="0%" stop-color="#fff8c9" />
+        <stop offset="100%" stop-color="#ffc55c" />
+      </linearGradient>
+
+      <symbol id="ed-icon-wind" viewBox="0 0 64 64">
+        <g fill="none" stroke="url(#ed-grad-wind)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 14 24 H 39 C 45.5 24 48.5 18.5 46.5 14 C 44.5 9.8 37.5 9.8 35.5 13.8 C 34.2 16.5 36.5 19 39.5 18.2" />
+          <path d="M 10 32.5 H 45.5" />
+          <circle cx="50.5" cy="33.5" r="5.3" />
+          <path d="M 18 41 H 32.5" />
+          <circle cx="37.5" cy="43.5" r="4.8" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-icon-earth" viewBox="0 0 64 64">
+        <g>
+          <polygon points="8,49 28.5,18 38.5,30 44.5,22.5 56,49" fill="url(#ed-grad-earth-main)" stroke="#ffe5a3" stroke-width="1.6" stroke-linejoin="round" />
+          <polygon points="28.5,18 38.5,30 44.5,22.5 56,49 34,49 31,32" fill="url(#ed-grad-earth-shade)" opacity="0.58" />
+          <path d="M 25.5 24.5 C 29.5 24.5 33.5 27.5 36.8 32.5" fill="none" stroke="#683c0f" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="41.5" cy="31.5" r="1.5" fill="#683c0f" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-icon-water" viewBox="0 0 64 64">
+        <g>
+          <path d="M 32 9 C 38.5 20.5 50 30.5 50 41.5 C 50 51.5 42 56.5 32 56.5 C 22 56.5 14 51.5 14 41.5 C 14 30.5 25.5 20.5 32 9 Z"
+                fill="url(#ed-grad-water)" stroke="#a8e4ff" stroke-width="1.6" />
+          <ellipse cx="22.5" cy="35.5" rx="2.6" ry="4.2" transform="rotate(24 22.5 35.5)" fill="#ffffff" opacity="0.88" />
+          <ellipse cx="43.5" cy="34.5" rx="1.4" ry="2.4" transform="rotate(-22 43.5 34.5)" fill="#ffffff" opacity="0.72" />
+          <path d="M 24.5 49.5 Q 27.5 46.2 30 48.5 Q 32 42.2 34 48.5 Q 36.5 46.2 39.5 49.5 Q 32 52.8 24.5 49.5 Z"
+                fill="#ffffff" opacity="0.94" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-icon-fire" viewBox="0 0 64 64">
+        <g>
+          <path d="M 32 56.5 C 20 56.5 14 49 14.5 40 C 14.8 34.5 17.8 29.8 21 27.2 C 20.6 30.8 22.2 33 24.5 33.8 C 23.5 24.5 28.5 16.5 34.5 9.5 C 35.2 16.5 39.5 22.5 40.5 30.5 C 42.5 29.5 44.2 27.5 44.8 25.2 C 48.5 29.5 50.2 35.5 49.5 41.5 C 48.5 50.2 42.2 56.5 32 56.5 Z"
+                fill="url(#ed-grad-fire-outer)" stroke="#ffb194" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M 32.2 54.5 C 26.5 54.5 24 50.8 25.2 46.2 C 26 43.5 27.5 42.5 28.8 44.5 C 29.5 40.2 31.8 36.8 33.5 34.8 C 34.2 38.5 35.8 41.5 36.2 44.5 C 37.5 43 38.8 43.2 39.2 45.8 C 40 50.5 37.5 54.5 32.2 54.5 Z"
+                fill="url(#ed-grad-fire-inner)" />
+        </g>
+      </symbol>
+
+      <!-- 手牌底部深色空欄專用元素色圖示（沿用同款造型，以 currentColor 精確呈現 #63d6b4 / #cf8a3a / #4fa8ef / #f0603f） -->
+      <symbol id="ed-hand-sym-wind" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 24 H 39 C 45.5 24 48.5 18.5 46.5 14 C 44.5 9.8 37.5 9.8 35.5 13.8 C 34.2 16.5 36.5 19 39.5 18.2" />
+          <path d="M 8 32.5 H 45.5" />
+          <circle cx="50.8" cy="33.5" r="5.3" />
+          <path d="M 16 41 H 32.5" />
+          <circle cx="37.8" cy="43.5" r="4.8" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-hand-sym-earth" viewBox="0 0 64 64">
+        <g>
+          <polygon points="7,50 28.5,16 38.5,29 45,21.5 57,50" fill="currentColor" stroke="#ffe7ad" stroke-width="2" stroke-linejoin="round" />
+          <path d="M 25.5 23.5 C 29.5 23.5 33.5 26.8 36.8 32" fill="none" stroke="#4f2b08" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-hand-sym-water" viewBox="0 0 64 64">
+        <g>
+          <path d="M 32 8 C 38.8 20 50.5 30.2 50.5 41.5 C 50.5 51.8 42.2 57 32 57 C 21.8 57 13.5 51.8 13.5 41.5 C 13.5 30.2 25.2 20 32 8 Z"
+                fill="currentColor" stroke="#bfeaff" stroke-width="2" />
+          <ellipse cx="22.5" cy="35.5" rx="2.6" ry="4.2" transform="rotate(24 22.5 35.5)" fill="#ffffff" opacity="0.88" />
+          <path d="M 24.5 49.5 Q 27.5 46.2 30 48.5 Q 32 42.2 34 48.5 Q 36.5 46.2 39.5 49.5 Q 32 52.8 24.5 49.5 Z"
+                fill="#ffffff" opacity="0.92" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-hand-sym-fire" viewBox="0 0 64 64">
+        <g>
+          <path d="M 32 57 C 19.5 57 13.5 49.2 14 40 C 14.4 34.2 17.6 29.5 21 26.8 C 20.6 30.6 22.2 33 24.5 33.8 C 23.5 24.2 28.5 16 34.8 8.8 C 35.5 16 39.8 22.2 40.8 30.5 C 42.8 29.5 44.5 27.4 45.2 25 C 49 29.5 50.6 35.5 49.8 41.6 C 48.8 50.5 42.4 57 32 57 Z"
+                fill="currentColor" stroke="#ffc2a8" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M 32.2 54.5 C 26.5 54.5 24 50.8 25.2 46.2 C 26 43.5 27.5 42.5 28.8 44.5 C 29.5 40.2 31.8 36.8 33.5 34.8 C 34.2 38.5 35.8 41.5 36.2 44.5 C 37.5 43 38.8 43.2 39.2 45.8 C 40 50.5 37.5 54.5 32.2 54.5 Z"
+                fill="#ffe596" />
+        </g>
+      </symbol>
+
+      <symbol id="ed-icon-score-coin" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#d9a43c" stroke="#fff0b8" stroke-width="1.8" />
+        <circle cx="12" cy="12" r="7.4" fill="none" stroke="#8a5c14" stroke-width="1.1" />
+        <polygon points="12,5.6 13.9,9.6 18.3,10.2 15.1,13.2 15.9,17.5 12,15.4 8.1,17.5 8.9,13.2 5.7,10.2 10.1,9.6"
+                 fill="#fff5c8" stroke="#7d5110" stroke-width="0.7" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="ed-icon-trophy-mini" viewBox="0 0 16 16">
+        <path d="M 4 2.5 H 12 V 5.5 C 12 8.2 10.2 9.8 8 9.8 C 5.8 9.8 4 8.2 4 5.5 Z" fill="#aeb9ce" />
+        <path d="M 4 3.5 H 2.3 C 2.3 6 3.2 7.2 4.3 7.5 M 12 3.5 H 13.7 C 13.7 6 12.8 7.2 11.7 7.5" fill="none" stroke="#aeb9ce" stroke-width="1.2" />
+        <line x1="8" y1="9.8" x2="8" y2="12.8" stroke="#aeb9ce" stroke-width="1.5" />
+        <line x1="5.2" y1="13.2" x2="10.8" y2="13.2" stroke="#aeb9ce" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="ed-icon-tactic-hex" viewBox="0 0 16 16">
+        <polygon points="8,1.2 14,4.6 14,11.4 8,14.8 2,11.4 2,4.6" fill="#5da9e9" stroke="#23486e" stroke-width="1.1" />
+        <polygon points="8,3.8 9.2,6.4 12,6.8 10,8.7 10.5,11.5 8,10.1 5.5,11.5 6,8.7 4,6.8 6.8,6.4" fill="#1b314b" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="ed-phone-frame">
+
+    <!-- ==================== 頂部狀態列 ==================== -->
+    <header class="ed-top-status-bar" aria-label="頂部狀態列">
+      <div class="ed-top-bar-scale">
+        <div class="ed-tb-left">
+          <span class="ed-tb-icon-btn" title="首頁">⌂</span>
+          <span class="ed-tb-round">第 4 回合</span>
+          <span class="ed-tb-mode-pill">測試</span>
+        </div>
+        <div class="ed-tb-center">
+          <span class="ed-tb-win-label">距勝<span style="color:#ff6e9c;">🏆</span></span>
+          <span class="ed-tb-chip ed-is-lead"><span class="ed-tb-dot" style="background:var(--ed-p-bottom);"></span>44</span>
+          <span class="ed-tb-chip"><span class="ed-tb-dot" style="background:var(--ed-p-right);"></span>52</span>
+          <span class="ed-tb-chip"><span class="ed-tb-dot" style="background:var(--ed-p-top);"></span>38</span>
+          <span class="ed-tb-chip"><span class="ed-tb-dot" style="background:var(--ed-p-left);"></span>41</span>
+        </div>
+        <div class="ed-tb-right">
+          <span class="ed-tb-icon-btn" title="音樂">♪</span>
+          <span class="ed-tb-icon-btn" title="音效">🔊</span>
+          <span class="ed-tb-icon-btn" title="速度">1x</span>
+          <span class="ed-tb-icon-btn" title="選單">☰</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 研發區 ==================== -->
+    <section class="ed-research-zone" aria-label="研發區">
+      <div class="ed-research-header">
+        <div class="ed-plaque-col">
+          <div class="ed-zone-plaque">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#2a1905" stroke-width="2">
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)" />
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)" />
+              <circle cx="12" cy="12" r="2.2" fill="#2a1905" />
+            </svg>
+            <span>研發</span>
+          </div>
+        </div>
+        <div class="ed-star-scale-grid">
+          <div class="ed-star-tick"><span class="ed-star-tick-inner">0★</span></div>
+          <div class="ed-star-tick"><span class="ed-star-tick-inner">1★</span></div>
+          <div class="ed-star-tick ed-is-skill"><span class="ed-star-tick-inner">2★</span></div>
+          <div class="ed-star-tick ed-is-skill"><span class="ed-star-tick-inner">3★</span></div>
+          <div class="ed-star-tick"><span class="ed-star-tick-inner">4★</span></div>
+          <div class="ed-star-tick ed-is-skill"><span class="ed-star-tick-inner">5★<span class="ed-star-bonus-pill">+6</span></span></div>
+        </div>
+      </div>
+
+      <div class="ed-research-tracks">
+        <!-- 風軌：0★(2px) → 5★(6px) 單條漸亮光帶 -->
+        <div class="ed-r-track ed-t-wind">
+          <div class="ed-r-track-name">
+            <span class="ed-r-track-icon-wrap">
+              <svg class="ed-elem-svg" width="14" height="14"><use href="#ed-icon-wind" /></svg>
+            </span>
+            <span class="ed-r-track-label">風</span>
+          </div>
+          <div class="ed-constellation-lane">
+            <svg class="ed-constellation-svg" viewBox="0 0 312 24.5">
+              <path class="ed-beam-band"
+                    d="M 18 6.0 C 88 4.9, 198 4.7, 292 4.0 A 3 3 0 0 1 292 10.0 C 198 9.3, 88 8.5, 18 8.0 A 1 1 0 0 1 18 6.0 Z"
+                    fill="url(#ed-beam-grad-wind)" />
+            </svg>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-top" title="上"></span></div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots">
+                <span class="ed-p-dot ed-p-bottom" title="下"></span>
+                <span class="ed-p-dot ed-p-right" title="右"></span>
+              </div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">纏印</span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-left" title="左"></span></div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">蓄雷</span>
+            </div>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <span class="ed-star-node ed-skill-milestone"></span>
+              <span class="ed-skill-name">雷爆</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 地軌：0★(2px) → 5★(6px) 單條漸亮光帶 -->
+        <div class="ed-r-track ed-t-earth">
+          <div class="ed-r-track-name">
+            <span class="ed-r-track-icon-wrap">
+              <svg class="ed-elem-svg" width="14" height="14"><use href="#ed-icon-earth" /></svg>
+            </span>
+            <span class="ed-r-track-label">地</span>
+          </div>
+          <div class="ed-constellation-lane">
+            <svg class="ed-constellation-svg" viewBox="0 0 312 24.5">
+              <path class="ed-beam-band"
+                    d="M 18 6.0 C 92 5.7, 202 4.5, 292 4.0 A 3 3 0 0 1 292 10.0 C 202 9.3, 92 9.1, 18 8.0 A 1 1 0 0 1 18 6.0 Z"
+                    fill="url(#ed-beam-grad-earth)" />
+            </svg>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-right" title="右"></span></div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots">
+                <span class="ed-p-dot ed-p-top" title="上"></span>
+                <span class="ed-p-dot ed-p-left" title="左"></span>
+              </div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">岩壁</span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-bottom" title="下"></span></div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">地脈</span>
+            </div>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <span class="ed-star-node ed-skill-milestone"></span>
+              <span class="ed-skill-name">不朽</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 水軌：0★(2px) → 5★(6px) 單條漸亮光帶 -->
+        <div class="ed-r-track ed-t-water">
+          <div class="ed-r-track-name">
+            <span class="ed-r-track-icon-wrap">
+              <svg class="ed-elem-svg" width="14" height="14"><use href="#ed-icon-water" /></svg>
+            </span>
+            <span class="ed-r-track-label">水</span>
+          </div>
+          <div class="ed-constellation-lane">
+            <svg class="ed-constellation-svg" viewBox="0 0 312 24.5">
+              <path class="ed-beam-band"
+                    d="M 18 6.0 C 86 5.0, 196 4.6, 292 4.0 A 3 3 0 0 1 292 10.0 C 196 9.4, 86 8.6, 18 8.0 A 1 1 0 0 1 18 6.0 Z"
+                    fill="url(#ed-beam-grad-water)" />
+            </svg>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots">
+                <span class="ed-p-dot ed-p-left" title="左"></span>
+                <span class="ed-p-dot ed-p-bottom" title="下"></span>
+              </div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell">
+              <span class="ed-star-node ed-skill-milestone"></span>
+              <span class="ed-skill-name">擬態</span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-right" title="右"></span></div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">泉湧</span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-top" title="上"></span></div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell">
+              <span class="ed-star-node ed-skill-milestone"></span>
+              <span class="ed-skill-name">洪流</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 火軌：0★(2px) → 5★(6px) 單條漸亮光帶 -->
+        <div class="ed-r-track ed-t-fire">
+          <div class="ed-r-track-name">
+            <span class="ed-r-track-icon-wrap">
+              <svg class="ed-elem-svg" width="14" height="14"><use href="#ed-icon-fire" /></svg>
+            </span>
+            <span class="ed-r-track-label">火</span>
+          </div>
+          <div class="ed-constellation-lane">
+            <svg class="ed-constellation-svg" viewBox="0 0 312 24.5">
+              <path class="ed-beam-band"
+                    d="M 18 6.0 C 90 5.6, 200 4.5, 292 4.0 A 3 3 0 0 1 292 10.0 C 200 9.3, 90 9.0, 18 8.0 A 1 1 0 0 1 18 6.0 Z"
+                    fill="url(#ed-beam-grad-fire)" />
+            </svg>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-top" title="上"></span></div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-left" title="左"></span></div>
+              <span class="ed-star-node ed-is-reached"></span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-right" title="右"></span></div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">灼熱</span>
+            </div>
+            <div class="ed-star-cell">
+              <div class="ed-p-dots"><span class="ed-p-dot ed-p-bottom" title="下"></span></div>
+              <span class="ed-star-node ed-skill-milestone ed-is-reached"></span>
+              <span class="ed-skill-name ed-is-unlocked">炎座</span>
+            </div>
+            <div class="ed-star-cell"><span class="ed-star-node"></span></div>
+            <div class="ed-star-cell">
+              <span class="ed-star-node ed-skill-milestone"></span>
+              <span class="ed-skill-name">燎原</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 貿易區 ==================== -->
+    <section class="ed-trade-zone" aria-label="貿易區">
+      <div class="ed-trade-stall-art">
+        <div class="ed-market-header">
+          <div class="ed-zone-plaque">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#2a1905" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="3" x2="12" y2="21" />
+              <line x1="5" y1="7" x2="19" y2="7" />
+              <path d="M 3 14 L 5.5 7 L 8 14 A 2.8 2.8 0 0 1 3 14 Z" />
+              <path d="M 16 14 L 18.5 7 L 21 14 A 2.8 2.8 0 0 1 16 14 Z" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+            </svg>
+            <span>貿易區</span>
+          </div>
+          <span class="ed-market-motto">選定軌道，從最左邊還有牌的格子拿</span>
+        </div>
+
+        <!-- 疊於市集攤位中央空木板上的 13 欄價格金幣圓章與 4×13 木牌格 -->
+        <div class="ed-trade-board-wood">
+          <div class="ed-trade-price-row">
+            <div class="ed-trade-left-col"><span>價格</span></div>
+            <div class="ed-trade-13-grid">
+              <span class="ed-price-coin ed-p-1">1</span>
+              <span class="ed-price-coin ed-p-1">1</span>
+              <span class="ed-price-coin ed-p-1">1</span>
+              <span class="ed-price-coin ed-p-1">1</span>
+              <span class="ed-price-coin ed-p-2">2</span>
+              <span class="ed-price-coin ed-p-2">2</span>
+              <span class="ed-price-coin ed-p-2">2</span>
+              <span class="ed-price-coin ed-p-3">3</span>
+              <span class="ed-price-coin ed-p-3">3</span>
+              <span class="ed-price-coin ed-p-3">3</span>
+              <span class="ed-price-coin ed-p-4">4</span>
+              <span class="ed-price-coin ed-p-4">4</span>
+              <span class="ed-price-coin ed-p-5">5</span>
+            </div>
+          </div>
+
+          <div class="ed-trade-rows">
+            <!-- 風軌（示意為目前選定軌道：最左邊還有牌的第 4 格加亮框提示） -->
+            <div class="ed-t-row ed-is-selected-track">
+              <div class="ed-t-row-crest" title="已選定風軌"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-wind" /></svg></div>
+              <div class="ed-trade-13-grid">
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-res-card ed-c-wind ed-is-pickable" title="目前可拿（最左邊還有牌的格子）"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-wind" /></svg></div>
+                <div class="ed-res-card ed-c-wind-water">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-water" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-wind-water">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-water" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-four">
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-water" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-fire" /></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- 地軌 -->
+            <div class="ed-t-row">
+              <div class="ed-t-row-crest"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-earth" /></svg></div>
+              <div class="ed-trade-13-grid">
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-earth" /></svg></div>
+                <div class="ed-res-card ed-c-earth-fire">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-fire" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-earth-fire">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-fire" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-four">
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-water" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-fire" /></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- 水軌 -->
+            <div class="ed-t-row">
+              <div class="ed-t-row-crest"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-water" /></svg></div>
+              <div class="ed-trade-13-grid">
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-water"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-water" /></svg></div>
+                <div class="ed-res-card ed-c-wind-water">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-water" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-wind-water">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-water" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-four">
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-water" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-fire" /></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- 火軌 -->
+            <div class="ed-t-row">
+              <div class="ed-t-row-crest"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-fire" /></svg></div>
+              <div class="ed-trade-13-grid">
+                <div class="ed-t-slot-empty"></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-fire"><svg class="ed-elem-svg" width="10.5" height="10.5"><use href="#ed-icon-fire" /></svg></div>
+                <div class="ed-res-card ed-c-earth-fire">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-fire" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-earth-fire">
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="8" height="8"><use href="#ed-icon-fire" /></svg>
+                </div>
+                <div class="ed-res-card ed-c-four">
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-wind" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-water" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-earth" /></svg>
+                  <svg class="ed-elem-svg" width="6" height="6"><use href="#ed-icon-fire" /></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三張拿牌說明卡 -->
+        <div class="ed-take-examples-strip">
+          <div class="ed-take-examples-scale">
+            <div class="ed-take-demo-box" title="拿 1 張＝+$ 該格分數">
+              <div class="ed-mini-strip">
+                <span class="ed-res-card ed-mini-wood-wind ed-mini-card ed-is-picked">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-wind" /></svg>
+                </span>
+              </div>
+              <span class="ed-sym-arrow">→</span>
+              <span class="ed-sym-result ed-res-plus">+$<svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-score-coin" /></svg></span>
+            </div>
+
+            <div class="ed-take-demo-box" title="拿 2 張＝免費">
+              <div class="ed-mini-strip">
+                <span class="ed-res-card ed-mini-wood-earth ed-mini-card ed-is-picked">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-earth" /></svg>
+                </span>
+                <span class="ed-res-card ed-mini-wood-earth ed-mini-card ed-is-picked">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-earth" /></svg>
+                </span>
+              </div>
+              <span class="ed-sym-arrow">→</span>
+              <span class="ed-sym-result ed-res-zero">免費</span>
+            </div>
+
+            <div class="ed-take-demo-box" title="拿 3 張＝−$ 第 3 張的價格">
+              <div class="ed-mini-strip">
+                <span class="ed-res-card ed-mini-wood-water ed-mini-card ed-is-free-pass">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-water" /></svg>
+                </span>
+                <span class="ed-res-card ed-mini-wood-water ed-mini-card ed-is-free-pass">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-water" /></svg>
+                </span>
+                <span class="ed-res-card ed-mini-wood-water ed-mini-card ed-is-picked">
+                  <svg class="ed-elem-svg" width="7" height="7"><use href="#ed-icon-water" /></svg>
+                </span>
+              </div>
+              <span class="ed-sym-arrow">→</span>
+              <span class="ed-sym-result ed-res-minus">−$<svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-score-coin" /></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-trade-effect-bar">
+        <div class="ed-effect-seal"><span>貿易效果</span></div>
+        <div class="ed-effect-items">
+          <div class="ed-effect-capsule">
+            <span class="ed-res-card ed-mini-wood-wind" style="width:10px; height:12px; flex-shrink:0;">
+              <svg class="ed-elem-svg" width="7.5" height="7.5"><use href="#ed-icon-wind" /></svg>
+            </span>
+            <span class="ed-effect-text-wrap">
+              <span class="ed-effect-text">拿 1 張＝+$ 該格分數、拿 2 張＝免費、拿 3 張＝−$ 第 3 張的價格</span>
+            </span>
+          </div>
+          <div class="ed-effect-capsule ed-is-refill-rule">
+            <span class="ed-refill-special-card" title="紫金色補位卡">↩</span>
+            <span class="ed-effect-text-wrap">
+              <span class="ed-effect-text">補位卡：補到最右的空格，雙色限 2 張、四色限 1 張</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 對戰區與戰線棋盤 ==================== -->
+    <section class="ed-battle-zone" aria-label="對戰區與戰線棋盤">
+      <div class="ed-corner-capture-pill" style="top:6px; left:6px;">0 佔領</div>
+      <div class="ed-corner-outer-box" style="top:5px; right:5px;">
+        <div style="color:#b8c5dc;">×外塔</div>
+        <div><span style="color:var(--ed-p-top);">●</span> = 6</div>
+        <div><span style="color:var(--ed-p-right);">●</span> = 8</div>
+      </div>
+      <div class="ed-corner-outer-box" style="bottom:6px; left:5px;">
+        <div style="color:#b8c5dc;">×外塔</div>
+        <div><span style="color:var(--ed-p-left);">●</span> = 8</div>
+        <div><span style="color:var(--ed-p-bottom);">●</span> = 4</div>
+      </div>
+      <div class="ed-corner-capture-pill" style="bottom:6px; right:6px; border-color:rgba(255,126,182,0.65);">0 佔領</div>
+
+      <!-- 上方戰線 -->
+      <div class="ed-b-node" style="top:5px; left:84px;">
+        <img src="assets/tower_inner.png" alt="內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+      <div class="ed-b-node" style="top:3px; left:50%; transform:translateX(-50%);">
+        <img src="assets/castle.png" alt="上方主堡" width="24" height="28" />
+        <span class="ed-hp-tag">-20</span>
+      </div>
+      <div class="ed-lane-tactic-tag ed-lt-top" style="top:31px; left:50%;">◎ 游擊 Ⅰ</div>
+      <div class="ed-b-node" style="top:5px; right:84px;">
+        <img src="assets/tower_inner.png" alt="內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+
+      <!-- 左側 4P 戰線（維持 v4 對齊之 1 / 41） -->
+      <div class="ed-side-seat-card" style="top:46px; left:4px;">
+        <div class="ed-side-seat-head">
+          <span class="ed-seat-badge" style="background:var(--ed-p-left);">4P</span>
+        </div>
+        <div class="ed-side-seat-vp">🏆 1 / <span style="color:var(--ed-p-left);">41</span></div>
+        <div class="ed-side-seat-res">🎴3 ⚡0</div>
+      </div>
+      <div class="ed-b-node" style="top:106px; left:18px;">
+        <img src="assets/tower_inner.png" alt="左內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+      <div class="ed-b-node" style="top:164px; left:15px;">
+        <img src="assets/castle.png" alt="左方主堡" width="24" height="28" />
+        <span class="ed-hp-tag">-20</span>
+      </div>
+      <div class="ed-lane-tactic-tag" style="top:206px; left:4px;">◎ 徵召 Ⅰ</div>
+      <div class="ed-army-token ed-a-earth" style="top:226px; left:16px;">
+        <svg class="ed-elem-svg" width="12" height="12"><use href="#ed-icon-earth" /></svg>
+        <span class="ed-army-count">×4</span>
+      </div>
+      <div class="ed-army-token ed-a-water" style="top:248px; left:18px;">
+        <svg class="ed-elem-svg" width="12" height="12"><use href="#ed-icon-water" /></svg>
+        <span class="ed-army-count">×3</span>
+      </div>
+      <div class="ed-b-node" style="top:280px; left:18px;">
+        <img src="assets/tower_inner.png" alt="左下內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+
+      <!-- 右側 2P 戰線 -->
+      <div class="ed-side-seat-card" style="top:46px; right:4px;">
+        <div class="ed-side-seat-head">
+          <span class="ed-seat-badge" style="background:var(--ed-p-right);">2P</span>
+        </div>
+        <div class="ed-side-seat-vp">🏆 5 / <span style="color:var(--ed-p-right);">52</span></div>
+        <div class="ed-side-seat-res">🎴0 ⚡0</div>
+      </div>
+      <div class="ed-b-node" style="top:106px; right:18px;">
+        <img src="assets/tower_inner.png" alt="右內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+      <div class="ed-b-node" style="top:164px; right:15px;">
+        <img src="assets/castle.png" alt="右方主堡" width="24" height="28" />
+        <span class="ed-hp-tag">-20</span>
+      </div>
+      <div class="ed-lane-tactic-tag" style="top:205px; right:4px;">◎ 調查 Ⅰ</div>
+      <div class="ed-lane-tactic-tag" style="top:221px; right:4px;">◎ 突襲 Ⅱ</div>
+      <div class="ed-army-token ed-a-earth" style="top:241px; right:16px;">
+        <svg class="ed-elem-svg" width="12" height="12"><use href="#ed-icon-earth" /></svg>
+        <span class="ed-army-count">×1</span>
+      </div>
+      <div class="ed-b-node" style="top:280px; right:18px;">
+        <img src="assets/tower_inner.png" alt="右下內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+
+      <!-- 下方己方戰線 -->
+      <div class="ed-b-node" style="bottom:4px; left:88px;">
+        <img src="assets/tower_inner.png" alt="下左內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+      <div class="ed-b-node" style="bottom:3px; left:50%; transform:translateX(-50%);">
+        <img src="assets/castle.png" alt="己方主堡" width="25" height="29" />
+        <span class="ed-hp-tag">-20</span>
+      </div>
+      <div class="ed-b-node" style="bottom:4px; right:88px;">
+        <img src="assets/tower_inner.png" alt="你的內塔" width="13" height="26" />
+        <span class="ed-hp-tag">-15</span>
+      </div>
+
+      <!-- 中央面板（研發台 → 戰術卡 → 升級／替換同階 → 戰鬥參考 → 1P 你） -->
+      <div class="ed-center-board-stack">
+        <div class="ed-sanctum-main-box">
+          <div class="ed-bench-top">
+            <span class="ed-bench-tag">研發台</span>
+            <span style="font-size:9px; color:#c8d3e6; font-weight:700;">選牌點研發卡出價</span>
+          </div>
+
+          <div class="ed-bench-upper-area">
+            <div class="ed-bench-cards">
+              <div class="ed-r-card ed-is-target">
+                <span class="ed-rc-need-label">所需</span>
+                <div class="ed-rc-cost-row">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-fire" /></svg></span>
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-fire" /></svg></span>
+                </div>
+                <div class="ed-rc-divider"></div>
+                <div class="ed-rc-gain">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-fire" /></svg></span>
+                  <span>+2</span>
+                </div>
+                <span class="ed-rc-sub">可出價</span>
+              </div>
+
+              <div class="ed-r-card">
+                <span class="ed-rc-need-label">所需</span>
+                <div class="ed-rc-cost-row">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-earth" /></svg></span>
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-fire" /></svg></span>
+                </div>
+                <div class="ed-rc-divider"></div>
+                <div class="ed-rc-gain">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-earth" /></svg></span>
+                  <span>+2</span>
+                </div>
+                <span class="ed-rc-sub">任選+1</span>
+              </div>
+
+              <div class="ed-r-card">
+                <span class="ed-rc-need-label">所需</span>
+                <div class="ed-rc-cost-row">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-wind" /></svg></span>
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-water" /></svg></span>
+                </div>
+                <div class="ed-rc-divider"></div>
+                <div class="ed-rc-gain">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-wind" /></svg></span>
+                  <span>+2</span>
+                </div>
+                <span class="ed-rc-sub">#05</span>
+              </div>
+
+              <div class="ed-r-card">
+                <span class="ed-rc-need-label">所需</span>
+                <div class="ed-rc-cost-row">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-water" /></svg></span>
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-water" /></svg></span>
+                </div>
+                <div class="ed-rc-divider"></div>
+                <div class="ed-rc-gain">
+                  <span class="ed-rc-icon-disc"><svg class="ed-elem-svg" width="10" height="10"><use href="#ed-icon-water" /></svg></span>
+                  <span>+2</span>
+                </div>
+                <span class="ed-rc-sub">#08</span>
+              </div>
+            </div>
+
+            <div class="ed-deck-tier-col" title="研發牌庫階段剩餘">
+              <span class="ed-dt-item">Ⅰ 0</span>
+              <span class="ed-dt-item ed-is-cur">Ⅱ 4</span>
+              <span class="ed-dt-item">Ⅲ 5</span>
+              <span class="ed-dt-item">終 2</span>
+            </div>
+          </div>
+
+          <div class="ed-bench-tactics-row">
+            <div class="ed-tactic-pair-grid">
+              <div class="ed-tactic-card">
+                <div class="ed-tc-art">
+                  <img src="assets/tactic_hold.png" alt="堅守" />
+                </div>
+                <div class="ed-tc-body">
+                  <div class="ed-tc-inner">
+                    <div class="ed-tc-head">
+                      <div class="ed-tc-title-grp">
+                        <span class="ed-tc-name">堅守</span>
+                        <span class="ed-tc-cost-pill">0<svg width="8" height="8"><use href="#ed-icon-trophy-mini" /></svg></span>
+                      </div>
+                      <span class="ed-tc-type-badge">戰術</span>
+                    </div>
+                    <div class="ed-tc-tier1">
+                      <span class="ed-tc-roman-1">Ⅰ</span>
+                      <span class="ed-tc-t1-text">本軍 1 防禦片</span>
+                    </div>
+                    <div class="ed-tc-subtiers">
+                      <span class="ed-tc-pill-2">Ⅱ 2防禦片</span>
+                      <span class="ed-tc-pill-3">Ⅲ 離場+4分</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ed-tactic-card">
+                <div class="ed-tc-art">
+                  <img src="assets/tactic_guerrilla.png" alt="游擊" />
+                </div>
+                <div class="ed-tc-body">
+                  <div class="ed-tc-inner">
+                    <div class="ed-tc-head">
+                      <div class="ed-tc-title-grp">
+                        <span class="ed-tc-name">游擊</span>
+                        <span class="ed-tc-cost-pill">0<svg width="8" height="8"><use href="#ed-icon-trophy-mini" /></svg></span>
+                      </div>
+                      <span class="ed-tc-type-badge">戰術</span>
+                    </div>
+                    <div class="ed-tc-tier1">
+                      <span class="ed-tc-roman-1">Ⅰ</span>
+                      <span class="ed-tc-t1-text">本線對手棄1張<br />(主堡無效)</span>
+                    </div>
+                    <div class="ed-tc-subtiers">
+                      <span class="ed-tc-pill-2">Ⅱ 任選棄1</span>
+                      <span class="ed-tc-pill-3">Ⅲ 任選棄2</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-side-ctrl-btn" title="戰術側控">
+              <span>−2</span>
+              <svg width="10" height="10"><use href="#ed-icon-tactic-hex" /></svg>
+            </div>
+          </div>
+
+          <div class="ed-bench-actions-row">
+            <div class="ed-act-btn">↑ 升級</div>
+            <div class="ed-act-btn">⇄ 替換同階</div>
+            <div class="ed-act-btn-q">?</div>
+            <div class="ed-act-btn-m1">−1<svg width="9" height="9"><use href="#ed-icon-tactic-hex" /></svg></div>
+          </div>
+        </div>
+
+        <div class="ed-combat-ref-box">
+          <div class="ed-combat-cycle-diamond" title="四元素克制環">
+            <svg class="ed-elem-svg ed-cc-icon" style="top:0; left:10px;"><use href="#ed-icon-wind" /></svg>
+            <svg class="ed-elem-svg ed-cc-icon" style="top:10px; right:0;"><use href="#ed-icon-earth" /></svg>
+            <svg class="ed-elem-svg ed-cc-icon" style="bottom:0; left:10px;"><use href="#ed-icon-water" /></svg>
+            <svg class="ed-elem-svg ed-cc-icon" style="top:10px; left:0;"><use href="#ed-icon-fire" /></svg>
+          </div>
+          <div class="ed-combat-ref-scale">
+            <div class="ed-combat-ref-inner">
+              <div class="ed-cr-rules">
+                <div>被克制 己方 −1 片</div>
+                <div>無人防守 抽 1 張</div>
+              </div>
+              <div class="ed-cr-power">
+                <div class="ed-cr-power-row">
+                  <span class="ed-cr-p-item"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-wind" /></svg>6×1</span>
+                  <span class="ed-cr-p-item"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-earth" /></svg>4×2</span>
+                </div>
+                <div class="ed-cr-power-row">
+                  <span class="ed-cr-p-item"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-water" /></svg>3×3</span>
+                  <span class="ed-cr-p-item"><svg class="ed-elem-svg" width="11" height="11"><use href="#ed-icon-fire" /></svg>2×5</span>
+                </div>
+                <div class="ed-cr-skill-hint">✦ 纏印 +2分 / 1片×2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-player-self-bar">
+          <div class="ed-ps-scale">
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span style="width:16px; height:16px; border-radius:50%; background:#2f2414; border:1.2px solid #ffd866; display:inline-block;"></span>
+              <span class="ed-ps-you-badge">1P 你</span>
+            </div>
+            <span class="ed-ps-vp-pill">🏆 2 / <span style="color:var(--ed-p-bottom);">44</span></span>
+            <div class="ed-ps-res-grp">
+              <span>🎴 5</span>
+              <span>⚡ 0</span>
+              <span style="display:inline-flex; align-items:center; gap:2px;"><svg width="11" height="11"><use href="#ed-icon-tactic-hex" /></svg>3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 階段列與手牌區（深木色實心金框卡槽＋card_*.png 套圖） ==================== -->
+    <footer class="ed-bottom-hud-zone" aria-label="階段列與手牌區">
+      <div class="ed-phase-controls">
+        <div class="ed-phase-steps">
+          <span class="ed-ph-item">開戰</span>
+          <span class="ed-ph-sep">｜</span>
+          <span class="ed-ph-item">貿易</span>
+          <span class="ed-ph-sep">｜</span>
+          <span class="ed-ph-item ed-is-active">研發</span>
+          <span class="ed-ph-sep">｜</span>
+          <span class="ed-ph-item">出戰</span>
+        </div>
+        <div class="ed-end-phase-btn">» 結束階段</div>
+      </div>
+
+      <div class="ed-hand-meta-bar">
+        <div class="ed-hand-meta-left">
+          <div class="ed-hand-stat"><span>手牌 5/6</span></div>
+          <div class="ed-hand-stat ed-selected-stat"><span>已選 2</span></div>
+        </div>
+        <div class="ed-phase-hint-inline">
+          <span>研發：選牌，點研發卡出價</span>
+        </div>
+        <div class="ed-deploy-btn">⚔ 出戰</div>
+      </div>
+
+      <div class="ed-hand-cards-tray">
+        <!-- 1. 單色火卡（細金框，已選取，底部深色欄疊 18px 火圖示 #f0603f） -->
+        <div class="ed-hand-card ed-tier-single ed-card-fire ed-is-selected" aria-label="火，已選取">
+          <img class="ed-hand-card-img" src="設計稿素材/手牌/card_fire.png" alt="火" />
+          <div class="ed-hand-elem-slot" aria-hidden="true">
+            <svg class="ed-hand-elem-icon ed-hi-fire" width="18" height="18"><use href="#ed-hand-sym-fire" /></svg>
+          </div>
+        </div>
+
+        <!-- 2. 單色火卡（細金框，已選取，底部深色欄疊 18px 火圖示 #f0603f） -->
+        <div class="ed-hand-card ed-tier-single ed-card-fire ed-is-selected" aria-label="火，已選取">
+          <img class="ed-hand-card-img" src="設計稿素材/手牌/card_fire.png" alt="火" />
+          <div class="ed-hand-elem-slot" aria-hidden="true">
+            <svg class="ed-hand-elem-icon ed-hi-fire" width="18" height="18"><use href="#ed-hand-sym-fire" /></svg>
+          </div>
+        </div>
+
+        <!-- 3. 雙色風水卡（銀框，底部深色欄疊 2 個 18px 圖示：風 #63d6b4 ＋ 水 #4fa8ef） -->
+        <div class="ed-hand-card ed-tier-dual ed-card-windwater" aria-label="風＋水">
+          <img class="ed-hand-card-img" src="設計稿素材/手牌/card_windwater.png" alt="風＋水" />
+          <div class="ed-hand-elem-slot" aria-hidden="true">
+            <svg class="ed-hand-elem-icon ed-hi-wind" width="18" height="18"><use href="#ed-hand-sym-wind" /></svg>
+            <svg class="ed-hand-elem-icon ed-hi-water" width="18" height="18"><use href="#ed-hand-sym-water" /></svg>
+          </div>
+        </div>
+
+        <!-- 4. 單色地卡（細金框，底部深色欄疊 18px 地圖示 #cf8a3a） -->
+        <div class="ed-hand-card ed-tier-single ed-card-earth" aria-label="地">
+          <img class="ed-hand-card-img" src="設計稿素材/手牌/card_earth.png" alt="地" />
+          <div class="ed-hand-elem-slot" aria-hidden="true">
+            <svg class="ed-hand-elem-icon ed-hi-earth" width="18" height="18"><use href="#ed-hand-sym-earth" /></svg>
+          </div>
+        </div>
+
+        <!-- 5. 四色卡（寶石框，不放圖示，保持原樣） -->
+        <div class="ed-hand-card ed-tier-quad ed-card-all" aria-label="四色">
+          <img class="ed-hand-card-img" src="設計稿素材/手牌/card_all.png" alt="四色" />
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

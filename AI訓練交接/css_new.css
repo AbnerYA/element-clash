@@ -1,0 +1,849 @@
+
+/* =========================================================
+   v2 覆寫：新規則版面（2 塔、直向研發 6★、戰術、市場庫存、準備階段）
+   ========================================================= */
+:root{--skill:#9fd6ff}
+.stat.sp svg{color:var(--skill)}
+
+/* 玩家標籤（全畫面統一） */
+.pl{display:inline-block;padding:0 .32em;border-radius:.5em;font:700 .68em/1.45 var(--num);color:#12141b;background:var(--pc);
+  box-shadow:0 1px 1px rgba(0,0,0,.6);white-space:nowrap}
+.pl.me{box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .5em rgba(241,220,160,.7)}
+.ord .pl,.lane .own .pl{font-size:1em}
+#turn-order .ord{gap:0} #turn-order .ord .pl{opacity:.55} #turn-order .ord.now .pl{opacity:1;box-shadow:0 0 .6em var(--pc)}
+#rank-strip .ord{gap:.2em}
+
+/* --- 塔：只剩外塔、內塔、主堡；摧毀獎勵做成右上金色小標 --- */
+.tower .rw{position:absolute;top:-.35em;right:-.55em;z-index:1;padding:0 .25em;border-radius:.4em;font:700 .62em/1.35 var(--num);
+  color:#1c1608;background:var(--brass-hi);box-shadow:0 1px 1px #000}
+.tower.destroyed .rw{display:none}
+.tower .hpn{font-style:normal}
+.seat-h .towers{align-items:flex-end;justify-content:space-around}
+.seat-h .tower{grid-template-rows:auto auto auto;gap:.08em;justify-items:center}
+.seat-h .tower .hpn{line-height:1}
+.seat-h .tower .hp{width:2.4em}
+.seat-h .tower.outer .ti{font-size:2.3em} .seat-h .tower.inner .ti{font-size:2.8em} .seat-h .tower.keep .ti{font-size:3.2em}
+.seat-h .tower.keep{padding-bottom:.2em}
+#seat-top .towers{font-size:.72em}
+#seat-bottom .towers{font-size:.82em}
+.seat-side .tower{flex:none;height:2.15em;grid-template-columns:1.9em 1fr;grid-template-rows:1fr 1fr;column-gap:.2em}
+.seat-side .tower .ti{grid-row:1/3} .seat-side .tower .hpn{align-self:end;font-size:.82em;line-height:1}
+.seat-side .tower .hp{width:2.4em;align-self:start;margin-top:.15em}
+.seat-side .tower.outer .ti{font-size:1.4em} .seat-side .tower.inner .ti{font-size:1.65em} .seat-side .tower.keep .ti{font-size:1.85em}
+.seat-side .tower .rw{right:auto;left:1.2em;top:-.2em;font-size:.55em}
+.seat-side .tower.keep .hpn{font-size:.62em;align-self:center;grid-row:1/3}
+
+/* 座位上的戰術小籤（公開資訊） */
+.tacs{display:flex;justify-content:center;gap:.25em;flex-wrap:wrap}
+.tac{display:inline-flex;align-items:center;gap:.15em;padding:0 .3em;border-radius:.3em;font:700 .72em/1.5 var(--serif);white-space:nowrap;
+  color:#e9e3cf;background:rgba(0,0,0,.4);border:1px solid #4b4330}
+.tac i{font:700 .9em var(--num);font-style:normal;color:var(--brass-hi)}
+.tac.empty{color:#5d6375;border-style:dashed;font-weight:400}
+.seat-side .tacs{flex-direction:column;align-items:stretch;gap:.12em;margin-top:.1em}
+.seat-side .tac{justify-content:space-between;font-size:.7em}
+
+/* --- 戰線格：標頭＝玩家標籤＋盾牌防禦；新軍隊標記；擊潰加成 --- */
+.lane .own{display:inline-flex;align-items:center;gap:.15em;font:700 .68em/1.3 var(--num);color:var(--pc)}
+.dfn{display:inline-flex;align-items:center;gap:.05em;color:#dfe5f0}
+.dfn svg{font-size:1.05em;color:#c9d6f0}
+.dfn.zero{opacity:.4}
+.dfn .bonus{font-size:.8em;color:var(--brass-hi);margin-left:.05em}
+.lane .side.crushed{background:linear-gradient(180deg,rgba(241,220,160,.12),transparent 60%)}
+.chip .nw{position:absolute;z-index:1;top:-.6em;left:-.7em;min-width:1.45em;height:1.45em;padding:0 .2em;border-radius:.75em;display:grid;place-items:center;
+  font:700 .66em/1 var(--serif);color:#fff;background:#d0463a;border:1px solid #0b0d12;box-shadow:0 1px 2px #000;white-space:nowrap}
+.lane .none{display:none}
+
+/* --- 研發區：直向 5 欄 × 7 列（6★ 在上、起始在下） --- */
+#tech-board{padding:.75em .3em .3em}
+#tech-grid{flex:1;min-height:0;display:grid;gap:.2em;
+  grid-template-columns:3.2em repeat(4,minmax(0,1fr));
+  grid-template-rows:minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(2em,.8fr)}
+.star-lab{grid-column:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;padding-right:.2em;min-width:0;line-height:1.15}
+.star-lab b{font:700 .72em/1.15 var(--num);color:var(--mute);white-space:nowrap}
+.star-lab.mk b{color:var(--brass-hi)}
+.star-lab small{display:block;font:700 .62em/1.2 var(--serif);color:var(--brass-hi);white-space:nowrap}
+.star-lab small .ic{vertical-align:-.15em}
+#tech-grid .tc{grid-row:calc(7 - var(--step));min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.1em;padding:.12em;border-radius:.25em;overflow:hidden;
+  background:color-mix(in srgb,var(--el) 12%,transparent)}
+#tech-grid .tc[data-track="wind"]{grid-column:2} #tech-grid .tc[data-track="earth"]{grid-column:3}
+#tech-grid .tc[data-track="water"]{grid-column:4} #tech-grid .tc[data-track="fire"]{grid-column:5}
+#tech-grid .tc.start{flex-direction:row;gap:.25em;background:color-mix(in srgb,var(--el) 7%,transparent)}
+#tech-grid .tc.start .pawns{margin-top:0}
+#tech-grid .tc.start .tl{font-size:1.5em;color:var(--el);filter:brightness(1.25)}
+#tech-grid .ms{border:1px solid color-mix(in srgb,var(--el) 70%,#000)}
+#tech-grid .ms .nm{font:700 .82em/1.1 var(--serif);color:#fff;letter-spacing:.08em;text-shadow:0 1px 1px #000}
+#tech-grid .ms .fx{font:700 .68em/1.2 var(--sans);text-align:center;white-space:normal}
+#tech-grid .ms.final::before{content:none}
+#tech-grid .ms.mine::after{top:.1em;left:.1em;font-size:.6em}
+.tc .pawns{position:static;transform:none;margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:.12em;max-width:100%;pointer-events:none}
+.tc .pawns:empty{display:none}
+#tech-grid .tc.here:not(.ms){box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .5em rgba(241,220,160,.5)}
+.tech-cost{top:-.85em}
+#tech-board.targeting #tech-grid .tc{cursor:pointer}
+#tech-board.targeting #tech-grid .tc:not(.on){filter:grayscale(.9) brightness(.45)}
+#tech-board.targeting #tech-grid .tc.on{box-shadow:0 0 0 1px var(--el),0 0 .6em var(--el)}
+
+/* --- 市場：價格＋庫存（每屬性 4 張） --- */
+.mkt{grid-template-rows:auto auto auto}
+.stock{grid-column:1/3;display:flex;align-items:center;gap:.15em;font:700 .68em var(--sans);color:#5b4a22}
+.stock i{width:.55em;height:.75em;border-radius:.12em;background:color-mix(in srgb,var(--el) 75%,#000);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.stock i.off{background:rgba(43,36,24,.18);box-shadow:inset 0 0 0 1px rgba(43,36,24,.3)}
+
+/* --- 招募區：準備階段拿 2 張 --- */
+#view-game[data-phase="prep"] #recruit-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game:not([data-phase="prep"]) #recruit-confirm{display:none}
+#view-game[data-phase="action"] #recruit-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,220,160,.12),0 2px 6px rgba(0,0,0,.5)}
+
+/* --- 戰術公共區 --- */
+#tactic-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.35em;align-items:stretch;padding:.8em .4em .4em}
+.tcard{position:relative;min-width:0;display:flex;flex-direction:column;gap:.12em;padding:.3em .35em .3em;border-radius:.35em;text-align:left;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.2)),#1d2130;border:1px solid #5b4f2e;
+  box-shadow:inset 0 1px 0 rgba(241,220,160,.15),0 2px 3px rgba(0,0,0,.5)}
+.tcard .tn{display:flex;align-items:center;gap:.3em;font:700 .95em/1.2 var(--serif);letter-spacing:.15em;color:var(--brass-hi)}
+.tcard .tn small{font:400 .72em var(--sans);letter-spacing:0;color:var(--mute)}
+.tcard .lv{display:flex;gap:.3em;font:.68em/1.3 var(--sans);color:#c9c4b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .lv i{flex:none;width:1.2em;font:700 1em var(--num);font-style:normal;color:var(--mute)}
+.tcard .lv.on{color:#fff} .tcard .lv.on i{color:var(--brass-hi)}
+.tcard .cost{position:absolute;top:-.6em;right:.4em;padding:0 .4em;border-radius:.6em;font:700 .66em/1.5 var(--serif);
+  color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass));box-shadow:0 1px 2px #000}
+.tcard .cost s{opacity:.55;margin-right:.15em}
+.tac-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;width:4.4em}
+.tac-side #counter-ring{width:3.6em}
+.tac-side .sp-rule{font:.6em/1.3 var(--sans);color:var(--mute);text-align:center;white-space:nowrap}
+.tac-side .sp-rule b{color:var(--skill);font-family:var(--num)}
+
+/* --- 主玩家：自己的 2 張戰術 --- */
+.my-tacs{display:grid;grid-template-columns:1fr 1fr;gap:.3em;padding:0 .2em}
+.my-tacs .tcard{padding:.25em .35em}
+.my-tacs .tcard .lv:not(.on){display:none}
+.my-tacs .tcard .lv.on{white-space:normal}
+.my-tacs .tcard.empty{align-items:center;justify-content:center;color:#5d6375;border-style:dashed;background:none;box-shadow:none;font-size:.85em}
+.my-tacs .up{position:absolute;top:-.6em;right:.4em;padding:0 .45em;border-radius:.6em;font:700 .66em/1.5 var(--serif);
+  color:#1c1608;background:linear-gradient(180deg,var(--brass-hi),var(--brass));border:1px solid #3d300f;box-shadow:0 1px 2px #000}
+#view-game:not([data-phase="prep"]) .my-tacs .up{display:none}
+#seat-bottom{gap:.3em}
+
+/* --- 控制區：4 階段 --- */
+.phase{font-size:.82em;letter-spacing:.05em}
+#view-game:not([data-phase="action"]) #act-row .btn{filter:grayscale(.8) brightness(.6);pointer-events:none}
+
+/* --- 焦點（覆寫）：war | trade | prep | action | research | attack --- */
+#top-bar,#row-top,#tech-board,#trade-board,#recruit-board,#tactic-board,.seat-side,.side-col .lane,#seat-bottom,#control{transition:filter .3s,opacity .3s}
+#view-game[data-focus="war"] :is(#row-top,#tech-board,#trade-board,#recruit-board,#tactic-board){filter:saturate(.22) brightness(.5)}
+#view-game[data-focus="trade"] :is(#row-top,#tech-board,#recruit-board,#tactic-board,.seat-side,.side-col .lane){filter:saturate(.22) brightness(.5)}
+#view-game[data-focus="prep"] :is(#row-top,#tech-board,#trade-board,.seat-side,.side-col .lane){filter:saturate(.22) brightness(.5)}
+#view-game[data-focus="action"] :is(#row-top,#trade-board,#recruit-board,#tactic-board,.seat-side){filter:saturate(.6) brightness(.72)}
+#view-game[data-focus="research"] :is(#row-top,#trade-board,#recruit-board,#tactic-board,.seat-side,.side-col .lane,#seat-bottom){filter:saturate(.22) brightness(.5)}
+#view-game[data-focus="attack"] :is(#row-top,#tech-board,#trade-board,#recruit-board,#tactic-board){filter:saturate(.22) brightness(.5)}
+#view-game[data-focus="prep"] #tactic-board,#view-game[data-focus="research"] #tech-board,
+#view-game:is([data-focus="war"],[data-focus="attack"]) .side-col .lane{box-shadow:0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.4)}
+#view-game[data-focus="war"] #player-hand{filter:saturate(.22) brightness(.5)}
+
+/* --- 浮層：新增 target / tactic；出戰的戰術觸發順序 --- */
+#bottom-sheet[data-mode="target"] .pane-target,#bottom-sheet[data-mode="tactic"] .pane-tactic{display:flex}
+.order{display:flex;align-items:center;gap:.4em;font-size:.85em;color:#bfc5d4;flex-wrap:wrap}
+.order .tac{font-size:1em;cursor:pointer}
+.order .tac b{font:700 .9em var(--num);color:var(--brass-hi);margin-right:.15em}
+.tac-detail .lv{display:flex;gap:.5em;padding:.35em 0;border-top:1px solid var(--line);font-size:.92em;color:#d6d9e2}
+.tac-detail .lv i{flex:none;width:1.6em;font:700 1em var(--num);font-style:normal;color:var(--brass-hi)}
+.tac-detail .lv span small{color:var(--mute);margin-left:.3em}
+
+/* 矮螢幕精簡 */
+
+/* 精簡模式（JS 依實際可用高度切換 #app.compact） */
+#app.compact #tech-grid{gap:.12em;grid-template-rows:minmax(0,1.6fr) minmax(0,.6fr) minmax(0,1.6fr) minmax(0,.6fr) minmax(0,1.6fr) minmax(0,.6fr) minmax(0,.9fr)}
+#app.compact #tech-grid .ms .fx{display:none}
+#app.compact #tech-grid .tc{flex-direction:row;flex-wrap:wrap;gap:.2em;padding:.05em .1em}
+#app.compact #row-top{height:7.8em}
+#app.compact #tech-grid{grid-template-rows:minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.55em,.9fr)}
+#app.compact #tech-grid .ms{margin:.08em .1em}
+#app.compact #tech-grid .tc.start{margin:.08em .1em}
+#app.compact #tech-grid .ms .nm{font-size:.78em}
+#app.compact .tcard{padding:.2em .3em;gap:0}
+#app.compact .tcard .lv{line-height:1.2}
+#app.compact #tactic-board{padding:.65em .35em .3em}
+#app.compact .my-tacs .tcard{padding:.15em .3em}
+#app.compact .side-col .lane{height:8.6em}
+#app.compact .side-col .lane .chip{font-size:.64em;margin-top:.3em}
+#app.compact #row-top .lane .chip{font-size:.56em}
+#app.compact #tech-grid .tc .pawns{margin-top:0}
+#app.compact #tech-board{padding:.65em .3em .25em}
+#app.compact #tech-grid .tc.start .tl{font-size:1.05em}
+#app.compact .star-lab small{display:none}
+#app.compact .pl{font-size:.6em;padding:0 .22em}
+#app.compact .pl .p{display:none}
+#app.compact .tcard .lv{font-size:.62em}
+#app.compact .tac-side #counter-ring{width:3em}
+#app.compact #player-hand .card{aspect-ratio:1/1.1}
+
+
+/* --- 版位：戰線只需容納 4 支軍隊（同一線每屬性最多 1 支），多出的空間給對手基地 --- */
+#row-top{min-height:0;height:9.4em}
+#row-top .lane .chip{font-size:.62em;margin-top:.35em}
+#row-top .lane .chip+.chip{margin-top:.22em}
+.side-col{gap:.6em}
+.side-col .lane{flex:none;height:9.6em;min-height:0}
+.side-col .lane .chip{font-size:.72em;margin-top:.4em}
+.side-col .lane .chip+.chip{margin-top:.28em}
+.seat-side{flex:1 1 auto;justify-content:space-between;padding:.35em .25em}
+.seat-side .seat-hd{font-size:.95em}
+.seat-side .tower{flex:1 1 2.2em;height:auto;max-height:3.4em}
+.seat-side .tower.outer .ti{font-size:1.6em} .seat-side .tower.inner .ti{font-size:1.9em} .seat-side .tower.keep .ti{font-size:2.1em}
+.seat-side .tower .hpn{font-size:.95em}
+.seat-side .tac{font-size:.8em}
+#seat-top{padding:.35em .3em}
+#seat-top .towers{font-size:.95em}
+#seat-top .tac{font-size:.82em}
+
+/* --- 研發區：每條屬性一根連續的軌道，里程碑是軌道上的站 --- */
+#tech-grid{row-gap:0}
+#tech-grid .rail{grid-row:1/8;position:relative;border-radius:.45em;
+  background:linear-gradient(0deg,color-mix(in srgb,var(--el) 7%,transparent),color-mix(in srgb,var(--el) 20%,transparent))}
+#tech-grid .rail::before{content:"";position:absolute;left:50%;top:1em;bottom:1em;width:.24em;transform:translateX(-50%);border-radius:.2em;
+  background:color-mix(in srgb,var(--el) 55%,#000);box-shadow:0 0 .4em color-mix(in srgb,var(--el) 40%,transparent)}
+#tech-grid .tc{background:none;z-index:1}
+#tech-grid .tc:not(.ms):not(.start)::before{content:"";position:absolute;left:50%;top:50%;width:.6em;height:.6em;transform:translate(-50%,-50%);border-radius:50%;
+  background:#141823;border:.16em solid color-mix(in srgb,var(--el) 70%,#000)}
+#tech-grid .tc.passed:not(.ms)::before{background:var(--brass-hi);border-color:var(--brass)}
+#tech-grid .tc .pawns{position:relative;z-index:1;left:auto;bottom:auto}
+#tech-grid .tc:not(.ms) .pawns{margin:0}
+#tech-grid .ms{margin:.15em .1em;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%),color-mix(in srgb,var(--el) 42%,#141823)}
+#tech-grid .ms:not(.mine){background:color-mix(in srgb,var(--el) 18%,#141823)}
+#tech-grid .tc.start{margin:.15em .1em;border-radius:.35em;background:color-mix(in srgb,var(--el) 14%,#141823);border:1px solid color-mix(in srgb,var(--el) 45%,#000)}
+#tech-grid .tc.here:not(.ms){box-shadow:none}
+#tech-grid .tc.here:not(.ms):not(.start)::before{width:.9em;height:.9em;background:var(--brass-hi);box-shadow:0 0 .5em var(--brass-hi)}
+#tech-grid .tc.start.here{box-shadow:0 0 0 1.5px var(--brass-hi)}
+
+/* =========================================================
+   引導：輪到你時，只亮「現在要看、要按」的地方
+   ========================================================= */
+@keyframes guidePulse{0%,100%{box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .5em rgba(241,220,160,.35)}50%{box-shadow:0 0 0 2.5px var(--brass-hi),0 0 1.4em rgba(241,220,160,.8)}}
+@keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25em)}}
+.guide{animation:guidePulse 1.4s ease-in-out infinite;position:relative;z-index:2}
+.card.guide{animation:guidePulse 1.4s ease-in-out infinite,guideBob 1.4s ease-in-out infinite}
+.btn.guide{animation:guidePulse 1.1s ease-in-out infinite}
+/* 引導提示泡：貼在控制列上方，箭頭指向要看的區域 */
+#coach{position:absolute;z-index:15;left:50%;transform:translate(-50%,0);max-width:92%;display:flex;align-items:center;gap:.45em;
+  padding:.35em .8em;border-radius:1em;font:700 .9em/1.35 var(--serif);color:#1c1608;white-space:nowrap;pointer-events:none;
+  background:linear-gradient(180deg,var(--brass-hi),var(--brass));border:1px solid #3d300f;box-shadow:0 .3em .8em rgba(0,0,0,.6);
+  opacity:0;transition:opacity .3s,top .35s cubic-bezier(.2,.9,.3,1)}
+#coach.show{opacity:1}
+#coach .step{display:grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;font:700 .85em var(--num);color:var(--brass-hi);background:#1c1608}
+#coach::after{content:"";position:absolute;left:50%;width:.7em;height:.7em;background:var(--brass);transform:translateX(-50%) rotate(45deg)}
+#coach.down::after{bottom:-.35em} #coach.up::after{top:-.35em;background:var(--brass-hi)}
+#coach.wait{color:var(--ink);background:linear-gradient(180deg,#3a4154,#262b38);border-color:var(--line)}
+#coach.wait::after{background:#262b38}
+#coach .dot{width:.5em;height:.5em;border-radius:50%;background:var(--pc);box-shadow:0 0 .5em var(--pc);animation:pulse 1s infinite}
+
+/* =========================================================
+   動畫層：橫幅、飛行物、浮動數字（由 UI.anim.* 觸發）
+   ========================================================= */
+#fx-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.banner{position:absolute;left:0;right:0;top:38%;display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.8em 0;
+  background:linear-gradient(90deg,transparent,rgba(11,13,19,.92) 20%,rgba(11,13,19,.92) 80%,transparent);
+  border-top:1px solid var(--brass-d);border-bottom:1px solid var(--brass-d)}
+.banner b{font:900 2.2em/1.1 var(--serif);letter-spacing:.25em;margin-right:-.25em;
+  background:linear-gradient(180deg,#fff3c9,var(--brass) 60%,#8a6a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner span{font:700 1em var(--serif);letter-spacing:.15em;color:var(--ink)}
+.banner .el{color:var(--el)}
+.fly{position:absolute;left:0;top:0;will-change:transform,opacity}
+.fly.card{width:2.6em}
+.orb{position:absolute;left:0;top:0;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 20%,var(--el) 45%,transparent 70%);box-shadow:0 0 1em var(--el),0 0 2em var(--el)}
+.trail{position:absolute;left:0;top:0;width:.5em;height:.5em;margin:-.25em 0 0 -.25em;border-radius:50%;background:var(--el);opacity:.6}
+.float{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:900 1.5em var(--num);white-space:nowrap;
+  text-shadow:0 0 .3em #000,0 2px 2px #000}
+.float.dmg{color:#ff6b5a} .float.gain{color:var(--brass-hi)} .float.sp{color:var(--skill)} .float.word{font:900 1.3em var(--serif);letter-spacing:.15em;color:#fff;
+  -webkit-text-stroke:.04em #000}
+.burst{position:absolute;left:0;top:0;width:4em;height:4em;margin:-2em 0 0 -2em;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.9),var(--el) 35%,transparent 70%)}
+@keyframes drop{0%{transform:translateY(-2.5em) scale(1.4);opacity:0}60%{transform:translateY(.25em) scale(.95);opacity:1}100%{transform:none}}
+@keyframes unlock{0%{filter:brightness(1)}30%{filter:brightness(2.4) drop-shadow(0 0 .6em var(--el));transform:scale(1.08)}100%{filter:none;transform:none}}
+@keyframes crumble{0%{transform:none}20%{transform:translate(-.2em,0) rotate(-6deg)}40%{transform:translate(.2em,.1em) rotate(5deg)}100%{transform:translateY(.3em);opacity:.6}}
+@keyframes nodeOn{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.9);box-shadow:0 0 .8em var(--brass-hi)}100%{transform:translate(-50%,-50%) scale(1)}}
+.fx-drop{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+.fx-unlock{animation:unlock .9s ease-out}
+.fx-crumble{animation:crumble .6s ease-out}
+#tech-grid .tc.fx-node::before{animation:nodeOn .35s ease-out}
+
+#bottom-sheet:is([data-mode="target"],[data-mode="discard"]) .sheet-foot .btn.ghost{display:none}
+#bottom-sheet[data-mode="discard"] #sheet-confirm{display:none}
+#tactic-desc .btn{font-size:.9em;padding:.4em .8em}
+#app,#view-game{overflow:clip}
+
+/* --- 戰線：兩半依擁有者上底色，一眼分出我方／對方 --- */
+.lane .side{background-color:color-mix(in srgb,var(--pc) 16%,transparent);box-shadow:inset 0 .18em 0 color-mix(in srgb,var(--pc) 70%,transparent)}
+.lane .side:nth-child(2){border-radius:.55em 0 0 .55em}
+.lane .side:last-child{border-radius:0 .55em .55em 0}
+.lane .side.c-bottom{background-color:color-mix(in srgb,var(--pc) 26%,transparent)}
+.lane .side.crushed{background-image:linear-gradient(180deg,rgba(241,220,160,.14),transparent 60%)}
+.lane::after{z-index:1}
+
+/* --- 軍隊籌碼：屬性更醒目（底色帶屬性色、圖示放大），畫面變暗時仍看得出 --- */
+.chip{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--el) 55%,#2a3040),color-mix(in srgb,var(--el) 22%,#0e1118) 72%)}
+.chip svg.el{top:.1em;font-size:.95em;color:#fff;filter:drop-shadow(0 0 .12em color-mix(in srgb,var(--el) 80%,#000)) drop-shadow(0 1px 0 #000)}
+.chip b{margin-top:.7em;font-size:.95em;text-shadow:0 1px 2px #000}
+.chip .sw{display:none}
+
+/* 等待對手時的提示泡泡不需要箭頭（之前箭頭飄在泡泡上方，像一個污點） */
+#coach.wait::after{display:none}
+.chip svg.el{top:0;font-size:1.15em}
+.chip b{margin-top:.95em;font-size:.82em}
+#row-top .lane .chip{font-size:.7em;margin-top:.3em}
+#row-top .lane .chip+.chip{margin-top:.18em}
+.side-col .lane .chip{font-size:.8em}
+#app.compact .side-col .lane .chip{font-size:.7em}
+#app.compact #row-top .lane .chip{font-size:.62em}
+.side-col .lane .chip{font-size:.74em;margin-top:.32em}
+.side-col .lane .chip+.chip{margin-top:.2em}
+
+/* --- 新軍隊判定卡 --- */
+.lane.judging{box-shadow:0 0 0 2px var(--brass-hi),0 0 1.2em rgba(241,220,160,.6);z-index:5}
+.chip.judging{animation:judgePulse .5s ease-in-out infinite alternate}
+@keyframes judgePulse{to{transform:scale(1.18);box-shadow:0 0 0 .2em var(--brass-hi),0 0 1em var(--brass-hi)}}
+.judge{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:31;min-width:13em;max-width:88%;padding:.6em 1em .7em;border-radius:.7em;text-align:center;
+  background:linear-gradient(180deg,#2a2f3d,#161a23);border:1px solid var(--brass);box-shadow:0 .6em 2em rgba(0,0,0,.7)}
+.judge .jh{display:flex;align-items:center;justify-content:center;gap:.4em;font:700 .8em var(--serif);letter-spacing:.12em;color:var(--mute)}
+.judge .jh small{font-size:.9em;letter-spacing:0}
+.judge .jb{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.35em 0 .2em}
+.judge .jel{display:inline-grid;place-items:center;width:2em;height:2em;border-radius:50%;font-size:1.05em;color:#fff;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--el) 70%,#fff 0%),color-mix(in srgb,var(--el) 35%,#0e1118));border:2px solid var(--el)}
+.judge .jfoe{display:flex;gap:.25em}
+.judge .jfoe>span{opacity:.55}
+.judge .jfoe>span.jhit{opacity:1;animation:judgeHit .45s .35s ease-out both}
+@keyframes judgeHit{0%{transform:none}40%{transform:scale(1.3) rotate(-8deg);filter:brightness(1.6)}100%{transform:none}}
+.judge .jempty{display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;border:2px dashed var(--mute);color:var(--mute);font:700 .95em var(--serif)}
+.judge .jarr{font-size:1.3em;color:var(--brass-hi)}
+.judge .jr{font:900 1.45em var(--serif);letter-spacing:.15em;color:var(--brass-hi)}
+.judge.mute .jr{color:#aab1c2;font-size:1.15em}
+.judge.good{border-color:var(--brass-hi);box-shadow:0 0 0 1px var(--brass-hi),0 .6em 2em rgba(0,0,0,.7),0 0 2em rgba(241,220,160,.3)}
+.judge .js{font-size:.78em;color:var(--ink);line-height:1.4}
+
+/* --- 戰報：回合卡片 --- */
+#log-list{display:none}
+#log-filter{display:flex;gap:.4em}
+#log-filter button{flex:1;padding:.45em 0;border-radius:2em;border:1px solid var(--line);background:#161a23;color:var(--mute);font:700 .85em var(--serif);letter-spacing:.1em}
+#log-filter button.on{color:#12141b;background:var(--brass-hi);border-color:var(--brass-hi)}
+#log-feed{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.5em;padding-bottom:1em}
+.lt{--pc:var(--brass);border-radius:.6em;border:1px solid color-mix(in srgb,var(--pc) 40%,#222);border-left:.3em solid var(--pc);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 10%,transparent),transparent 50%),rgba(14,16,22,.9)}
+.lt.c-none{--pc:#6b7183}
+.lt.now{box-shadow:0 0 0 1px var(--pc),0 0 .8em color-mix(in srgb,var(--pc) 40%,transparent)}
+.lt summary{list-style:none;cursor:pointer;padding:.5em .7em;display:flex;flex-direction:column;gap:.3em}
+.lt summary::-webkit-details-marker{display:none}
+.lt-hd{display:flex;align-items:center;gap:.45em}
+.lt-hd .pl{font-size:.95em}
+.lt-who{font:700 .95em var(--serif);color:var(--mute);letter-spacing:.15em}
+.lt-me{font:700 .75em var(--serif);color:var(--pc)}
+.lt-r{font:700 .78em var(--serif);color:var(--mute);letter-spacing:.1em}
+.lt-d{margin-left:auto;font:700 1.05em var(--num);color:var(--mute)}
+.lt-d small{font-size:.7em}
+.lt-d.up{color:var(--brass-hi)} .lt-d.down{color:#ff6b5a}
+.lt-hd::after{content:"▾";font-size:.8em;color:var(--mute);margin-left:.2em;transition:transform .2s}
+.lt:not([open]) .lt-hd::after{transform:rotate(-90deg)}
+.lt-d+*{display:none}
+.lt-bd{display:flex;flex-wrap:wrap;gap:.3em}
+.lt-bd:empty{display:none}
+.bd{--el:#aab1c2;padding:.05em .5em;border-radius:1em;font:700 .72em/1.6 var(--serif);color:var(--el);border:1px solid color-mix(in srgb,var(--el) 55%,transparent);background:color-mix(in srgb,var(--el) 14%,transparent)}
+.bd.red{--el:#ff6b5a} .bd.gold{--el:var(--brass-hi)}
+.lt ul{list-style:none;margin:0;padding:.1em .7em .55em;border-top:1px solid rgba(255,255,255,.05)}
+.lt li{display:flex;gap:.6em;align-items:flex-start;padding:.3em 0;font-size:.9em;line-height:1.45;color:#c3c9d6}
+.lt li+li{border-top:1px dashed rgba(255,255,255,.05)}
+.lt li.major{color:#fff;font-weight:700}
+.lt li.none{color:var(--mute);font-size:.82em}
+.lt .lp{flex:none;width:2.6em;display:flex;flex-direction:column;align-items:center;color:var(--mute);line-height:1.1}
+.lt .lp svg{font-size:1.1em}
+.lt .lp small{font-size:.62em;letter-spacing:.1em;margin-top:.1em}
+.lt li.major .lp{color:var(--brass-hi)}
+.lt .lx{flex:1;min-width:0}
+.lt .lx .pl{font-size:.85em;vertical-align:.05em}
+.lt .el{color:var(--el)}
+.lt-empty{color:var(--mute);text-align:center;margin-top:2em}
+
+/* --- 終局 --- */
+#end-overlay{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:1em;background:rgba(5,6,9,.78)}
+.end-card{width:100%;max-width:26em;max-height:100%;overflow-y:auto;padding:1em 1.1em;display:flex;flex-direction:column;gap:.55em}
+.end-hd{text-align:center}
+.end-hd b{display:block;font:900 2em/1.2 var(--serif);letter-spacing:.3em;margin-right:-.3em;color:#dfe5f0}
+.end-hd.win b{color:var(--brass-hi);text-shadow:0 0 1em rgba(241,220,160,.5)}
+.end-hd span{font:700 .85em var(--serif);color:var(--mute);letter-spacing:.1em}
+.end-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25em}
+.end-rank li{display:flex;align-items:center;gap:.5em;padding:.35em .6em;border-radius:.5em;background:color-mix(in srgb,var(--pc) 10%,#12151d);border:1px solid color-mix(in srgb,var(--pc) 30%,transparent)}
+.end-rank li:first-child{border-color:var(--brass-hi);box-shadow:0 0 .8em rgba(241,220,160,.25)}
+.end-rank li.me{background:color-mix(in srgb,var(--pc) 22%,#12151d)}
+.end-rank i{font:900 1.1em var(--num);font-style:normal;color:var(--mute);width:1em}
+.end-rank li:first-child i{color:var(--brass-hi)}
+.end-rank .you{font:700 .8em var(--serif);color:var(--pc)}
+.end-rank b{margin-left:auto;font:900 1.3em var(--num)}
+.end-card h4{margin:.3em 0 0;font:700 .8em var(--serif);letter-spacing:.2em;color:var(--brass)}
+.sc-chart{width:100%;height:8em;background:rgba(0,0,0,.25);border-radius:.5em}
+.sc-chart polyline{fill:none;stroke:var(--pc);stroke-width:1.6;stroke-linejoin:round;opacity:.85}
+.sc-chart polyline.me{stroke-width:2.8;opacity:1}
+.sc-chart line.goal{stroke:var(--brass);stroke-dasharray:3 3;stroke-width:1}
+.sc-chart text{font:9px var(--num);fill:var(--mute);text-anchor:middle}
+.sc-chart text.goal{fill:var(--brass);text-anchor:end}
+.end-src{width:100%;border-collapse:collapse;font-size:.82em}
+.end-src th,.end-src td{padding:.25em .2em;text-align:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.end-src th:first-child{text-align:left;color:var(--mute);font-weight:400;white-space:nowrap}
+.end-src td{font:700 1em var(--num)}
+.end-src td.neg{color:#ff6b5a}
+.end-src tr.tot td{color:var(--brass-hi);font-size:1.1em;border-bottom:0}
+.end-src .pl{font-size:.85em}
+.end-btns{display:flex;gap:.5em;margin-top:.3em}
+.end-btns .btn{flex:1;padding:.6em 0}
+#end-bar{display:flex;align-items:center;gap:.5em;padding:.2em .2em .5em}
+#end-bar b{font:900 1em var(--serif);color:var(--brass-hi);letter-spacing:.15em}
+#end-bar span{font-size:.85em;color:var(--mute);margin-right:auto}
+#end-bar~#phase-bar{display:none}
+
+/* 底部面板：內容太長時面板內捲動，按鈕不會被擠出畫面 */
+#bottom-sheet{max-height:82%}
+#bottom-sheet .sheet-pane{min-height:0;flex:0 1 auto;overflow-y:auto}
+#bottom-sheet .sheet-foot{flex:none}
+#tactic-desc{margin:0}
+#end-bar{flex-wrap:wrap;padding:.3em .1em .5em}
+#end-bar .btn{padding:.45em .8em;font-size:.9em}
+#end-bar~#act-row,#end-bar~#player-hand{display:none}
+
+/* --- 6★ 得分片 --- */
+#tech-grid .tc{position:relative}
+.tc .f6{position:absolute;z-index:2;top:-.45em;right:-.35em;display:flex;flex-direction:column;align-items:center;min-width:2.1em;padding:.1em .25em;border-radius:.5em;
+  background:linear-gradient(180deg,#f1dca0,#b8913f);color:#1a1408;box-shadow:0 1px 3px #000;line-height:1}
+.tc .f6 b{font:900 .95em var(--num)} .tc .f6 small{font-size:.55em;font-weight:700}
+.tc .f6.taken{background:#2a2f3d;color:var(--mute);border:1px solid var(--line)}
+.tc .f6.taken .pl{font-size:.6em}
+.tc .f6{top:.2em;right:.2em;flex-direction:row;gap:.15em;align-items:baseline;min-width:0;padding:.12em .35em}
+.tc .f6 small{font-size:.6em}
+.tc .f6{top:auto;bottom:-.55em;right:50%;transform:translateX(50%);font-size:.85em}
+.tc .f6{top:.25em;left:.25em;right:auto;bottom:auto;transform:none;font-size:.72em}
+.dtoks{display:flex;gap:.1em;margin-top:.15em}
+.dtok{display:grid;place-items:center;width:1.15em;height:1.15em;border-radius:.25em;font-size:.7em;color:#1a1408;background:linear-gradient(180deg,#f1dca0,#b8913f);box-shadow:0 1px 2px #000;font-style:normal}
+.lane .dtok{background:linear-gradient(180deg,#f1dca0,#b8913f)!important;color:#3a2a08!important;border:0}
+
+/* =========================================================
+   QA 測試室
+   ========================================================= */
+#view-qa{overflow-y:auto;padding:.8em .8em 2em;flex-direction:column;gap:.7em}
+#view-qa.active{display:flex}
+.qa-hd{display:flex;align-items:center;gap:.6em}
+.qa-hd h2{font:700 1.4em var(--serif);letter-spacing:.2em;color:var(--brass-hi);margin:0}
+.qa-ver{margin-left:auto;font-size:.75em;color:var(--mute)}
+.qa-body{display:flex;flex-direction:column;gap:1.1em}
+.qa-pan{position:relative;padding:1.3em .8em .8em}
+.qa-tabs,.qa-seg{display:flex;flex-wrap:wrap;gap:.35em}
+.qa-tabs button,.qa-seg button{padding:.4em .8em;border-radius:2em;border:1px solid var(--line);background:#161a23;color:var(--mute);font:700 .85em var(--serif)}
+.qa-tabs button.on,.qa-seg button.on{color:#12141b;background:var(--brass-hi);border-color:var(--brass-hi)}
+.qa-help{font-size:.85em;color:var(--ink);line-height:1.5;margin:.6em 0}
+.qa-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5em;margin:.45em 0}
+.qa-row>label{width:5.5em;font-size:.85em;color:var(--mute)}
+.qa-row input,.qa-row select,.qa-f input,.qa-f select{background:#0e1118;color:var(--ink);border:1px solid var(--line);border-radius:.35em;padding:.3em .45em;font:1em var(--num);min-width:0}
+.qa-row input[type=number]{width:9em}
+.qa-sets input{flex:1 1 7em}
+.btn.sm{padding:.3em .7em;font-size:.85em}
+.qa-mute{font-size:.8em;color:var(--mute);line-height:1.5;margin:.3em 0}
+.qa-run{display:flex;align-items:center;flex-wrap:wrap;gap:.5em;margin-top:.6em}
+.qa-bar{flex:1 1 6em;height:.5em;border-radius:1em;background:#0e1118;overflow:hidden}
+.qa-bar i{display:block;height:100%;width:0;background:var(--brass-hi);transition:width .2s}
+#qa-prog{font-size:.8em;color:var(--ink)}
+#qa-fields h4{margin:.9em 0 .4em;font:700 .8em var(--serif);letter-spacing:.15em;color:var(--brass)}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:.35em .6em}
+.qa-f{display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.25em .4em;border-radius:.4em;font-size:.82em;color:var(--ink);background:rgba(255,255,255,.02)}
+.qa-f input[type=number]{width:4.2em;text-align:right}
+.qa-f select{max-width:8em;font-size:.9em}
+.qa-f.chg{background:rgba(241,220,160,.12);box-shadow:inset 0 0 0 1px rgba(241,220,160,.5)}
+.qa-flags{display:flex;flex-direction:column;gap:.4em;font:700 .9em var(--serif);margin-bottom:.4em}
+.qa-flags span{display:flex;flex-wrap:wrap;gap:.3em}
+.qa-chip{padding:.15em .55em;border-radius:1em;border:1px solid var(--line);color:var(--ink);font-size:.85em;text-decoration:none}
+.qa-sec{margin-top:1em}
+#qa-out h3,.qa-sec h3{font:700 1em var(--serif);color:var(--brass-hi);margin:.4em 0}
+.qa-light{font-size:.88em;margin:.25em 0}
+.qa-tw{overflow-x:auto;margin:.4em 0}
+.qa-tw table{border-collapse:collapse;font-size:.8em;min-width:100%}
+.qa-tw th,.qa-tw td{padding:.35em .5em;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+.qa-tw th{color:var(--mute);font-weight:400}
+.qa-tw td{color:var(--ink)}
+#btn-qa{margin-top:-.4em}
+.qa-seg button:disabled{opacity:.35}
+.seat-h .tower.mid .ti{font-size:2.55em}
+.seat-side .tower.mid .ti{font-size:1.75em}
+
+/* 屬性圖示（取代屬性文字） */
+.ei{display:inline-grid;place-items:center;vertical-align:-.18em;color:var(--el);font-size:1.15em;line-height:1}
+.ei svg{display:block}
+.pick .ei,.lt .ei,.judge .ei,.bd .ei{filter:drop-shadow(0 0 .15em color-mix(in srgb,var(--el) 50%,transparent))}
+/* 面板上的跳過按鈕 */
+.phase-skip{animation:skipIn .25s ease-out}
+@keyframes skipIn{from{opacity:0;transform:translateY(.3em)}}
+.stat .cupp{font-size:.72em;margin-left:.1em;color:#ff9a6b;font-weight:700}
+
+/* ===== 研發競標版面（v4）：研發軌下方＝貿易｜招募；中央＝研發台＋戰術；對面玩家縮小 ===== */
+#row-top{height:6.6em}
+#app.compact #row-top{height:5.6em}
+#seat-top{padding:.2em .3em}
+#seat-top .towers{font-size:.7em}
+#seat-top .seat-hd{font-size:.85em}
+#mid-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.35em;margin-top:.55em}
+#mid-row #trade-board{gap:.2em;padding:.75em .25em .3em;font-size:.74em}
+#mid-row #trade-board .mkt-btns button{font-size:.85em}
+#mid-row #recruit-board{grid-template-columns:repeat(5,minmax(0,1fr)) 2.4em;gap:.15em;padding:.75em .25em .3em;font-size:.8em}
+#mid-row #recruit-board .deck,#mid-row #recruit-board>div:last-child{font-size:.8em}
+#center{grid-template-rows:auto auto}
+#bid-board{position:relative;padding:.8em .35em .55em}
+#bid-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 2.2em;gap:.3em;align-items:stretch}
+.rc{position:relative;min-width:0;min-height:4.6em;border-radius:.35em;padding:.2em .25em .7em;background:linear-gradient(#2e2b24,#1b1a17);border:1px solid #6b5a38;color:#eee;font-size:.7em;line-height:1.2;cursor:pointer}
+.rc.empty{background:none;border:1px dashed #444;cursor:default}
+.rc .no{position:absolute;left:.25em;top:.12em;font-size:.82em;color:#9a8a66}
+.rc .bid{display:block;text-align:right;font-size:.86em;color:#f1dca0;line-height:1.2;min-height:2.4em;white-space:nowrap}
+.rc .bid .ei{font-size:.95em}
+.rc .main{margin-top:.15em;white-space:nowrap;font-size:1.02em}
+.rc .main b{font-weight:800}
+.rc .sub{color:#bcd;font-size:.92em;margin-top:.1em;white-space:nowrap}
+.rc .sub .ic{font-size:.95em;vertical-align:-.12em}
+.rc .mk{position:absolute;left:50%;bottom:-.6em;transform:translateX(-50%);display:flex;align-items:center;gap:.1em;padding:0 .3em;border-radius:1em;background:#111;border:1px solid #888;font-size:.9em;font-weight:700;white-space:nowrap}
+.rc.mine{box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .5em rgba(241,220,160,.5)}
+.rc.guide{box-shadow:0 0 0 1.5px var(--brass-hi),0 0 .7em rgba(241,220,160,.55)}
+.rdeck{font-size:.62em;color:#aaa;text-align:center;display:flex;align-items:center;justify-content:center;border:1px dashed #555;border-radius:.35em;line-height:1.3}
+.bid-sum{font-size:1.1em;margin-bottom:.35em}
+#view-game[data-focus="bid"] :is(#row-top,#trade-board,#recruit-board,#tactic-board,.seat-side,.side-col .lane){filter:saturate(.22) brightness(.5)}
+#view-game[data-phase="bid"] #bid-board{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1px var(--brass-hi),0 0 .9em rgba(241,220,160,.35)}
+#view-game[data-focus="trade"] #bid-board,#view-game[data-focus="prep"] #bid-board,#view-game[data-focus="war"] #bid-board,#view-game[data-focus="attack"] #bid-board{filter:saturate(.22) brightness(.5)}
+/* 研發台放大，吃掉中間空白 */
+#center{grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
+#bid-board{display:flex;flex-direction:column}
+#bid-cards{flex:1;grid-template-columns:repeat(4,minmax(0,1fr)) 2.4em}
+#bid-cards .rc{font-size:.92em;min-height:7.2em;display:flex;flex-direction:column;padding:.3em .35em .9em}
+#bid-cards .rc .bid{font-size:.95em;min-height:2.6em}
+#bid-cards .rc .main{margin-top:auto;font-size:1.15em}
+#bid-cards .rc .sub{font-size:1em;margin-bottom:.2em}
+#bid-cards .rdeck{font-size:.72em}
+#bid-cards .rc .main{white-space:normal;line-height:1.25}
+/* ===== 研發卡 v2：固定分區 ===== */
+#bid-cards .rc{display:flex;flex-direction:column;gap:.15em;padding:.3em .35em 1em;font-size:.86em;line-height:1.3;
+  background:linear-gradient(180deg,#34302a,#1e1c19 60%);border:1px solid #7a6640;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+#bid-cards .rc .rc-hd{display:flex;justify-content:space-between;align-items:center;font-size:.85em}
+#bid-cards .rc .rc-hd .no{position:static;color:#9a8a66}
+#bid-cards .rc .rc-hd .lab{color:#c9b27a;letter-spacing:.15em}
+#bid-cards .rc .rules{display:flex;flex-direction:column;align-items:stretch;padding:.2em .3em;border-radius:.3em;background:rgba(241,220,160,.08);border:1px solid rgba(241,220,160,.25);color:#f1dca0;font-weight:700}
+#bid-cards .rc .rules span{display:flex;justify-content:center;align-items:center;gap:.1em;white-space:nowrap;min-height:1.35em}
+#bid-cards .rc .sec{margin-top:.25em;font-size:.78em;color:#9a8a66;letter-spacing:.2em;border-bottom:1px solid rgba(154,138,102,.35);text-align:center}
+#bid-cards .rc .tracks,#bid-cards .rc .rew{display:flex;flex-direction:column;align-items:center;min-height:2.7em;justify-content:center}
+#bid-cards .rc .tracks span{white-space:nowrap;font-size:1.08em;display:flex;align-items:center;gap:.15em}
+#bid-cards .rc .tracks b{font-weight:800}
+#bid-cards .rc .rew span{white-space:nowrap;color:#bcd;font-size:.92em;display:flex;align-items:center;gap:.15em}
+#bid-cards .rc .rew .ic{color:#8fd3ff}
+#bid-cards .rc .rew .none{color:#666}
+#bid-cards .rc .main,#bid-cards .rc .sub,#bid-cards .rc>.bid{display:none}
+.tcard{position:relative}
+.tcard .tmark{position:absolute;left:.3em;top:.25em;display:flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border-radius:50%;background:#1d2a36;border:1px solid #8fd3ff;color:#8fd3ff;font-size:.8em}
+.tcard .tn{padding-left:1.4em}
+#bid-cards .rdeck{flex-direction:column;gap:.1em;font-size:.7em}#bid-cards .rdeck b{font-size:1.4em;color:#ddd}
+#bid-cards .rc .rules em{font-style:normal;font-weight:400;font-size:.72em;color:#c9b27a;letter-spacing:.15em;text-align:center;border-bottom:1px solid rgba(241,220,160,.2);margin-bottom:.1em}
+#bid-cards .rc .rc-hd{justify-content:flex-start}
+#view-game.picking #recruit-confirm{display:inline-flex!important}
+#recruit-confirm{position:absolute;right:.3em;top:-.85em;z-index:3}
+#recruit-board{position:relative}
+.bid-sum{font-size:1.1em;margin-bottom:.4em}
+.bid-rule{color:#d8c08a;margin-bottom:.5em}
+.bid-big{display:flex;gap:1em;align-items:baseline;font-size:1.25em;margin:.2em 0 .3em;padding:.35em .6em;border-radius:.4em;background:rgba(241,220,160,.1);border:1px solid rgba(241,220,160,.35)}
+.bid-big b{font-size:1.5em;color:#fff}
+.bid-big .v{color:#ffd54a;font-size:1.8em}
+.bid-vs{font-size:1.05em;margin-bottom:.5em}
+.bid-vs b{color:#ff9e7a;font-size:1.2em}
+.bid-note{font-size:.82em;color:#8a8478;margin-top:.4em}
+#bid-cancel{position:absolute;left:1em;bottom:1em}
+#bid-cancel{padding:.55em 1.4em;font-size:1em;border:1px solid #888;background:#2a2a2a;color:#ddd;border-radius:.4em;bottom:1.1em}
+@keyframes blinkGuide{0%,100%{box-shadow:0 0 0 2px var(--brass-hi),0 0 .4em rgba(241,220,160,.5)}50%{box-shadow:0 0 0 3px #fff3c4,0 0 1.3em rgba(255,220,120,.95)}}
+.blink{animation:blinkGuide .7s ease-in-out infinite!important}
+.tcard .cost{display:inline-flex;align-items:center;gap:.15em}
+.tcard .tn{padding-left:0}
+#view-game[data-focus="tactic"] :is(#row-top,#trade-board,#recruit-board,#bid-board,.seat-side,.side-col .lane){filter:saturate(.22) brightness(.5)}
+.tcard .cost{font-size:.85em;padding:.05em .5em;top:-.75em}
+#recruit-board .card.back{background:repeating-linear-gradient(45deg,#2a2721 0 6px,#24211c 6px 12px);border:1px solid #4a4335;border-radius:.4em;opacity:.75}
+#recruit-board.special{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 1.5px #ff9e5a,0 0 .9em rgba(255,140,60,.45)}
+#recruit-board.special .plaque{background:linear-gradient(#e0773a,#a9481e);color:#fff}
+#target-options .rp em{font-style:normal;color:#ffd54a;font-weight:700}#target-options .rp.off{opacity:.4}
+#target-options .rp i{font-style:normal;color:#9fe39f;margin-left:.2em}
+#mid-row{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+#view-game[data-focus="recruit"] #trade-board{filter:saturate(.22) brightness(.5);pointer-events:none}
+.tac-side .war-rule{font:.62em/1.45 var(--sans);color:var(--mute);text-align:center;white-space:nowrap}.tac-side .war-rule b{color:#e8d6a6;font-weight:700}
+/* 頂部：順位＋分數合併 */
+#turn-order .ord.sc{display:inline-flex;align-items:center;gap:.2em;padding:.05em .3em .05em .1em;border-radius:.7em;border:1px solid transparent}
+#turn-order .ord.sc .pl{opacity:1;color:#0b0c10;font-weight:800;text-shadow:none}
+#turn-order .ord.sc .v{font:700 .95em var(--num);color:#cfc8b6}
+#turn-order .ord.sc.now{border-color:var(--brass-hi);background:rgba(241,220,160,.14)}
+#turn-order .ord.sc.now .pl{box-shadow:0 0 .5em var(--pc)}
+#turn-order .ord.sc.now .v{color:#fff}
+#turn-order .ord.sc.lead .v{color:#ffd54a}
+#turn-order .sep{margin:0 .05em}
+#turn-order .ord.sc{opacity:1}
+.log-hd{gap:.5em}.log-hd h2{flex:1}
+/* 開戰規則：從戰術區獨立出來的小面板 */
+#tactic-board .tac-side{position:relative;align-self:stretch;margin-left:.45em;padding:.9em .4em .45em;border-radius:.5em;
+  background:linear-gradient(180deg,#3a2f22,#2a221a);border:1px solid #8a6a3e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 0 0 .25em #15151b}
+#tactic-board .tac-side .ts-hd{position:absolute;top:-.7em;left:50%;transform:translateX(-50%);padding:0 .6em;border-radius:.3em;
+  background:linear-gradient(#c9a35a,#8a6a3e);color:#1b140c;font:700 .62em/1.6 var(--serif);letter-spacing:.2em;white-space:nowrap}
+#tactic-board .tac-side .war-rule{display:block;margin-top:.3em;padding:.25em .35em;border-radius:.3em;background:rgba(0,0,0,.35);color:#e8dcc0;font-size:.64em}
+#tactic-board .tac-side .war-rule b{color:#ffcf73}
+/* 招募：已選的牌要一眼看出來 */
+#recruit-board.has-sel .card:not(.selected):not(.empty){filter:brightness(.55) saturate(.6);box-shadow:none!important;animation:none!important}
+#recruit-board .card.selected{position:relative;transform:translateY(-.35em);filter:none;box-shadow:0 0 0 .18em #ffd54a,0 0 .9em rgba(255,213,74,.85)!important;animation:none!important;z-index:2}
+#recruit-board .card.selected::after{content:'✓';position:absolute;top:-.45em;right:-.35em;width:1.3em;height:1.3em;border-radius:50%;background:#ffd54a;color:#1b140c;font:900 .8em/1.3em var(--sans);text-align:center;box-shadow:0 1px 3px #000}
+@keyframes plaqueFlash{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 rgba(255,170,80,0)}50%{filter:brightness(1.6);box-shadow:0 0 .7em .15em rgba(255,190,90,.95)}}
+#recruit-board .plaque.flash{animation:plaqueFlash .8s ease-in-out infinite}
+/* 彈窗半透明，看得到後面的自己資訊 */
+#bottom-sheet{background:linear-gradient(180deg,rgba(43,49,66,.80),rgba(23,27,37,.86));backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+/* 市場封鎖：大叉叉 */
+#trade-board{position:relative}
+#trade-board.locked>*:not(.lock-x):not(.plaque){filter:grayscale(1) brightness(.45);pointer-events:none}
+#trade-board .lock-x{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:linear-gradient(to top right,transparent calc(50% - 3px),rgba(230,60,50,.9) calc(50% - 3px),rgba(230,60,50,.9) calc(50% + 3px),transparent calc(50% + 3px)),
+             linear-gradient(to top left,transparent calc(50% - 3px),rgba(230,60,50,.9) calc(50% - 3px),rgba(230,60,50,.9) calc(50% + 3px),transparent calc(50% + 3px))}
+#trade-board .lock-x span{padding:.15em .6em;border-radius:.4em;background:rgba(120,20,15,.92);color:#fff;font:700 .8em var(--sans);border:1px solid #ff8a7a;white-space:nowrap}
+#view-game #trade-board.locked{filter:none!important}
+/* 手牌：已選的牌要一眼看出來 */
+#player-hand.has-sel .card:not(.selected):not(.empty){filter:brightness(.55) saturate(.6)}
+#player-hand .card.selected{position:relative;transform:translateY(-.5em);box-shadow:0 0 0 .18em #ffd54a,0 0 .9em rgba(255,213,74,.85)!important;z-index:2}
+#player-hand .card.selected::after{content:'✓';position:absolute;top:-.45em;right:-.35em;width:1.3em;height:1.3em;border-radius:50%;background:#ffd54a;color:#1b140c;font:900 .8em/1.3em var(--sans);text-align:center;box-shadow:0 1px 3px #000}
+#bid-cards .rc .tracks{min-height:4.1em}
+.mkt-btns button small{font-size:.8em;margin-left:.1em;color:#ffd54a;font-weight:700}
+.mkt-btns button .mv{font-style:normal;font-size:.62em;margin-left:.1em;opacity:.85}.mkt-btns .mv.up{color:#8fe08f}.mkt-btns .mv.dn{color:#ff9a8a}
+.mkt .price small{font-size:.45em;margin-left:.08em;font-weight:700;opacity:.85}.mkt-btns button .mv{font-size:.72em;margin-left:.15em}
+.mkt .price .ic.pu{width:.5em;height:.5em;margin-left:.08em;vertical-align:.05em;opacity:.9}
+.tcard .tq-btn{position:absolute;right:.4em;bottom:.35em;display:inline-flex;align-items:center;gap:.2em;padding:.2em .6em;border-radius:.4em;
+  background:linear-gradient(#e3c27a,#a9803f);color:#1b140c;font:700 .8em var(--sans);box-shadow:0 1px 3px #000;cursor:pointer;z-index:3}
+.tcard .tq-btn.upg{background:linear-gradient(#ffe08a,#d69a2a);animation:blinkGuide .7s ease-in-out infinite}
+.tcard .tq-btn b{font-weight:900}
+.tcard .tq-btn .ic{width:.9em;height:.9em}
+#seat-bottom .tcard{overflow:visible}#seat-bottom .tcard .tq-btn{top:50%;bottom:auto;transform:translateY(-50%)}
+.tg-fx{display:block;padding:.35em .6em;border-radius:.4em;background:rgba(241,220,160,.12);border:1px solid rgba(241,220,160,.35);color:#ffe9b0;font-weight:700}
+#target-options .pl{opacity:1!important;filter:none!important;color:#0b0c10!important;font-weight:900;text-shadow:none;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+#target-options .pick:not(.selected) .pl{filter:none!important}
+.tcard .tq-btn{animation:blinkGuide 1s ease-in-out infinite}.tcard .tq-btn.upg{animation:blinkGuide .7s ease-in-out infinite}
+#tactic-board .tac-side .army-tbl{display:grid;grid-template-columns:1fr 1fr;gap:.1em .3em;margin-top:.3em;padding:.25em .3em;border-radius:.3em;background:rgba(0,0,0,.35);font:.64em/1.35 var(--sans);color:#e8dcc0;white-space:nowrap}
+#tactic-board .tac-side .army-tbl span{display:flex;align-items:center;gap:.15em}
+#tactic-board .tac-side .army-tbl .ic{width:1.05em;height:1.05em}
+#tactic-board .tac-side .army-tbl b{color:#ffcf73;font-weight:800}
+#tactic-board .tac-side .army-tbl .ic{color:var(--el);fill:var(--el)}
+/* ---------- 貿易軌 ---------- */
+#mid-row.tracks{grid-template-columns:1fr}
+#trade-board.tracks{display:block;padding:.6em .3em .25em;font-size:.74em}
+#tech-board{overflow:hidden}
+.trk-grid{row-gap:.12em}
+.trk-grid{display:grid;grid-template-columns:1.6em repeat(13,minmax(0,1fr)) 6.3em;gap:.15em;align-items:center}
+.trk-p{text-align:center;font:700 .78em/1 var(--num);color:#f1dca0}
+.trk-h{display:grid;place-items:center;color:#f1dca0;font-size:.85em}
+.trk-el{display:grid;place-items:center;height:1.3em;border-radius:.3em;border:1px solid color-mix(in srgb,var(--el) 60%,#000);background:color-mix(in srgb,var(--el) 30%,#141823);color:var(--el);font-size:1em;padding:0}
+.trk-el svg{filter:brightness(1.3)}
+.trk-c{height:1.3em;border-radius:.25em;border:1px dashed rgba(255,255,255,.14);display:grid;place-items:center}
+.trk-c.cut,.trk-p.cut{margin-left:.15em}
+.trk-c.next{box-shadow:0 0 0 1.5px #f1dca0,0 0 .5em rgba(241,220,160,.55)}
+.mc{display:grid;place-items:center;width:100%;height:100%;border-radius:.25em;font-style:normal;background:linear-gradient(#f3ead6,#d9cba8);color:color-mix(in srgb,var(--el) 80%,#000);font-size:.95em}
+.mc.dual{grid-auto-flow:column;gap:0;font-size:.62em;background:linear-gradient(135deg,color-mix(in srgb,var(--el) 35%,#f3ead6) 50%,color-mix(in srgb,var(--el2) 35%,#f3ead6) 50%)}
+.mc.dual svg:last-child{color:color-mix(in srgb,var(--el2) 80%,#000)}
+.trk-btns{display:flex;gap:.12em;min-width:0}
+.tk{flex:1;min-width:0;height:1.3em;flex-direction:row!important;gap:.15em;padding:0 .2em;border-radius:.3em;border:1px solid #8b7748;background:linear-gradient(#3a3424,#221f17);color:#f1dca0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tk b{font:700 .85em var(--num)} .tk i{font:700 .72em var(--num);font-style:normal;color:#fff}
+.tk.off{opacity:.28}
+#trade-board.picking .trk-el.blink{box-shadow:0 0 0 2px #f1dca0,0 0 .8em #f1dca0}
+.card.dual{background:linear-gradient(135deg,color-mix(in srgb,var(--el) 22%,#f3ead6) 50%,color-mix(in srgb,var(--el2) 22%,#f3ead6) 50%);border-color:var(--el)}
+.card.dual .dic{display:flex;flex-direction:column;align-items:center;font-size:1.25em;line-height:1}
+.card.dual .dic svg:first-child{color:color-mix(in srgb,var(--el) 78%,#000)} .card.dual .dic svg:last-child{color:color-mix(in srgb,var(--el2) 78%,#000)}
+#sheet-discard-cards .card[data-gain]::after{content:attr(data-gain);position:absolute;top:-.6em;right:-.3em;background:#c9a227;color:#111;font:700 .7em var(--num);padding:.05em .3em;border-radius:.6em}
+.chip .shd{position:absolute;bottom:-.5em;left:-.35em;font:700 .62em var(--num);background:#2a3242;color:#cfe3ff;border:1px solid #7fa6d9;border-radius:.6em;padding:0 .25em;line-height:1.3}
+.trk-grid{grid-template-columns:1.6em repeat(13,minmax(0,1fr))!important}
+.trk-c[data-el]{cursor:pointer}
+.trk-c.sel{box-shadow:0 0 0 2px #f1dca0,0 0 .6em #f1dca0;transform:translateY(-.12em)}
+.trk-c.sel .mc{background:linear-gradient(#fff6db,#f1dca0)}
+.trk-c.next{box-shadow:0 0 0 1px rgba(241,220,160,.55)!important;animation:guidePulse 1.4s ease-in-out infinite}
+.trk-el.can{cursor:pointer}
+.trk-stop{position:absolute;top:-.75em;right:.6em;z-index:3;padding:.2em .7em;border-radius:1em;border:1px solid #f1dca0;background:linear-gradient(#5a4a22,#2f2714);color:#fff;font:700 .95em var(--sans);box-shadow:0 0 .6em rgba(241,220,160,.6);animation:guidePulse 1.4s ease-in-out infinite}
+.trk-stop b{color:#ffe08a}
+.tac-pair{display:contents}
+.tcard .cost.pair{font:700 .7em var(--sans);padding:.1em .45em;background:rgba(241,220,160,.18);color:#f1dca0;border:1px solid rgba(241,220,160,.5)}
+.tcard.empty{border:1px dashed rgba(255,255,255,.15);border-radius:.4em}
+.tac-up{grid-column:1/3;text-align:center;font:700 .72em var(--sans);color:#f1dca0;border:1px dashed rgba(241,220,160,.45);border-radius:.4em;padding:.3em;background:rgba(241,220,160,.06)}
+#tactic-board .tac-side{grid-column:3;grid-row:1/3}
+/* 研發卡 2 張一組，下方對應戰術 */
+#bid-cards .tac-slot{position:relative;padding-top:.55em;min-width:0}
+#bid-cards .tac-slot.s0{grid-column:1/3} #bid-cards .tac-slot.s1{grid-column:3/5}
+#bid-cards .tac-slot .brk{position:absolute;top:0;left:22%;right:22%;height:.5em;border:2px solid #f1dca0;border-top:none;border-radius:0 0 .4em .4em;opacity:.85}
+#bid-cards .tac-slot .brk::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:.25em;background:#f1dca0;transform:translateX(-50%)}
+#bid-cards .tac-slot .tcard{width:100%;font-size:.85em;border-color:#c9a227;box-shadow:0 0 0 1px rgba(241,220,160,.35)}
+#bid-cards .tac-up{grid-column:1/5;text-align:center;font:700 .72em var(--sans);color:#f1dca0;border:1px dashed rgba(241,220,160,.45);border-radius:.4em;padding:.25em;background:rgba(241,220,160,.06)}
+#tactic-board.bidtac{grid-template-columns:1fr}
+#tactic-board.bidtac .tac-side{grid-column:auto;grid-row:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-around;gap:.5em}
+#tactic-board.bidtac .tac-side .ts-hd{display:none}
+#tactic-board.bidtac #counter-ring{width:3.2em;height:3.2em}
+#app.compact #tactic-board.bidtac #counter-ring{display:block;width:3.4em;height:auto}
+#tactic-board.bidtac{padding:.7em .5em .4em}
+#tactic-board.bidtac .tac-side{border:none;background:none;padding:0}
+#tactic-board.bidtac .war-rule{font-size:.85em}
+#tactic-board.bidtac #counter-ring{flex:0 0 3.4em;width:3.4em!important}
+#bid-cards .tac-up{display:grid;grid-template-columns:1fr 1fr;gap:.35em;padding:0;border:none;background:none;font:inherit}
+#bid-cards .tu{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.45em;align-items:center;padding:.35em .5em;border-radius:.4em;
+  border:1px solid #8b7748;background:linear-gradient(#2c2a24,#1d1c19);box-shadow:inset 0 0 0 1px rgba(241,220,160,.12)}
+#bid-cards .tu-ic{grid-row:1/3;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f7e7b4,#c9a227);color:#2a2112;box-shadow:0 1px 3px #000}
+#bid-cards .tu-ic svg{width:1.15em;height:1.15em}
+#bid-cards .tu b{font:700 .9em var(--serif,serif);color:#f1dca0;letter-spacing:.08em}
+#bid-cards .tu small{font-size:.68em;color:#bbb}
+#bid-cards .tac-up{display:flex;justify-content:center;align-items:center;gap:0;padding:.3em .5em;border:1px solid #8b7748;border-radius:.45em;
+  background:linear-gradient(#2c2a24,#1d1c19);box-shadow:inset 0 0 0 1px rgba(241,220,160,.12);position:relative;margin-top:.55em}
+#bid-cards .tac-up::before{content:'';position:absolute;left:25%;right:25%;top:-.6em;height:.55em;border:2px solid #f1dca0;border-bottom:none;border-radius:.4em .4em 0 0;opacity:.7}
+#bid-cards .tu{border:none;background:none;box-shadow:none;padding:.1em .9em}
+#bid-cards .tu+.tu{border-left:1px solid rgba(241,220,160,.35)}
+#bid-cards .rc .mk .mkc{font-style:normal;display:inline-flex;gap:0;margin:0 .1em}#bid-cards .rc .mk .mkc svg{width:.95em;height:.95em}
+#bid-cards .rdeck{gap:.25em;justify-content:center}
+#bid-cards .rdeck .rd-st{display:flex;flex-direction:column;align-items:center;width:100%;padding:.15em 0;border:1px solid rgba(255,255,255,.15);border-radius:.3em;opacity:.45;line-height:1.1}
+#bid-cards .rdeck .rd-st.on{opacity:1;border-color:#c9a227;background:rgba(241,220,160,.08)}
+#bid-cards .rdeck .rd-st span{font:700 .9em var(--serif,serif);color:#f1dca0}
+#bid-cards .rdeck .rd-st small{font-size:.62em;color:#aaa}
+#bid-cards .rdeck .rd-st b{font-size:1em}
+#bid-cards .rdeck .rd-dis{display:flex;flex-direction:column;align-items:center;line-height:1.1;opacity:.7}
+.tcard{position:relative}
+.tcard .tag-tac{position:absolute;top:.3em;right:.35em;font:700 .62em var(--sans);letter-spacing:.15em;padding:.05em .45em;border-radius:.6em;color:#2a2112;background:linear-gradient(#f3dd9a,#c9a227);box-shadow:0 1px 2px #000}
+.tcard .cost{z-index:2}
+/* ---------- 戰線拔河：每條線 3 塔＋1 血條 ---------- */
+.fseg{display:flex;gap:.18em;min-height:0;min-width:0}
+.seat-side .fseg{flex-direction:column;flex:1 1 auto;justify-content:space-around}
+.seat-h .fseg{flex-direction:row;align-items:flex-end;flex:1 1 0;justify-content:space-around}
+.ft{position:relative;display:grid;place-items:center;--stone:color-mix(in srgb,var(--pc) 32%,#aab1c2);border-radius:.35em;padding:.05em .2em;min-height:0}
+.ft .ti{color:var(--stone);filter:drop-shadow(0 1px 1px #000);font-size:1.45em}
+.seat-side .ft{flex:1 1 0;grid-template-columns:2em auto;column-gap:.2em}
+.ft .rw{font:700 .66em var(--num);color:#c9b27a;opacity:.85}
+.ft.ft-safe .ti{opacity:.95}
+.ft.ft-front{background:radial-gradient(circle,rgba(255,120,80,.28),transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(255,140,90,.75)}
+.ft.ft-front .fmark{position:absolute;right:-.15em;top:-.35em;font-style:normal;font-size:.8em;filter:drop-shadow(0 0 3px #ff7a4a);animation:guidePulse 1.2s ease-in-out infinite}
+.ft.ft-lost .ti{color:#5b4040;opacity:.75;filter:grayscale(.6)}
+.ft.ft-lost{background:rgba(170,50,50,.2);box-shadow:inset 0 0 0 1px rgba(200,70,70,.45)}
+.ft.ft-lost .rw{text-decoration:line-through;opacity:.4}
+.ft.ft-ruin .ti{clip-path:polygon(0 100%,0 66%,16% 56%,30% 72%,46% 50%,60% 70%,76% 54%,100% 68%,100% 100%);color:#4a4f5c;filter:none}
+.ft.ft-ruin .rw{opacity:.3}
+.ft.ft-mine{background:linear-gradient(color-mix(in srgb,var(--pc) 30%,transparent),transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pc) 80%,#fff)}
+.ft.ft-mine .ti{color:color-mix(in srgb,var(--pc) 75%,#fff)}
+.ft.shared::before{content:'共';position:absolute;left:-.1em;top:-.3em;font:700 .55em var(--sans);color:#888}
+/* 血條：固定在每條線最外側 */
+.fbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:.25em;align-items:center;padding:.15em .3em;border-radius:.35em;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);min-width:0}
+.seat-h .fbar{min-width:5.2em;align-self:center}
+.fbar .fl{font:700 .66em var(--sans);color:#ddd;white-space:nowrap}
+.fbar .fl i{font-style:normal;margin-left:.25em;padding:0 .3em;border-radius:.5em;background:#555;color:#fff}
+.fbar.def .fl i{background:#b4472f} .fbar.att .fl i{background:#2f7f4f}
+.fbar em{grid-row:1/3;grid-column:2;font:700 .95em var(--num);font-style:normal;color:#fff}
+.fbar em small{font-size:.65em;color:#aaa}
+.fbar .hp{height:.42em;border-radius:.2em;background:#07080c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.fbar .hp i{display:block;height:100%;width:calc(var(--v)*1%);background:linear-gradient(90deg,#3fae5f,#8fe07a);border-radius:inherit;transition:width .4s}
+.fbar.def .hp i{background:linear-gradient(90deg,#c0392b,#f08a5d)}
+.fbar.win{border-color:#c9a227;background:rgba(201,162,39,.15)} .fbar.dead{border-color:#7a2a2a;background:rgba(120,30,30,.25)}
+.fbar.win b,.fbar.dead b{font:700 .8em var(--sans);color:#fff} .fbar.win small,.fbar.dead small{grid-column:1;font-size:.6em;color:#bbb}
+.ft .fmark{color:#ff9a6a} .ft .fmark svg{width:1em;height:1em}
+.tower.keep{position:relative}
+.tower.keep.ft-front{background:radial-gradient(circle,rgba(255,120,80,.3),transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(255,140,90,.75)}
+.tower.keep .fmark{position:absolute;right:0;top:-.2em;color:#ff9a6a;animation:guidePulse 1.2s ease-in-out infinite}
+.tower.keep .fmark svg{width:.9em;height:.9em}
+.tower.keep.ft-ruin .ti{color:#4a4f5c;filter:grayscale(1)}
+.tower.keep .rw{font:700 .66em var(--num);color:#c9b27a;opacity:.85}
+/* 環狀：外塔在四個角落的戰線格裡，前線血條也在這 */
+.lane .lane-front{display:flex;align-items:center;gap:.25em;padding:.15em .2em;margin-bottom:.2em;border-bottom:1px dashed rgba(255,255,255,.12);font-size:.8em}
+.lane .lane-front .ft{flex:none;padding:.05em .1em}
+.lane .lane-front .ft .ti{font-size:1.3em}
+.lane .lane-front .ft.ft-mine{--pc:var(--pc)}
+.lf-bars{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12em}
+.lf-w{font:700 .62em var(--sans);color:#ffb08a;white-space:nowrap;display:flex;align-items:center;gap:.15em}
+.lf-w svg{width:.9em;height:.9em}
+.lf-b{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.15em;font-size:.72em}
+.lf-b .pl{font-size:.8em}
+.lf-b .hp{height:.38em;border-radius:.2em;background:#07080c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;min-width:1.2em}
+.lf-b .hp i{display:block;height:100%;width:calc(var(--v)*1%);background:linear-gradient(90deg,#3fae5f,#8fe07a)}
+.lf-b.def .hp i{background:linear-gradient(90deg,#c0392b,#f08a5d)}
+.lf-b em{font:700 .95em var(--num);font-style:normal;color:#fff}
+.lf-b .r{font-style:normal;font-size:.8em;padding:0 .2em;border-radius:.4em;background:#555;color:#fff}
+.lf-b.def .r{background:#b4472f} .lf-b.att .r{background:#2f7f4f}
+.lf-b.win b{color:#f1dca0;font-size:.85em} .lf-b.dead b{color:#e07a7a;font-size:.85em}
+.side-col .lane .lane-front{flex-direction:column;align-items:stretch}
+.side-col .lane .lane-front .ft{align-self:center}
+#view-game.active{grid-template-rows:3em minmax(0,1fr) auto auto auto auto}
+.seat-side .fseg{justify-content:center}
+.seat-side .fseg .ft{flex:none;height:3.2em}
+.seat-h .fseg .ft .ti{font-size:1.9em}
+.seat-side .fseg .ft .ti{font-size:1.8em}
+.lane .lane-front{font-size:.95em}
+/* 軍隊放在自己主堡左右 */
+.zone{flex:1 1 0;min-width:0;min-height:0;display:flex}
+.zone .side{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.15em;padding:.15em;border-radius:.35em;border:1px dashed rgba(255,255,255,.12);background:rgba(0,0,0,.18);position:relative;min-height:2.6em}
+.zone .side .own{position:absolute;top:.1em;left:.15em;font-size:.6em;display:flex;align-items:center;gap:.15em;opacity:.85}
+.zone .side .own .pl{display:none}
+.zone .side .chip{font-size:.7em}
+.seat-h .towers .zone{align-self:stretch}
+.seat-side .zone{flex:1 1 0}
+.seat-side .zone .side{flex-direction:column;min-height:3em}
+.lane .lane-front{border-bottom:none;height:100%;font-size:1.1em}
+.side-col .lane .lane-front .ft .ti{font-size:1.8em}
+#row-top .lane .lane-front{flex-direction:column;align-items:stretch}
+#row-top .lane .lane-front .ft{align-self:center}
+#bid-cards .rc.won{box-shadow:0 0 0 2.5px #ffd76a,0 0 1.2em rgba(255,215,106,.85);transform:translateY(-.25em);z-index:3;animation:wonPulse 1.1s ease-in-out infinite}
+#bid-cards .rc .won-tag{position:absolute;left:50%;top:-.75em;transform:translateX(-50%);z-index:4;white-space:nowrap;font:700 .7em var(--sans);padding:.1em .6em;border-radius:1em;background:linear-gradient(#ffe39a,#d4a72c);color:#2a2112;box-shadow:0 1px 4px #000}
+#bid-cards .tac-slot.won .tcard{box-shadow:0 0 0 2px #ffd76a,0 0 .9em rgba(255,215,106,.7)}
+@keyframes wonPulse{50%{box-shadow:0 0 0 2.5px #ffd76a,0 0 1.8em rgba(255,215,106,1)}}
+#bid-cards .rc{position:relative}
+.side .spent{position:absolute;right:.15em;bottom:.1em;font:700 .6em var(--num);padding:.05em .35em;border-radius:.3em;background:repeating-linear-gradient(45deg,#3a3f4c,#3a3f4c 3px,#2c303a 3px,#2c303a 6px);color:#cfd6e4;border:1px solid #59617a}
+.side .spents{position:absolute;right:.15em;bottom:.1em;display:flex;gap:.15em}.side .spents .spent{position:static;display:inline-flex;align-items:center;gap:.1em}.side .spent svg{width:1.1em;height:1.1em}
+#tech-grid.top5{grid-template-rows:minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(3.1em,1.6fr) minmax(2em,.8fr)}
+#tech-grid.top5 .tc{grid-row:calc(6 - var(--step))}
+#app.compact #tech-grid.top5{grid-template-rows:minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.75em,1.6fr) minmax(1.55em,.9fr)}
+
+.mc.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;font-size:.5em;overflow:hidden;background:conic-gradient(from -45deg,color-mix(in srgb,var(--wind) 40%,#f3ead6) 0 25%,color-mix(in srgb,var(--earth) 40%,#f3ead6) 0 50%,color-mix(in srgb,var(--fire) 40%,#f3ead6) 0 75%,color-mix(in srgb,var(--water) 40%,#f3ead6) 0)}
+.mc.quad svg{width:1em;height:1em;color:#222}
+.card.quad{background:conic-gradient(from -45deg,color-mix(in srgb,var(--wind) 45%,#f3ead6) 0 25%,color-mix(in srgb,var(--earth) 45%,#f3ead6) 0 50%,color-mix(in srgb,var(--fire) 45%,#f3ead6) 0 75%,color-mix(in srgb,var(--water) 45%,#f3ead6) 0)}
+.card.quad .dic{display:grid;grid-template-columns:1fr 1fr;gap:.1em;color:#222}
+.bid-pts{display:flex;align-items:center;gap:.5em;margin:.4em 0;flex-wrap:wrap}.bid-pts b{min-width:1.6em;text-align:center;font-size:1.3em;color:#ffd77a}.bid-pts i{font-style:normal;opacity:.6;font-size:.8em}.bid-pts .btn{min-width:2.4em}
+
+/* 2026-11-27 血條跟著戰線；側邊座位塔＋軍隊同一排 */
+.seat-side .lrow{display:flex;flex-direction:column;gap:.15em;flex:1 1 0;min-height:0}
+.seat-side .lrow .fseg{flex:none;flex-direction:row;justify-content:flex-start;align-items:center;gap:.2em}
+.seat-side .lrow .fseg .ft{height:2.2em}
+.seat-side .lrow .zone{flex:1 1 auto;min-height:2.2em}
+.fseg.hot,.tower.keep .lf-bars{background:rgba(224,90,60,.14);border:1px solid rgba(240,130,90,.45);border-radius:.35em;padding:.1em .2em}
+.fseg .lf-bars{flex:1;font-size:.85em}
+.tower.keep{flex-wrap:wrap}
+.tower.keep .lf-bars{flex-basis:100%;font-size:.8em;margin-top:.15em}
+.lane-front.away{opacity:.7}
+.lf-away{font:600 .7em var(--sans);color:#bbb;display:flex;align-items:center;gap:.2em}
+.seat-side .lrow .fseg{flex-wrap:wrap}
+.seat-side .lrow .fseg .lf-bars{flex-basis:100%;font-size:.8em}
+.seat-side .lrow{flex:0 1 auto}
+.seat-side .lrow .zone{min-height:3.2em}
+.seat-side .lrow{flex:1 1 0}
+.seat-side .lrow .zone{flex:1 1 auto}
+
+.lane.fl{background:rgba(12,14,20,.72);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 1.2em rgba(0,0,0,.6)}
+.lane.fl::after{display:none}
+.lf-b .who{display:inline-grid;place-items:center;width:1.1em;height:1.1em}
+.lf-b .who i{width:.6em;height:.6em;border-radius:50%;background:var(--pc);display:block}
+.lf-b .who.me svg{width:1.05em;height:1.05em;fill:#ffd77a;color:#ffd77a}
+.lf-b.mine{font-size:.85em;padding:.08em .15em;border-radius:.3em;background:rgba(255,215,122,.12);box-shadow:inset 0 0 0 1px rgba(255,215,122,.45)}
+.lf-b.mine .hp{height:.55em}
+.lf-b.mine em{color:#ffd77a}
+.lf-away .who.me svg{width:1em;height:1em;fill:#ffd77a}
+.rules.flat{display:flex;flex-direction:column;align-items:center;gap:.1em}.rules.flat b{font-size:.95em;color:#ffd77a;white-space:nowrap}.rules.flat small{opacity:.65;font-size:.75em}
+
+.rules.req{display:flex;flex-direction:column;align-items:center;gap:.1em}.rules.req b{font-size:.8em;white-space:nowrap;color:#ffd77a;display:flex;align-items:center;justify-content:center;gap:.1em;flex-wrap:nowrap}.rules.req b svg,.rules.req b .ei{width:1.1em;height:1.1em;display:inline-block}
+.mk2{position:absolute;left:4%;right:4%;bottom:3%;display:flex;flex-direction:column;gap:.1em;background:rgba(10,12,18,.88);border-radius:.3em;padding:.15em .25em;font-size:.72em;border:1px solid var(--pc)}
+.mk2 .mr{display:flex;align-items:center;gap:.2em;white-space:nowrap;overflow:hidden}.mk2 .mr small{opacity:.6;min-width:2.2em}.mk2 .mr.ex b{margin-left:auto;color:#ffd77a}
+.bid-split{display:flex;gap:.5em;margin:.4em 0}.bid-split>div{flex:1;border:1px solid #444;border-radius:.3em;padding:.3em;display:flex;align-items:center;gap:.25em;flex-wrap:wrap}.bid-split small{width:100%;opacity:.6}.bid-split .ex{border-color:#ffd77a}.bid-split b{margin-left:auto;color:#ffd77a}
+.rc{position:relative}
+.mk2>*:first-child{align-self:flex-start;width:auto!important;min-width:0!important;height:auto!important;padding:0 .3em!important;font-size:.9em;line-height:1.3;border-radius:.25em}
+.mk2{background:#14161d!important;z-index:2}.mk2>*:first-child{font-size:1em!important;min-width:1.6em!important}
+.qbox{display:inline-grid;place-items:center;width:1.1em;height:1.1em;border:1.5px solid #ffd77a;border-radius:.2em;font-style:normal;font-size:.85em;line-height:1;margin:0 .05em}
+.rqp{display:inline-flex;align-items:center;margin-left:.15em}.rqp svg{width:1em;height:1em}
+.rc .tracks{justify-content:center}
+.mk2{position:static!important;margin:auto .25em .3em!important}.rc{display:flex;flex-direction:column;min-height:13.5em}
+#tech-grid.top5{grid-template-rows:minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(3.1em,1.6fr) minmax(3.1em,1.6fr) minmax(1.3em,.55fr) minmax(2em,.8fr)}
+#app.compact #tech-grid.top5{grid-template-rows:minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.75em,1.6fr) minmax(1.75em,1.6fr) minmax(.9em,.6fr) minmax(1.55em,.9fr)}
+.bchip{background:#222630;border:1px solid #555;border-radius:.3em;padding:.15em .3em;cursor:pointer;color:inherit;font:inherit}.bchip:hover{border-color:#ffd77a}
+.tac-slot{position:relative}.tpot{position:absolute;right:.35em;bottom:.3em;display:inline-flex;align-items:center;gap:.1em;font:700 .8em var(--sans);color:#888;background:rgba(10,12,18,.85);border:1px solid #444;border-radius:.6em;padding:0 .35em;z-index:2}.tpot.on{color:#ffd77a;border-color:#ffd77a}.tpot svg{width:.95em;height:.95em}
+#sheet-mini{position:absolute;right:.8em;top:.45em;z-index:3;padding:.15em .7em;font-size:.8em}
+#bottom-sheet.open.mini{transform:translateY(calc(100% - 2.6em))!important}
+.zone .chip+.chip,.side .chip+.chip{margin-left:1em!important}
+.chip .shd{left:-.9em!important;bottom:-.3em!important}
+.chip .shd{left:auto!important;right:-1em!important;bottom:-.2em!important}

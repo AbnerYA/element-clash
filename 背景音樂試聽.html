@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元素爭霸 V4 — 結尾高潮 BGM 試聽（純古典交響／中世紀管弦新一批）</title>
+<style>
+:root{--bg:#0c1018;--panel:#151b28;--brass:#c9a55c;--brass-hi:#f1dca0;--ink:#e8ecf5;--mute:#9aa4ba;--loop:#59d999;--choir:#c58aff;--epic:#ffae52;--fav:#ffd466;--fire:#ff6f61}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:radial-gradient(circle at 50% 0%,#1f263b,#0a0d14 70%);color:var(--ink);min-height:100vh}
+header{max-width:1120px;margin:0 auto 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-radius:12px;background:rgba(21,27,40,.94);border:1px solid rgba(201,165,92,.45)}
+h1{margin:0;font-size:20px;color:var(--brass-hi);letter-spacing:.08em}
+header p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.ctrl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--brass-hi)}
+.ctrl input{accent-color:var(--brass-hi);width:120px}
+.stop{padding:6px 12px;border-radius:8px;border:1px solid rgba(255,110,136,.5);background:rgba(255,110,136,.15);color:#ffd0da;font-weight:700;cursor:pointer}
+.lineup{max-width:1120px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:12px 14px;border-radius:12px;background:rgba(24,31,48,.88);border:1px solid rgba(89,217,153,.35)}
+.slot{padding:10px 12px;border-radius:9px;background:rgba(12,16,24,.65);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:5px}
+.slot.locked{border-color:rgba(89,217,153,.45)}
+.slot.need{border-color:rgba(255,111,97,.55);background:rgba(52,22,22,.35)}
+.slot-lbl{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--loop)}
+.slot.need .slot-lbl{color:var(--fire)}
+.slot-name{font-size:14px;font-weight:800;color:#fff}
+.slot-sub{font-size:12px;color:var(--mute)}
+.slot-btn{align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:6px;border:1px solid rgba(241,220,160,.45);background:rgba(201,165,92,.14);color:var(--brass-hi);font-size:12px;font-weight:700;cursor:pointer}
+.slot-btn:hover{background:rgba(201,165,92,.28)}
+.sec-title{max-width:1120px;margin:20px auto 10px;font-size:15px;font-weight:800;color:var(--brass-hi);letter-spacing:.08em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-title small{font-weight:400;color:var(--mute);font-size:12.5px}
+.grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.card{border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--ac,var(--brass));padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:border-color .18s,box-shadow .18s}
+.card.loop{--ac:var(--loop)} .card.choir{--ac:var(--choir)} .card.epic{--ac:var(--epic)} .card.fire{--ac:var(--fire)}
+.card.fav{--ac:var(--fav);background:linear-gradient(180deg,rgba(61,48,22,.72),rgba(21,27,40,.96));border-color:rgba(255,212,102,.48)}
+.card.playing{border-color:var(--brass-hi);box-shadow:0 0 0 1px var(--brass-hi),0 0 22px rgba(241,220,160,.28)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.code{font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--ac,var(--brass)) 18%,transparent);color:var(--ac,var(--brass-hi));border:1px solid color-mix(in srgb,var(--ac,var(--brass)) 48%,transparent)}
+.meta-r{display:flex;align-items:center;gap:5px}
+.lic{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mute);border:1px solid rgba(255,255,255,.1)}
+.dur{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff}
+h2{margin:0;font-size:16px;color:#fff}
+.desc{margin:0;font-size:12.5px;line-height:1.52;color:var(--mute);flex:1}
+.btn-row{display:flex;gap:7px}
+.pbtn{flex:1;padding:9px 10px;border-radius:9px;border:1px solid rgba(241,220,160,.55);background:linear-gradient(180deg,#3d3320,#241e12);color:var(--brass-hi);font-weight:800;font-size:13.5px;cursor:pointer}
+.pbtn:hover{filter:brightness(1.18)}
+.card.playing .pbtn{background:linear-gradient(180deg,#e6be6a,#a87d2c);color:#1a1306;border-color:#fff2c6}
+.tail-btn{padding:9px 10px;border-radius:9px;border:1px solid rgba(89,217,153,.45);background:rgba(89,217,153,.12);color:#9bf2c6;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.tail-btn:hover{background:rgba(89,217,153,.24)}
+audio{width:100%;height:32px;border-radius:8px;filter:invert(.88) hue-rotate(180deg) contrast(.9)}
+footer{max-width:1120px;margin:22px auto 0;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.7}
+footer b{color:var(--brass-hi)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>元素爭霸 V4 — 結尾高潮 BGM 精選（全新一批）</h1>
+    <p>完全依你的要求篩選：<b>純古典交響／中世紀管弦、節奏緊湊不拖慢、開頭立刻起勢、零爵士鼓、零現代電音感</b>！</p>
+  </div>
+  <div class="ctrl">
+    <button class="stop" id="btn-stop">■ 全部暫停</button>
+    <label>背景音量 <input id="vol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+    <span id="volv">55%</span>
+  </div>
+</header>
+
+<section class="lineup">
+  <div class="slot locked">
+    <span class="slot-lbl">✓ 已預定・階段 1 開局曲</span>
+    <span class="slot-name">Sylvan Waltz — 森林圓舞管弦 (L7)</span>
+    <span class="slot-sub">2:02 原生無縫循環｜作者 Otto Halmén</span>
+    <button class="slot-btn" data-toggle="L7">▶ 試聽開局曲</button>
+  </div>
+  <div class="slot locked">
+    <span class="slot-lbl">✓ 已預定・階段 2 中段曲（分差 ≤ 40）</span>
+    <span class="slot-name">For the King — 王座戰略交響 (B6)</span>
+    <span class="slot-sub">4:30 純中世紀交響｜作者 Alexandr Zhelanov</span>
+    <button class="slot-btn" data-toggle="B6">▶ 試聽中段曲</button>
+  </div>
+  <div class="slot need">
+    <span class="slot-lbl">★ 階段 3 結尾高潮（雙軌後 3 秒切掉 → 馬上接回 0:35）</span>
+    <span class="slot-name">已寫入 V4！放進 bgmstage3_climax.mp3 即自動生效</span>
+    <span class="slot-sub">點下方可實測 bgmstage3_climax.mp3 或自選本地 MP3 的 -3 秒→0:35 接點</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center">
+      <button class="slot-btn" id="btn-test-s3">▶ 實測尾端 -3s → 0:35</button>
+      <label class="slot-btn" style="cursor:pointer">📂 載入本地 MP3 測接點<input id="pick-s3" type="file" accept="audio/*" style="display:none"></label>
+      <span id="s3-stat" style="font-size:11.5px;color:#ffd466"></span>
+    </div>
+  </div>
+</section>
+
+<div class="sec-title">一、全新 7 首純古典／中世紀交響結尾高潮（F1～F7）＋ B1 基準對照 <small>（無爵士鼓、無現代音樂感、快節奏直接進主題）</small></div>
+<main class="grid">
+  <section class="card fire" data-id="F1">
+    <div class="top"><span class="code">F1 經典 JRPG 純管弦</span><div class="meta-r"><span class="lic">CC0</span><span class="dur" data-dur="F1">1:35</span></div></div>
+    <h2>Battle Theme A — 疾風交響決戰</h2>
+    <p class="desc">一開場就是高張力疾走弦樂＋壯闊銅管！純古典交響樂團編制、完全無爵士鼓與現代感，節奏明快熱血，最像《Final Fantasy》最終衝刺戰。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F1">▶ 試聽 F1</button><button class="tail-btn" data-tail="F1">測尾接頭</button></div>
+    <audio id="a-F1" controls loop preload="metadata" src="bgm_preview/F1_Battle_Theme_A.mp3"></audio>
+  </section>
+
+  <section class="card fire" data-id="F2">
+    <div class="top"><span class="code">F2 快節奏交響長曲</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="F2">4:22</span></div></div>
+    <h2>Battle in the Winter — 凜冬疾戰交響</h2>
+    <p class="desc">4 分 22 秒超耐聽的快節奏古典交響 Boss 戰曲（Johan Brodd），開場瞬間進入急促弦樂與定音鼓推進，零現代鼓點，從頭燃到尾。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F2">▶ 試聽 F2</button><button class="tail-btn" data-tail="F2">測尾接頭</button></div>
+    <audio id="a-F2" controls loop preload="metadata" src="bgm_preview/F2_Battle_in_the_Winter.mp3"></audio>
+  </section>
+
+  <section class="card epic" data-id="F3">
+    <div class="top"><span class="code">F3 開局同作者交響</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="F3">1:55</span></div></div>
+    <h2>Airship Thunderchild — 雷霆飛艇交響</h2>
+    <p class="desc"><b>與你選的開局曲 Sylvan Waltz 同一位作者（Otto Halmén）！</b>純樣本管弦樂團轟鳴起勢，銅管與弦樂氣勢磅礡，前後音色世界觀完美呼應。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F3">▶ 試聽 F3</button><button class="tail-btn" data-tail="F3">測尾接頭</button></div>
+    <audio id="a-F3" controls loop preload="metadata" src="bgm_preview/F3_Airship_Thunderchild.mp3"></audio>
+  </section>
+
+  <section class="card fire" data-id="F4">
+    <div class="top"><span class="code">F4 純中世紀戰場</span><div class="meta-r"><span class="lic">CC0</span><span class="dur" data-dur="F4">1:18</span></div></div>
+    <h2>Medieval: Battle — 王國會戰進行曲</h2>
+    <p class="desc">純中世紀奇幻管弦（RandomMind），號角＋戰鼓定音鼓＋弦樂快步推進，完全無現代元素，接在 For the King 後面就像「和平王座→全面開戰」。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F4">▶ 試聽 F4</button><button class="tail-btn" data-tail="F4">測尾接頭</button></div>
+    <audio id="a-F4" controls loop preload="metadata" src="bgm_preview/F4_Medieval_Battle.mp3"></audio>
+  </section>
+
+  <section class="card choir" data-id="F5">
+    <div class="top"><span class="code">F5 合唱＋弦樂決戰</span><div class="meta-r"><span class="lic">CC-BY-SA 3.0</span><span class="dur" data-dur="F5">2:42</span></div></div>
+    <h2>The Looming Battle — 聖戰迫近合唱</h2>
+    <p class="desc">純古典管弦編制搭配氣勢人聲合唱與急弦（Scribe），既有你在 B1 喜歡的史詩合唱，又有 2 分 42 秒的緊湊戰局節奏。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F5">▶ 試聽 F5</button><button class="tail-btn" data-tail="F5">測尾接頭</button></div>
+    <audio id="a-F5" controls loop preload="metadata" src="bgm_preview/F5_The_Looming_Battle.ogg"></audio>
+  </section>
+
+  <section class="card epic" data-id="F6">
+    <div class="top"><span class="code">F6 中段同作者交響</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="F6">2:10</span></div></div>
+    <h2>Heroic Minority — 英烈小調交響</h2>
+    <p class="desc"><b>與你選的中段曲 For the King 同一位作者（Alexandr Zhelanov）！</b>純管弦英雄小調，節奏更有衝擊力，從中段切進決戰零違和感。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F6">▶ 試聽 F6</button><button class="tail-btn" data-tail="F6">測尾接頭</button></div>
+    <audio id="a-F6" controls loop preload="metadata" src="bgm_preview/F6_Heroic_Minority.mp3"></audio>
+  </section>
+
+  <section class="card epic" data-id="F7">
+    <div class="top"><span class="code">F7 中世紀戰爭長曲</span><div class="meta-r"><span class="lic">CC-BY-SA 3.0</span><span class="dur" data-dur="F7">3:48</span></div></div>
+    <h2>Medieval Warfare — 鐵騎征戰交響</h2>
+    <p class="desc">3 分 48 秒純中世紀戰爭配樂（Miguel Herrero），宏大軍樂號角與弦樂長篇推進，無現代鼓組、史詩王國味濃厚。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F7">▶ 試聽 F7</button><button class="tail-btn" data-tail="F7">測尾接頭</button></div>
+    <audio id="a-F7" controls loop preload="metadata" src="bgm_preview/F7_Medieval_Warfare.ogg"></audio>
+  </section>
+
+  <section class="card fav" data-id="B1">
+    <div class="top"><span class="code">★ B1 保留基準曲</span><div class="meta-r"><span class="lic">CC0</span><span class="dur" data-dur="B1">0:53</span></div></div>
+    <h2>Fantasy Choir 1 — 黎明合唱交響</h2>
+    <p class="desc">保留作為封面／高潮對照參考（目前 V4 封面仍用這首）。若想兼顧長度，也可以做成「B1＋你挑的 F 曲」輪播！</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="B1">▶ 試聽 B1</button><button class="tail-btn" data-tail="B1">測尾接頭</button></div>
+    <audio id="a-B1" controls loop preload="metadata" src="bgm_preview/B1_Fantasy_Choir_1.mp3"></audio>
+  </section>
+</main>
+
+<div class="sec-title">二、你已預定的開局＆中段曲（方便直接切歌測試銜接感）</div>
+<section class="grid">
+  <section class="card loop" data-id="L7">
+    <div class="top"><span class="code">✓ 開局預定・L7</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="L7">2:02</span></div></div>
+    <h2>Sylvan Waltz — 森林圓舞管弦</h2>
+    <p class="desc">原生無縫循環的奇幻管弦圓舞（Otto Halmén），典雅輕快，適合開局運營期無限播放。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="L7">▶ 試聽 L7</button><button class="tail-btn" data-tail="L7">測尾接頭</button></div>
+    <audio id="a-L7" controls loop preload="metadata" src="bgm_preview/L7_Sylvan_Waltz_Loop.mp3"></audio>
+  </section>
+
+  <section class="card epic" data-id="B6">
+    <div class="top"><span class="code">✓ 中段預定・B6</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="B6">4:30</span></div></div>
+    <h2>For the King — 王座戰略交響</h2>
+    <p class="desc">中世紀王國管弦長曲（Alexandr Zhelanov），莊嚴開闊，適合分差 ≤ 40 的中盤布局與拉鋸。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="B6">▶ 試聽 B6</button><button class="tail-btn" data-tail="B6">測尾接頭</button></div>
+    <audio id="a-B6" controls loop preload="metadata" src="bgm_preview/B6_For_the_King.ogg"></audio>
+  </section>
+
+  <section class="card loop" data-id="F8">
+    <div class="top"><span class="code">加碼・F8 原生 Loop</span><div class="meta-r"><span class="lic">CC-BY 3.0</span><span class="dur" data-dur="F8">0:51</span></div></div>
+    <h2>Orchestral Adventure — 英雄啟程循環</h2>
+    <p class="desc">同樣出自 Sylvan Waltz 作者 Otto Halmén 的《薩爾達》風純管弦史詩短循環，快節奏無現代鼓，順手附上給你參考。</p>
+    <div class="btn-row"><button class="pbtn" data-toggle="F8">▶ 試聽 F8</button><button class="tail-btn" data-tail="F8">測尾接頭</button></div>
+    <audio id="a-F8" controls loop preload="metadata" src="bgm_preview/F8_Orchestral_Adventure_Loop.mp3"></audio>
+  </section>
+</section>
+
+<footer>
+  試聽完只要報給我 <b>結尾高潮編號</b>（以及封面要不要維持 <b>B1</b> 或換成別首），<br>
+  我就立刻把 <b>開局 Sylvan Waltz → 分差≤40 For the King → 聖物/分差≤20 新決戰曲</b> 整套裝進 V4，並做好無縫微淡出循環！
+</footer>
+
+<script>
+const audios = Array.from(document.querySelectorAll('audio'));
+const volEl = document.getElementById('vol'), volV = document.getElementById('volv');
+function fmt(s){ if(!isFinite(s)) return '--:--'; const m=Math.floor(s/60), sc=Math.floor(s%60); return m+':'+String(sc).padStart(2,'0'); }
+function applyVol(){ const v = +volEl.value; audios.forEach(a => a.volume = v); volV.textContent = Math.round(v*100)+'%'; }
+applyVol(); volEl.addEventListener('input', applyVol);
+
+function syncCards(){
+  audios.forEach(a => {
+    const id = a.id.slice(2), card = document.querySelector('.card[data-id="'+id+'"]'), btn = card && card.querySelector('.pbtn');
+    if(!card || !btn) return;
+    const on = !a.paused;
+    card.classList.toggle('playing', on);
+    btn.textContent = on ? ('❚❚ 暫停 ' + id) : ('▶ 試聽 ' + id);
+  });
+}
+audios.forEach(a => {
+  const id = a.id.slice(2);
+  a.addEventListener('loadedmetadata', () => {
+    const d = document.querySelector('[data-dur="'+id+'"]');
+    if(d) d.textContent = fmt(a.duration);
+  });
+  a.addEventListener('play', () => { audios.forEach(o => { if(o !== a && !o.paused) o.pause(); }); syncCards(); });
+  a.addEventListener('pause', syncCards);
+  a.addEventListener('ended', syncCards);
+});
+document.addEventListener('click', e => {
+  if(e.target.closest('#btn-stop')){ audios.forEach(a => a.pause()); syncCards(); return; }
+  const t = e.target.closest('[data-tail]');
+  if(t){
+    const a = document.getElementById('a-' + t.dataset.tail);
+    if(a && isFinite(a.duration) && a.duration > 7){ a.currentTime = Math.max(0, a.duration - 6); a.play(); }
+    else if(a){ a.play(); }
+    return;
+  }
+  const b = e.target.closest('[data-toggle]');
+  if(!b) return;
+  const a = document.getElementById('a-' + b.dataset.toggle);
+  if(!a) return;
+  if(a.paused) a.play(); else a.pause();
+});
+
+// 階段 3 雙軌 -3s → 0:35 接點實測器
+let s3Decks = null, s3Idx = 0, s3Timer = null, s3Src = 'bgm/stage3_climax.mp3';
+const s3Stat = document.getElementById('s3-stat');
+function stopS3(){
+  if(s3Timer){ clearInterval(s3Timer); s3Timer = null; }
+  if(s3Decks){ s3Decks.forEach(a => { a.pause(); }); }
+}
+function initS3(src){
+  stopS3(); s3Src = src; s3Idx = 0;
+  s3Decks = [new Audio(src), new Audio(src)];
+  s3Decks.forEach(a => { a.preload = 'auto'; a.volume = +volEl.value; });
+}
+document.getElementById('btn-stop').addEventListener('click', stopS3);
+volEl.addEventListener('input', () => { if(s3Decks) s3Decks.forEach(a => a.volume = +volEl.value); });
+document.getElementById('pick-s3').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  initS3(URL.createObjectURL(f));
+  s3Stat.textContent = '已載入：' + f.name + '（點左方實測接點）';
+});
+document.getElementById('btn-test-s3').addEventListener('click', () => {
+  audios.forEach(a => a.pause()); syncCards();
+  if(!s3Decks) initS3(s3Src);
+  const run = () => {
+    const a = s3Decks[0], b = s3Decks[1];
+    if(!isFinite(a.duration) || a.duration <= 40){
+      s3Stat.textContent = '目前音檔長度 ' + fmt(a.duration) + '（小於 40 秒，請放進完整長曲再測 0:35 接點）';
+      return;
+    }
+    stopS3();
+    s3Idx = 0;
+    const startAt = Math.max(0, a.duration - 8);
+    a.currentTime = startAt; b.currentTime = 35;
+    a.volume = +volEl.value; b.volume = +volEl.value;
+    a.play();
+    s3Stat.textContent = '從 ' + fmt(startAt) + ' 起播，將在 ' + fmt(a.duration - 3) + '（尾 -3 秒）切回 0:35…';
+    let sw = false;
+    s3Timer = setInterval(() => {
+      const cur = s3Decks[s3Idx], nxt = s3Decks[1 - s3Idx];
+      if(!cur || cur.paused) return;
+      if(!sw && cur.currentTime >= cur.duration - 3.0){
+        sw = true;
+        nxt.currentTime = 35.0; nxt.volume = +volEl.value; nxt.play();
+        cur.pause(); cur.currentTime = 35.0;
+        s3Idx = 1 - s3Idx;
+        s3Stat.textContent = '✓ 已切掉尾端 3 秒，無縫接回 0:35 繼續循環！';
+        setTimeout(() => { sw = false; }, 500);
+      }
+    }, 30);
+  };
+  if(isFinite(s3Decks[0].duration) && s3Decks[0].duration > 0) run();
+  else { s3Decks[0].addEventListener('loadedmetadata', run, { once: true }); s3Decks[0].load(); }
+});
+</script>
+</body>
+</html>

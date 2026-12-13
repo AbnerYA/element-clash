@@ -1,0 +1,4 @@
+方式：內建 imagegen；全新生成獨立地景，沒有載入原圖作為參考或修改原圖。
+素材：ed-lower-terrain.png
+提示原文：
+Create a seamless-feeling lower terrain extension asset for a fantasy top-down board game. Wide landscape 3:2. Painterly detailed mossy green meadow, tiny fern clusters and natural stones at far left and right edges, calm muted olive green ground with gentle earth variation through center. Top-down orthographic, soft diffuse light. This is ONLY empty scenery beneath an existing board map, behind player hand cards. No paths, no roads, no stone tile tracks, no circles, no buildings, no characters, no cards, no UI, no borders, no text. Upper edge plain muted mossy green, central 80 percent low contrast and visually quiet; subtle plants towards lower corners. Full bleed opaque landscape texture. Save as project asset.

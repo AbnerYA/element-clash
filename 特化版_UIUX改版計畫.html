@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特化版 UIUX 改版</title>
+<style>
+:root{--bg:#14110f;--panel:#201b18;--line:#3a322b;--ink:#efe3c8;--dim:#a8997c;--gold:#e9c46a;--bad:#e5675a;--good:#7fd18b;
+--wind:#5fd3b0;--earth:#d59a4a;--water:#4fa3ff;--fire:#ff6a3d}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0908;color:var(--ink);font:13px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:20px 16px}
+.doc{max-width:560px;flex:1 1 360px}
+.doc h1{font-size:20px;margin:0 0 6px}
+.doc h2{font-size:15px;margin:18px 0 6px;color:var(--gold)}
+.doc p,.doc li{color:#ddd0b4}
+.doc table{border-collapse:collapse;width:100%;font-size:12px}
+.doc td,.doc th{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
+.doc th{background:#2a231e}
+/* phone */
+.phone{width:390px;height:844px;flex:none;background:var(--bg);border:1px solid #4a4038;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.cap{font-size:9px;color:var(--dim);letter-spacing:.05em}
+.sec{border-bottom:1px solid var(--line);padding:6px 8px;position:relative}
+.tag{position:absolute;right:6px;top:4px;font-size:9px;color:#0b0908;background:var(--gold);border-radius:3px;padding:0 4px;font-weight:700}
+/* A top */
+.top{display:flex;gap:6px;align-items:center;height:58px}
+.phase{font-size:11px;background:#3a2f22;border:1px solid var(--gold);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.mybar{flex:1}
+.bar{height:8px;background:#3a322b;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.opps{display:flex;gap:3px}
+.opp{font-size:9px;text-align:center;background:#2a231e;border-radius:4px;padding:1px 4px;line-height:1.3}
+/* B battle */
+.battle{height:200px}
+.far{display:flex;justify-content:center;gap:10px;font-size:9px;color:var(--dim);margin-bottom:4px}
+.mini{width:90px;height:5px;background:#3a322b;position:relative;border-radius:3px;margin-top:5px}
+.mini b{position:absolute;top:-2px;width:3px;height:9px;background:var(--ink)}
+.row3{display:flex;align-items:center}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.me{width:46px;height:46px;border:2px solid var(--gold);background:#3a2f22;font-size:12px}
+.front{flex:1;height:22px;position:relative;margin:0 2px}
+.track{position:absolute;inset:8px 0;background:linear-gradient(90deg,#5a2a26,#3a322b 50%,#2c3a2c)}
+.front.L .track{background:linear-gradient(90deg,#2c3a2c,#3a322b 50%,#5a2a26)}
+.tick{position:absolute;top:3px;width:2px;height:16px;background:#8a7b62}
+.tick.mid{background:var(--ink);height:20px;top:1px}
+.mk{position:absolute;top:0;width:12px;height:22px;margin-left:-6px;background:var(--gold);border-radius:3px;box-shadow:0 0 6px var(--gold)}
+.fill{position:absolute;top:8px;height:6px;background:var(--good);opacity:.8}
+.fill.bad{background:var(--bad)}
+.lanes{display:flex;gap:6px;margin-top:4px}
+.lane{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 5px;font-size:10px;line-height:1.4}
+.lane .ar{display:flex;justify-content:space-between;gap:4px}
+.chip{display:inline-flex;align-items:center;gap:2px;border-radius:3px;padding:0 3px;font-size:10px;color:#111;font-weight:700}
+.slot{border:1px dashed var(--gold);border-radius:3px;padding:0 4px;font-size:9px;color:var(--gold)}
+.nx{color:var(--good)}.warn{color:var(--bad)}
+/* C element board */
+.board{height:236px}
+.grid{display:grid;grid-template-columns:44px 104px 1fr;gap:3px 6px;align-items:center;margin-top:12px}
+.gh{font-size:9px;color:var(--dim)}
+.el{display:flex;align-items:center;gap:3px}
+.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
+.hn{font-size:11px;font-weight:700}
+.stars{display:flex;gap:2px;align-items:center}
+.st{width:12px;height:12px;border-radius:2px;background:#3a322b;border:1px solid #5a4e40;font-size:8px}
+.st.on{background:var(--gold);border-color:var(--gold)}
+.st.ghost{background:transparent;border:1px dashed var(--gold);box-shadow:0 0 4px var(--gold)}
+.st.sk{border-radius:50%;outline:1px solid var(--ink)}
+.sknext{font-size:9px;color:var(--gold);margin-left:2px;white-space:nowrap}
+.mkt{display:flex;gap:3px;align-items:center}
+.cd{width:30px;height:38px;border-radius:4px;border:1px solid #5a4e40;background:#2a231e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2px 0;font-size:9px}
+.cd .p{font-size:11px;font-weight:700;color:var(--gold)}
+.cd.sel{border:2px solid var(--gold);box-shadow:0 0 6px var(--gold)}
+.more{font-size:9px;color:var(--dim)}
+.oppstar{font-size:9px;color:var(--dim);margin-left:auto}
+/* D research */
+.rs{height:128px}
+.rcs{display:flex;gap:5px;margin-top:12px}
+.rc{flex:1;background:#2a231e;border:1px solid #5a4e40;border-radius:6px;padding:3px;font-size:10px;text-align:center;line-height:1.35}
+.rc.ok{border-color:var(--gold)}
+.rc.sel{border:2px solid var(--gold);box-shadow:0 0 8px var(--gold)}
+.rc.no{opacity:.45}
+.cost{display:block;font-size:12px;font-weight:700;color:var(--gold)}
+.sp{color:#c9a2ff;font-weight:700}
+/* E hand+action */
+.hand{flex:1;display:flex;flex-direction:column;gap:5px;padding:6px 8px}
+.hcards{display:flex;gap:3px}
+.hc{width:28px;height:40px;border-radius:4px}
+.capt{display:flex;gap:4px;font-size:10px;align-items:center}
+.cp{background:#2a231e;border:1px solid #5a4e40;border-radius:4px;padding:0 4px}
+.act{display:flex;gap:6px;align-items:stretch;margin-top:auto}
+.hint{flex:1;font-size:10px;background:var(--panel);border-radius:6px;padding:4px 6px;line-height:1.4}
+.go{flex:none;width:150px;background:linear-gradient(#f3d58a,#c99a3c);color:#1b140c;border-radius:8px;font-weight:700;font-size:12px;display:grid;place-items:center;text-align:center;line-height:1.35;padding:4px}
+.link{position:absolute;font-size:9px;color:#111;background:#c9a2ff;border-radius:3px;padding:0 4px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="phone" aria-label="新版主畫面示意 390×844，傭兵貿易階段，已選火牌並選研發 #5">
+  <!-- A -->
+  <div class="sec top">
+    <span class="phase">R3 · 貿易</span>
+    <div class="mybar"><div class="cap">你 18 ／ 勝需 45（還差 27）</div><div class="bar"><i style="width:40%"></i></div></div>
+    <div class="opps"><span class="opp">2P<br>22/50</span><span class="opp">3P<br>15/60</span><span class="opp">4P<br>30/55</span></div>
+    <span class="tag">A</span>
+  </div>
+
+  <!-- B -->
+  <div class="sec battle">
+    <span class="tag">B</span>
+    <div class="far"><span>2P⇄3P<div class="mini"><b style="left:60%"></b></div></span><span>3P⇄4P<div class="mini"><b style="left:35%"></b></div></span></div>
+    <div class="row3">
+      <span class="av" style="background:#2e4a6a">2P</span>
+      <div class="front L">
+        <div class="track"></div>
+        <i class="tick" style="left:0%"></i><i class="tick" style="left:20%"></i><i class="tick" style="left:37%"></i><i class="tick mid" style="left:50%"></i><i class="tick" style="left:63%"></i><i class="tick" style="left:80%"></i><i class="tick" style="left:100%"></i>
+        <i class="fill" style="left:42%;width:8%"></i><i class="mk" style="left:42%"></i>
+      </div>
+      <span class="av me">你</span>
+      <div class="front R">
+        <div class="track"></div>
+        <i class="tick" style="left:0%"></i><i class="tick" style="left:20%"></i><i class="tick" style="left:37%"></i><i class="tick mid" style="left:50%"></i><i class="tick" style="left:63%"></i><i class="tick" style="left:80%"></i><i class="tick" style="left:100%"></i>
+        <i class="fill bad" style="left:39%;width:11%"></i><i class="mk" style="left:39%"></i>
+      </div>
+      <span class="av" style="background:#6a2e2e">4P</span>
+    </div>
+    <div class="cap" style="display:flex;justify-content:space-between;margin-top:2px"><span>← 往外推＝進攻</span><span>靠近你＝失地</span><span>往外推＝進攻 →</span></div>
+    <div class="lanes">
+      <div class="lane">
+        <div class="ar"><span>敵 <span class="chip" style="background:var(--water)">水×2</span></span><span>你 <span class="chip" style="background:var(--fire)">火×3</span></span></div>
+        <div class="nx">領先 3 格 · 再 2 格敵高地：勝需−10 ✦+1</div>
+        <div>下次開戰 → 推 +1 <span class="slot">＋放置</span></div>
+      </div>
+      <div class="lane">
+        <div class="ar"><span>你 <span class="slot">＋放置</span></span><span>敵 <span class="chip" style="background:var(--wind)">風×3</span></span></div>
+        <div class="warn">落後 4 格 · 再退 1 格失高地：研發+1</div>
+        <div>下次開戰 → 敵推 3 格</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="sec board">
+    <span class="tag">C</span>
+    <div class="grid">
+      <span class="gh">元素·手牌</span><span class="gh">你的外交（2★3★5★技能）</span><span class="gh">市場（最左 3 張·價）</span>
+
+      <span class="el"><i class="dot" style="background:var(--wind)"></i><span class="hn">×1</span></span>
+      <span class="stars"><i class="st on"></i><i class="st sk"></i><i class="st sk"></i><i class="st"></i><i class="st sk"></i><span class="sknext">→2★</span></span>
+      <span class="mkt"><span class="cd" style="border-color:var(--wind)">風<span class="p">1</span></span><span class="cd">風<span class="p">1</span></span><span class="cd">風水<span class="p">2</span></span><span class="more">+6</span><span class="oppstar">敵最高 3★</span></span>
+
+      <span class="el"><i class="dot" style="background:var(--earth)"></i><span class="hn">×0</span></span>
+      <span class="stars"><i class="st on"></i><i class="st on sk"></i><i class="st sk"></i><i class="st"></i><i class="st sk"></i><span class="sknext">岩壁✓</span></span>
+      <span class="mkt"><span class="cd">地<span class="p">2</span></span><span class="cd">地<span class="p">2</span></span><span class="cd">地火<span class="p">3</span></span><span class="more">+4</span><span class="oppstar">敵 2★</span></span>
+
+      <span class="el"><i class="dot" style="background:var(--water)"></i><span class="hn">×2</span></span>
+      <span class="stars"><i class="st"></i><i class="st sk"></i><i class="st sk"></i><i class="st"></i><i class="st sk"></i><span class="sknext"></span></span>
+      <span class="mkt"><span class="cd">水<span class="p">1</span></span><span class="cd">水<span class="p">1</span></span><span class="cd">水<span class="p">1</span></span><span class="more">+8</span><span class="oppstar">敵 1★</span></span>
+
+      <span class="el"><i class="dot" style="background:var(--fire)"></i><span class="hn">×2</span></span>
+      <span class="stars"><i class="st on"></i><i class="st ghost sk"></i><i class="st ghost sk"></i><i class="st"></i><i class="st sk"></i><span class="sknext">灼熱 解鎖！</span></span>
+      <span class="mkt"><span class="cd sel">火<span class="p">+1</span></span><span class="cd">火<span class="p">1</span></span><span class="cd">火<span class="p">2</span></span><span class="more">+5</span><span class="oppstar">敵 4★</span></span>
+    </div>
+    <span class="link" style="left:8px;top:4px">研發預覽：火 +2★（虛線）</span>
+  </div>
+
+  <!-- D -->
+  <div class="sec rs">
+    <span class="tag">D</span>
+    <div class="cap">研發（拿 1 張後可加選）· 實付 3–4 → ✦+1　5+ → ✦+2 · 失地加價 +0</div>
+    <div class="rcs">
+      <div class="rc ok">#1<br>需 火＋風<br>火+1 風+1<span class="cost">付 2</span></div>
+      <div class="rc sel">#5<br>需 火火<br>任選 +2<span class="cost">付 4</span><span class="sp">✦+1</span></div>
+      <div class="rc ok">#3<br>需 地＋火<br>地+2<span class="cost">付 3</span><span class="sp">✦+1</span></div>
+      <div class="rc no">#7<br>需 水水火<br>水+2 火+1<span class="cost">付 6</span><span class="warn">分不夠</span></div>
+    </div>
+  </div>
+
+  <!-- E -->
+  <div class="hand">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="hcards"><i class="hc" style="background:var(--wind)"></i><i class="hc" style="background:var(--water)"></i><i class="hc" style="background:var(--water)"></i><i class="hc" style="background:var(--fire)"></i><i class="hc" style="background:var(--fire)"></i><i class="hc" style="background:var(--fire);outline:2px dashed var(--gold)"></i></div>
+      <span class="cap">手牌 6／上限 8</span>
+    </div>
+    <div class="capt"><span class="sp">✦ 1</span><span class="cp">牧師 Ⅰ</span><span class="cp">神射手 Ⅱ</span><span class="cp">聖物 0</span><span class="cap">雷印 1</span><span class="tag" style="position:static">E</span></div>
+    <div class="act">
+      <div class="hint">火已湊 3 張 → 下一步可出戰<br>選 1 張＝得分 · 2 張＝免費 · 1 張＋研發</div>
+      <div class="go">交易<br>拿火＋研發 #5<br>−4 · ✦+1 · 火 2★ 灼熱</div>
+    </div>
+  </div>
+</div>
+
+<div class="doc">
+<h1>特化版 UI／UX 重新規劃</h1>
+<p>這版不在舊畫面上補洞。主畫面只有一張「以你為中心」的對戰桌，所有會互相影響的資訊同時在場上，跟著你的每一次點選即時連動。左邊是 390×844 的示意，以貿易階段、選了一張火牌並加選研發 #5 為例。</p>
+
+<h2>核心原則</h2>
+<ul>
+<li><b>你是中心。</b>兩條戰線不再是兩條獨立的線，而是從你身上往左右兩邊延伸的同一條帶子：左端 2P、中間你、右端 4P。棋子往外走就是在進攻，往你靠近就是在失地，不用再判斷哪邊是誰的 5／12／20。</li>
+<li><b>一張桌、不換頁。</b>A 比分、B 戰線、C 元素總表、D 研發、E 手牌與操作，五塊全部常駐，任何階段都看得到。階段只改變哪一塊亮起可點，不開關面板。</li>
+<li><b>按元素組織資訊。</b>同一個元素的手牌、外交星數、市場牌和價格放在同一列，你看一列就知道「這個顏色我有幾張、外交幾星、下一個技能是什麼、現在買多少錢」。</li>
+<li><b>點了就預覽後果。</b>確認鍵永遠寫出這一步會付什麼、得什麼、改變什麼。</li>
+</ul>
+
+<h2>五個區塊</h2>
+<table>
+<tr><th>區</th><th>內容</th><th>高度</th></tr>
+<tr><td>A</td><td>回合與階段、自己的分數／勝需進度條（勝需會隨攻下地標變短）、三位對手的分數／勝需。</td><td>58</td></tr>
+<tr><td>B</td><td>中心戰線帶：2P ─ 你 ─ 4P。刻度保留 5／12／20，往外推綠色、失地紅色。兩條線下各一張小卡：雙方軍隊（屬性×剩餘片數）、領先或落後幾格、下一個地標的獎懲、下次開戰預估、放置位。上方細條顯示不關你的兩條對手戰線。</td><td>200</td></tr>
+<tr><td>C</td><td>元素總表，四列 × 三欄：手牌數｜你的外交 5 格（2★3★5★ 技能點）｜市場最左 3 張與價格，列尾標對手在這個元素的最高星數。</td><td>236</td></tr>
+<tr><td>D</td><td>四張研發卡，直接寫出依目前市場和失地加價算好的「總價」與可得戰略點，付不起的變暗並寫原因。</td><td>128</td></tr>
+<tr><td>E</td><td>手牌、戰略點、隊長、聖物、雷印；底部一句當前任務＋一顆確認鍵。</td><td>其餘</td></tr>
+</table>
+
+<h2>聯動（不用手動打開）</h2>
+<table>
+<tr><th>你做的事</th><th>同時更新</th></tr>
+<tr><td>在 C 點一張市場牌</td><td>E 手牌出現虛線預覽；C 該元素手牌數 +1；B 若因此湊滿 3 張，可放置的戰線亮起；D 研發卡亮起可加選。</td></tr>
+<tr><td>再點一張研發卡</td><td>C 外交欄出現虛線星，會解鎖的技能直接寫名字；D 顯示總價與戰略點；確認鍵改寫為「−4 · ✦+1 · 火 2★ 灼熱」。</td></tr>
+<tr><td>戰線失守／收復</td><td>D 所有研發總價即時加減失地加價；A 勝需條同步變長或變短。</td></tr>
+<tr><td>選 3 張出戰牌</td><td>B 兩條線的放置位亮起，並各自寫出會不會被克制、剩幾片、下次開戰推幾格。</td></tr>
+<tr><td>對手的回合</td><td>同一張桌上播放：市場牌被拿走、對手星數變化、戰線棋子移動。你不用切換畫面也看得懂發生什麼。</td></tr>
+</table>
+
+<h2>各階段只改「哪裡亮」</h2>
+<ul>
+<li><b>回合開始：</b>C 有觸發的技能（雷爆、不朽）發亮，B 顯示可選目標。</li>
+<li><b>開戰：</b>B 放大播放刀、盾、閃電刀，C、D 變暗但不消失。</li>
+<li><b>貿易：</b>C 市場欄與 D 可點。</li>
+<li><b>出戰：</b>E 手牌與 B 放置位可點。</li>
+<li><b>招募／升級隊長：</b>從 E 往上蓋住 D 的半高抽屜，B、C 仍可見。</li>
+<li><b>無人防守、召喚師等獎勵拿牌：</b>C 市場欄亮起，E 任務列寫清楚「無人防守 · 免費拿 1 張」，不出現普通交易的說明。</li>
+</ul>
+
+<h2>和實體版對齊</h2>
+<p>C 元素總表本身就是一張玩家板：四列元素，左半外交星、右邊貼著公共市場。B 就是桌面中央，每個玩家面前看出去左右各一條戰線。數位版和實體版用同一套動線教學。</p>
+
+<h2>實作方式與順序</h2>
+<ol>
+<li><b>你先確認這張示意的方向</b>（中心戰線帶、元素總表、常駐研發）。</li>
+<li>另寫一層新的畫面程式，讀同一份對局狀態，取代特化版現在的 <code>ui-shell</code> 繪製；規則、AI、驅動器不動。舊介面保留成備份，不再逐項修補。</li>
+<li>先接完整的一個玩家回合（貿易＋研發＋出戰＋開戰播放），再接招募、聖物、戰報。</li>
+<li>驗收：390×844 不捲動；新玩家看畫面能答出「現在要做什麼、按下去付出或得到什麼、會改變哪條戰線或哪顆星」。</li>
+</ol>
+
+<h2>要你決定的兩件事</h2>
+<ul>
+<li>中心戰線帶是否接受「左右各一半寬」的長度（每格約 4px，地標用刻度＋圖示）；或改成你在下方、兩條線向左上、右上斜出的 V 字。</li>
+<li>對手的外交細節是否只在 C 列尾顯示「最高星數」，點對手頭像再看完整。</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

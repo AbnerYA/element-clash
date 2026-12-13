@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特化版 UIUX 改版 v2</title>
+<style>
+:root{--bg:#14110f;--line:#3a322b;--ink:#efe3c8;--dim:#8f8268;--gold:#e9c46a;--lead:#3d8bff;--lag:#ff9a2e;
+--wind:#9b98a6;--earth:#c98d4a;--water:#3f8fe0;--fire:#e0533a}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0908;color:var(--ink);font:13px/1.55 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:20px 16px}
+.doc{max-width:540px;flex:1 1 340px}
+.doc h1{font-size:20px;margin:0 0 6px}.doc h2{font-size:15px;margin:16px 0 6px;color:var(--gold)}
+.doc li,.doc p{color:#ddd0b4}
+.n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#111;font-weight:800;font-size:11px;margin-right:4px}
+.phone{width:390px;height:844px;flex:none;background:var(--bg);border:1px solid #4a4038;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+svg.u{width:16px;height:16px;vertical-align:middle;flex:none}
+.callout{position:absolute;z-index:5}
+/* ① score */
+.score{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--line);height:74px}
+.mine{display:flex;align-items:center;gap:6px;background:#2a231e;border:2px solid var(--gold);border-radius:10px;padding:4px 8px}
+.big{font-size:26px;font-weight:900;line-height:1}
+.mid{font-size:17px;font-weight:800;color:var(--dim)}
+.mine svg.u{width:24px;height:24px}
+.res{display:flex;flex-direction:column;gap:2px;font-weight:800;font-size:13px}
+.opps{margin-left:auto;display:flex;flex-direction:column;gap:2px}
+.op{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:800}
+.pc{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* ② band */
+.band{padding:6px 4px 4px;border-bottom:1px solid var(--line)}
+.ends{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.track{display:flex;align-items:flex-start;padding-top:4px;height:84px}
+.half{flex:1;display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 9px}
+.half.L{padding-left:9px}
+.lm.tw .lab{top:calc(100% + 24px)}
+.lm.tw .lab::before{content:"";position:absolute;top:-22px;left:50%;width:1px;height:21px;background:#5a4e40}
+.cells{display:flex;gap:1px;align-items:center}
+.half.L{flex-direction:row-reverse}
+.me{width:28px;height:28px;border-radius:50%;background:#3a2f22;border:2px solid var(--gold);display:grid;place-items:center;flex:none;margin:0 2px}
+.me svg.u{width:22px;height:22px}
+.c{width:5px;height:18px;border-radius:2px;background:#3a322b;border:1px solid #4d443a;flex:none}
+.c.z{background:#6b6150;height:24px;width:3px;border:0}
+.c.b{background:var(--lead);border-color:var(--lead)}
+.c.o{background:var(--lag);border-color:var(--lag)}
+.c.mk{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 8px #fff}
+.d{width:3px;height:3px;border-radius:50%;background:#6b6150;flex:none;margin:0 1px}
+.d.b{background:var(--lead)}.d.o{background:var(--lag)}
+.lm{width:17px;height:24px;display:grid;place-items:center;border-radius:4px;background:#2a231e;border:1px solid #5a4e40;flex:none;position:relative;color:#b9ab90}
+.lm svg.u{width:14px;height:14px}
+.lm.mini{width:12px;height:16px;border-radius:3px}
+.lm.mini svg.u{width:10px;height:10px}
+.lab{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:9px;font-weight:800;line-height:11px;color:#7d715c;white-space:nowrap;letter-spacing:-.3px}
+.lab span{display:flex;align-items:center}
+.lab svg.u{width:8px;height:8px;margin-right:0}
+.lm.mini .lab svg.u{width:8px;height:8px}
+.lab.got{color:#9cc2ff}.lab.got span{background:#16305a;border-radius:2px;padding:0 1px}
+.lab.next{color:#9cc2ff}
+.lab.pen{color:#ffc98a}.lab.pen span:first-child{background:#5a3410;border-radius:2px;padding:0 1px}
+.lab .rec{opacity:.55}.lab.pen .rec{opacity:1;color:#9cc2ff}
+.lm.mini .ok{width:8px;height:8px;line-height:8px;font-size:7px;right:-3px;top:-4px}
+.lm.cap{background:var(--lead);border-color:#9cc2ff;color:#fff}
+.lm.lost{background:var(--lag);border-color:#ffc98a;color:#fff}
+.lm .ok{position:absolute;right:-4px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;color:var(--lead);font-size:8px;line-height:10px;text-align:center;font-weight:900}
+.lm.lost .ok{color:var(--lag)}
+.rw{display:flex;justify-content:space-between;margin-top:3px;gap:4px}
+.rwh{display:flex;gap:3px;flex:1}
+.rwh.L{flex-direction:row-reverse}
+.rb{display:flex;align-items:center;gap:1px;font-size:10px;font-weight:800;border-radius:4px;padding:1px 3px;border:1px dashed #5a4e40;color:var(--dim);white-space:nowrap}
+.rb svg.u{width:12px;height:12px}
+.rb.got{border:1px solid #9cc2ff;background:#16305a;color:#fff}
+.rb.pen{border:1px solid #ffc98a;background:#5a3410;color:#fff}
+.rb.next{border:1px solid var(--lead);color:#9cc2ff}
+/* lanes info */
+.lanes{display:flex;gap:6px;margin-top:5px}
+.lane{flex:1;background:#201b18;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.side{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.who{width:8px;align-self:stretch;border-radius:3px;flex:none}
+.army{position:relative;display:flex;align-items:center;gap:3px;min-width:104px;height:24px;border-radius:12px;padding:0 8px 0 4px;border:1.5px solid #fff8;font-weight:900;font-size:13px;color:#fff;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff5,0 1px 3px #000}
+.army .cnt{position:absolute;right:-5px;top:-7px;min-width:16px;height:16px;border-radius:8px;background:#fff;color:#111;font-size:11px;font-weight:900;text-shadow:none;display:grid;place-items:center;border:1.5px solid #111;padding:0 3px}
+.army .bar{width:1px;align-self:stretch;margin:4px 1px;background:#fff8}
+.army svg.u{width:15px;height:15px}
+.piece{display:flex;align-items:center;gap:1px;background:#f3ead8;border-radius:3px;padding:1px 2px;color:#222}
+.piece svg.u{width:13px;height:13px}
+.slot{width:40px;height:22px;border:1px dashed var(--gold);border-radius:5px;display:grid;place-items:center;color:var(--gold);font-weight:900}
+.capt{display:flex;align-items:center;gap:1px;background:#2a231e;border:1px solid #5a4e40;border-radius:4px;padding:1px 2px;font-size:10px;font-weight:800}
+.capt img{width:18px;height:18px;border-radius:3px;object-fit:cover;background:#444}
+.capt svg.u{width:12px;height:12px}
+.lv{display:flex;flex-direction:column;gap:1px;margin-right:1px}.lv i{width:3px;height:3px;border-radius:50%;background:var(--gold)}
+.sep{height:1px;background:var(--line)}
+.fc{display:flex;align-items:center;gap:3px;font-weight:900;font-size:12px}
+/* keep blocks */
+.keep{margin:5px 8px 0;border:1px dashed #6b6150;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--dim);font-weight:800;background:repeating-linear-gradient(45deg,#1b1714 0 8px,#211c18 8px 16px)}
+.keep svg.u{width:22px;height:22px}
+.act{margin:6px 8px 8px;display:flex;gap:6px;height:46px}
+.hand{flex:1;display:flex;gap:3px;align-items:center}
+.hc{width:24px;height:36px;border-radius:4px;display:grid;place-items:center}
+.go{width:120px;border-radius:9px;background:linear-gradient(#f3d58a,#c99a3c);display:flex;align-items:center;justify-content:center;gap:3px;color:#1b140c;font-weight:900;font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-wind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9b98a6"/><path d="M5 9h9a2.5 2.5 0 1 0-2.5-2.5M5 13h12a2.5 2.5 0 1 1-2.5 2.5M5 17h6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#8a5a44"/><path d="M4 17l5-8 3 4 2-3 6 7z" fill="#111"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f86b0"/><path d="M12 4c3 4.5 5 7 5 9.5a5 5 0 0 1-10 0C7 11 9 8.5 12 4z" fill="#fff"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e8c21e"/><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .5 2 1.5 2.5 2 3 .5-3-1-5 1-8z" fill="#111"/></symbol>
+<symbol id="i-anyel" viewBox="0 0 24 24"><path d="M12 12V1A11 11 0 0 1 23 12z" fill="#a9773f"/><path d="M12 12h11a11 11 0 0 1-11 11z" fill="#3f86c9"/><path d="M12 12v11A11 11 0 0 1 1 12z" fill="#d4543f"/><path d="M12 12H1A11 11 0 0 1 12 1z" fill="#ececec"/><circle cx="12" cy="12" r="4" fill="#fff"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9b04a" stroke="#8a6c1e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#8a6c1e" stroke-width="2"/></symbol>
+<symbol id="i-keepx" viewBox="0 0 24 24"><use href="#i-keep" width="24" height="24"/><use href="#i-x" x="3" y="3" width="18" height="18"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.6z" fill="#c9a45c" stroke="#6a5020" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 7.6l1.4 3.1 3.4.3-2.6 2.3.8 3.3L12 14.8l-3 1.8.8-3.3-2.6-2.3 3.4-.3z" fill="#fff"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/></symbol>
+<symbol id="i-cardq" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">?</text><path d="M3 4l18 16M21 4L3 20" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M3 4l18 16M21 4L3 20" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-cardsteal" viewBox="0 0 24 24"><rect x="2" y="2" width="13" height="18" rx="2" fill="#5a4b8a" stroke="#222" stroke-width="1.5"/><text x="8.5" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">?</text><path d="M12 14h9M17 10l4 4-4 4" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14h9M17 10l4 4-4 4" stroke="#c0392b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#6b2a22" stroke="#3a120e" stroke-width="1"/><circle cx="12" cy="12" r="9" fill="none" stroke="#e6d3a8" stroke-width=".8"/><path d="M7.5 17v-5h1v-1.5h1V12h1.2V9.5L12 7.5l1.3 2V12h1.2v-1.5h1V12h1v5z" fill="#e6d3a8"/><circle cx="17" cy="9" r=".9" fill="#e6d3a8"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2b2f45" stroke="#e0c34a" stroke-width="1.5"/><path d="M13 3l-6 10h5l-1 8 6-10h-5z" fill="#e0c34a"/></symbol>
+<symbol id="i-boltpoints" viewBox="0 0 24 24"><use href="#i-bolt"/><circle cx="17.5" cy="16.5" r="5.1" fill="#e0c34a" stroke="#2b2f45" stroke-width=".9"/><text x="17.5" y="19.1" text-anchor="middle" font-size="7.5" font-weight="900" fill="#2b2f45">2</text></symbol>
+<symbol id="i-doublepip" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#555"/><use href="#i-sword" x="2" y="6" width="11" height="11"/><text x="21" y="15" text-anchor="end" font-size="7.5" font-weight="900" fill="#222">×2</text></symbol>
+<symbol id="i-strikes" viewBox="0 0 24 24"><use href="#i-sword" x="0" y="0" width="11" height="11"/><use href="#i-sword" x="0" y="12" width="11" height="11"/><path d="M10 5h7m-2-2 2 2-2 2m-5 10h7m-2-2 2 2-2 2" fill="none" stroke="#555" stroke-width="1.2"/><rect x="19" y="1" width="3" height="10" rx="1" fill="#d4543f"/><rect x="19" y="13" width="3" height="10" rx="1" fill="#d4543f"/></symbol>
+<symbol id="i-frontmove" viewBox="0 0 24 24"><path d="M2 17h20m-18 0v4m8-4v4m8-4v4M6 11h12m-4-3 4 3-4 3" fill="none" stroke="#555" stroke-width="1.4"/><path d="M8 2h8l-4 5z" fill="#c9a45c" stroke="#555" stroke-width=".8"/></symbol>
+<symbol id="i-sword" viewBox="0 0 24 24"><path d="M19 3l-9 9-2-2-2 2 3 3-4 4 2 2 4-4 3 3 2-2-2-2 9-9V3z" fill="#b9c2cc" stroke="#2a2a2a" stroke-width=".8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#6f7c8c" stroke="#333" stroke-width="1.2"/></symbol>
+<symbol id="i-both" viewBox="0 0 24 24"><path d="M11 20L3 6M13 20l8-14M3 12V6h6M21 12V6h-6" stroke="#333" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star3ok" viewBox="0 0 24 24" overflow="visible"><rect x="-2" y="1" width="28" height="13" rx="2.5" fill="#fff" stroke="#333" stroke-width="1.6"/><text x="12" y="11" text-anchor="middle" font-size="8.5" font-weight="900" fill="#333">3★↑</text><path d="M7 18.5l3.5 3.5L18 15" stroke="#2e9e4a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-tshield1" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#d9a520" stroke="#333" stroke-width="1.4" stroke-dasharray="2.5 1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" stroke="#333" stroke-width=".6">1</text></symbol>
+<symbol id="i-tshield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#d9a520" stroke="#333" stroke-width="1.4" stroke-dasharray="2.5 1.5"/><path d="M12 6v11M8 10h8" stroke="#fff" stroke-width="2.4"/></symbol>
+<symbol id="i-boom" viewBox="0 0 24 24"><path d="M12 1l2.5 6 6-2.5-3 5.5 5.5 2-5.5 2.5 3 5.5-6-2.5L12 23l-2.5-6-6 2.5 3-5.5L1 12l5.5-2.5-3-5.5 6 2.5z" fill="#e8742f"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" fill="#d4543f"/></symbol>
+<symbol id="i-heartzero" viewBox="0 0 24 24"><use href="#i-heart"/><text x="12" y="14.5" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">0</text></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><g stroke="#2a2a2a" stroke-width="1"><path d="M3 17v2.5a9 3 0 0 0 18 0V17" fill="#a3a8b0"/><ellipse cx="12" cy="17" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 12.5v2.5a9 3 0 0 0 18 0v-2.5" fill="#a3a8b0"/><ellipse cx="12" cy="12.5" rx="9" ry="3" fill="#c4c8ce"/><path d="M3 8v2.5a9 3 0 0 0 18 0V8" fill="#a3a8b0"/><ellipse cx="12" cy="8" rx="9" ry="3" fill="#e2e5e9"/></g></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><circle cx="12" cy="14" r="4.2" fill="#8a3a3a"/><path d="M4 24c0-4.5 3.5-6.5 8-6.5s8 2 8 6.5z" fill="#8a3a3a"/></symbol>
+<symbol id="i-self" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#2f6fb5"/><path d="M3 24c0-6 4-9 9-9s9 3 9 9z" fill="#2f6fb5"/></symbol>
+<symbol id="i-foe"viewBox="0 0 24 24"><use href="#i-head"/><path d="M12 8V1M9 4l3-3 3 3"stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-foe2" viewBox="0 0 24 24"><use href="#i-head"/><path d="M10 8L4 2M14 8l6-6M4 6V2h4M20 6V2h-4"stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-foeone" viewBox="0 0 24 24"><use href="#i-head"/><path d="M10 8L4 2M4 6V2h4" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 8l6-6" stroke="#333" stroke-width="1.8" stroke-dasharray="2 1.5"/><path d="M20 6V2h-4" stroke="#333" stroke-width="1.8" fill="none" opacity=".55"/></symbol>
+<symbol id="i-anyfoe" viewBox="0 0 24 24"><use href="#i-head"/><text x="12" y="9" text-anchor="middle" font-size="10" font-weight="900" fill="#333">?</text></symbol>
+<symbol id="i-anyfoe2" viewBox="0 0 24 24"><use href="#i-head"/><text x="12" y="8.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#333">2x？</text></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V8h3v3h3V8h2v3h2V8h2v3h3V8h3v13z" fill="#777"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5" stroke="#555" stroke-width="2.5" fill="none"/><path d="M14 3h5v5" stroke="#555" stroke-width="2.5" fill="none"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h15M13 6l6 6-6 6" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-emptyline" viewBox="0 0 24 24" overflow="visible"><g transform="translate(5 -1) scale(.58)"><use href="#i-pip"/><path d="M3 3l18 18M21 3L3 21" stroke="#d03a30" stroke-width="3.4" stroke-linecap="round"/></g><path d="M3 18h16M14 13.5l5 4.5-5 4.5" stroke="#333" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lb" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2e9e4a" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">B</text></symbol>
+<symbol id="i-ls" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#d03a30" stroke="#222" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">S</text></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12C5 6 19 6 22.5 12 19 18 5 18 1.5 12z" fill="#fff" stroke="#333" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="#2f6fb5"/><circle cx="12" cy="12" r="1.8" fill="#111"/></symbol>
+<symbol id="i-eyenew" viewBox="0 0 24 24" overflow="visible"><use href="#i-newtag" x="2" y="5" width="20" height="20"/><use href="#i-eye" x="5" y="-5" width="14" height="14"/></symbol>
+<symbol id="i-atk" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#c0392b" stroke="#fff" stroke-width="1"/><path d="M18 4l-8 8-2-2-1.5 1.5 2.5 2.5-3.5 3.5 1.5 1.5 3.5-3.5 2.5 2.5L14.5 16l-2-2 8-8V4z" fill="#fff"/></symbol>
+<symbol id="i-def" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="#2f6fb5" stroke="#fff" stroke-width="1"/><path d="M12 4l6.5 2.4v4.8c0 4-2.8 7.2-6.5 8.8-3.7-1.6-6.5-4.8-6.5-8.8V6.4z" fill="#fff"/></symbol>
+<symbol id="i-eqres" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2ecdf" stroke="#555" stroke-width="2"/><path d="M9 10.3h6M9 13.7h6" stroke="#333" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-card1" viewBox="0 0 24 24" overflow="visible"><use href="#i-card"/><text x="23" y="5" font-size="8" font-weight="900" fill="#222">1</text></symbol>
+<symbol id="i-pipnew" viewBox="0 0 24 24" overflow="visible"><use href="#i-pip" x="1" y="5" width="22" height="22"/><use href="#i-newtag" x="5" y="-4" width="14" height="14"/></symbol>
+<symbol id="i-counterself" viewBox="0 0 24 24" overflow="visible"><use href="#i-counter" x="-3" y="1" width="13" height="13"/><use href="#i-self" x="7" y="3" width="18" height="18"/></symbol>
+<symbol id="i-qres"viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2ecdf" stroke="#9a958a" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="14" font-weight="900" fill="#333">?</text></symbol>
+<symbol id="i-shieldx1"viewBox="0 0 24 24" overflow="visible"><rect x="-4" y="2" width="32" height="19.5" rx="3" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="3" y="17.5" text-anchor="middle" font-size="15" font-weight="900" fill="#222">1</text><use href="#i-shield" x="9" y="3" width="17" height="17"/><path d="M0 4l24 16M24 4L0 20" stroke="#d03a30" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-boomself"viewBox="0 0 24 24" overflow="visible"><g transform="translate(12 12) scale(1.3) translate(-12 -12)"><use href="#i-boom"/></g><g transform="translate(6.5 5.5) scale(.46)"><circle cx="12" cy="12" r="12" fill="#fff"/><g transform="translate(2.4 1.2) scale(.8)"><use href="#i-self"/></g></g></symbol>
+<symbol id="i-boltx" viewBox="0 0 24 24"><use href="#i-bolt"/><path d="M4 4l16 16M20 4L4 20" stroke="#d03a30" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-start"viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3d7a4a"/><path d="M9 7l8 5-8 5z" fill="#fff"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7a3d3d"/><rect x="8" y="8" width="8" height="8" fill="#fff"/></symbol>
+<symbol id="i-newtag" viewBox="3.5 2.5 17 17" overflow="visible"><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="#e0c34a" stroke="#7a5a1e" stroke-width="1"/><text x="12" y="15" text-anchor="middle" font-size="6.5" font-weight="900" fill="#333">新</text></symbol>
+<symbol id="i-counter" viewBox="0 0 24 24"><g stroke="#2a2a2a" stroke-width="1.2" stroke-linejoin="round"><path d="M11 2.1L12.5 7 9.5 10.5 12 14 10 17.5 11 21.9A10 10 0 0 1 11 2.1z" fill="#8a8f97" transform="translate(-1.2 0)"/><path d="M13 2.1A10 10 0 0 1 13 21.9L12 17.5 14 14 11.5 10.5 14.5 7z" fill="#a9aeb6" transform="translate(1.2 0)"/></g><path d="M12 1L13.3 7 10.6 10.5 13 14 11 17.5 12 23" stroke="#d03a30" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="i-newtag2" viewBox="3.5 2.5 17 17" overflow="visible"><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="#e0c34a" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 1l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.6 9 8z" fill="none" stroke="#7a5a1e" stroke-width=".8"/><path d="M9 8.5l6 6M15 8.5l-6 6" stroke="#56b4e9" stroke-width="3" stroke-linecap="round"/><path d="M9 8.5l6 6M15 8.5l-6 6" stroke="#d03a30" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-x"viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#b04030" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-no"viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#b04030" stroke-width="2.5"/><path d="M6 6l12 12" stroke="#b04030" stroke-width="2.5"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M7 22V9H5V3h3v2h2V3h4v2h2V3h3v6h-2v13z" fill="currentColor" stroke="#000" stroke-width=".8"/><rect x="10.5" y="13" width="3" height="5" rx="1.5" fill="#000" fill-opacity=".5"/></symbol>
+<symbol id="i-keep" viewBox="0 0 24 24"><path d="M1 22V10h3V7h2v3h2V4h2v2h1V2h2v4h1V4h2v6h2V7h2v3h3v12z" fill="currentColor" stroke="#000" stroke-width=".8"/><path d="M10 22v-5a2 2 0 0 1 4 0v5z" fill="#000" fill-opacity=".5"/></symbol>
+    <symbol id="i-ed-lightning-knife" viewBox="0 0 24 24"><path d="M19 3l-9 9-2-2-2 2 3 3-4 4 2 2 4-4 3 3 2-2-2-2 9-9V3z" fill="#ffd84d" stroke="#6f5010" stroke-width=".8"/><path d="M14 3l-5 8h3l-2 7 7-9h-3l2-6z" fill="#fff08a" stroke="#6f5010" stroke-width=".8" stroke-linejoin="round"/></symbol>
+    <symbol fill="currentColor" id="i-clash" viewBox="0 0 24 24"><path d="M3 3h3l14 14-1.5 1.5-1.5-1.5-2 2-1.4-1.4 2-2L4 4.5zM21 3h-3l-5 5 1.5 1.5L20 4.5zM9.5 12.5 4 18l-1 3 3-1 5.5-5.5z"/></symbol>
+<symbol id="i-hill" viewBox="0 0 24 24"><path d="M1 20 8 9l3 4 4-7 8 14z" fill="currentColor" stroke="#000" stroke-width=".8"/></symbol>
+</defs></svg>
+<div class="wrap">
+<div class="phone" id="phone"></div>
+<div class="doc">
+<h1>特化版 UI／UX 改版 v2</h1>
+<p>這版只重做最上面兩塊：分數和中心戰線。外交軌、研發卡、傭兵貿易軌、隊長招募都直接沿用原版元件，不另外設計。畫面上只用桌遊圖鑑（P.7）的圖示和數字。</p>
+
+<h2><span class="n">1</span>分數框</h2>
+<ul>
+<li>自己的分數放大成獨立的金框：分數（金幣）／勝利需求（聲望旗），旁邊是戰略點和雷印。</li>
+<li>右側三位對手只留顏色點＋分數／需求。</li>
+</ul>
+
+<h2><span class="n">2</span>中心戰線</h2>
+<ul>
+<li>你在正中間，左邊這條通往 2P，右邊這條通往 4P。往外推＝進攻。</li>
+<li><b>放大區：</b>中線到兩邊第一個地標（高地 5）之間，一格一格畫出來。比它更遠的段落只用小點表示。</li>
+<li><b>推過去就換區：</b>推過高地後，放大區移到「高地 → 防禦塔」那段，已經推過的那一段縮成小點。右邊這條就是這個狀態：退過自己的高地 5，放大區在 5～12 之間。</li>
+<li><b>藍＝領先，橘＝落後。</b>從中線到棋子的格子和點，直接塗成藍色或橘色。</li>
+<li><b>地標：</b>高地、防禦塔、主塔各用一個圖示。攻下的地標變藍底並打勾，失守的變橘底。</li>
+<li><b>獎懲兩行，直接寫在每個地標下面：</b>
+  <ul>
+  <li>敵方地標：上行旗 −10／−10／−20，下行戰略點 +1。已攻下的是實心藍底，下一個要攻的是藍字，其餘是暗字。</li>
+  <li>自己的地標：上行是失守處罰，高地和防禦塔是付款 +1（研發加價），主塔是旗 +2（每回合開始）；下行是收復獎勵：旗 −5／−5／−10。已失守的上行變實心橘底，下行轉藍字，提示收復可以拿到什麼。</li>
+  </ul>
+</li>
+</ul>
+
+<h2><span class="n">3</span>戰線下的兩方資訊</h2>
+<ul>
+<li>每條線一張卡，上半是對手、下半是你。左側的色條就是那位玩家的顏色。</li>
+<li><b>軍隊：</b>一條拉長的武力片，用元素色填滿，裡面放元素圖示和目前這面的效果圖示，右上角的白色圓章是剩餘片數：
+  <ul>
+  <li>火：刀，翻面後再一刀</li>
+  <li>水：刀＋回血</li>
+  <li>地：盾，翻面後變閃電刀</li>
+  <li>風：刀＋再一次</li>
+  </ul>
+</li>
+<li><b>隊長：</b>兩方都列出。每顆是頭像＋階級點＋這一階的效果圖示。</li>
+<li><b>空位：</b>虛線框加一個「+」。湊滿三張同色時亮起，就是放置區。</li>
+<li><b>下次開戰：</b>一個交鋒圖示＋格數，藍色是你推，橘色是被推。</li>
+</ul>
+
+<h2><span class="n">4</span>到<span class="n">6</span>沿用原版</h2>
+<p>外交軌、研發卡＋傭兵貿易、隊長招募，照原本特化版的元件和位置縮排進來，只調尺寸不改設計。實作前我會先量原版元件放進剩下高度需要壓多少。</p>
+
+<h2>要你看的點</h2>
+<ul>
+<li>左右各約 170px，放大區每格 6px、遠處地標縮成小圖示。這個大小在手機上夠不夠看？</li>
+<li>高地我暫時畫成小山，圖鑑沒有高地圖示。要不要另外指定一個？</li>
+</ul>
+</div>
+</div>
+
+<script>
+const U=(id,cls)=>`<svg class="u ${cls||''}"><use href="#i-${id}"/></svg>`;
+const EL={wind:'#9b98a6',earth:'#c98d4a',water:'#3f8fe0',fire:'#e0533a'};
+const PC={me:'#e9c46a',p2:'#56b4e9',p3:'#9b6bd6',p4:'#e05a5a'};
+/* 隊長：頭像＋階級＋效果（只用圖示與數字） */
+const CAP={
+ fort:{img:'牧師',lv:[['heart','#+2'],['heart','#+3'],['heart','#+3','both','tshield1']]},
+ raid:{img:'神射手',lv:[['foe','boom','#1'],['foeone','boom','#1'],['foeone','boom','#1','pip','again']]},
+ hold:{img:'十字軍',lv:[['#+1','tshield'],['#+2','tshield']]},
+ guerrilla:{img:'暗影刺客',lv:[['foe','cardq'],['anyfoe','cardq']]},
+ plunder:{img:'竊盜者',lv:[['foe','#−1','coin','arrow','self','#+1','coin']]},
+ ambush:{img:'長征騎士',lv:[['foe','#−1','pip'],['foeone','#−1','pip']]}};
+const tok=t=>t[0]==='#'?`<b>${t.slice(1)}</b>`:U(t);
+const capt=(id,l)=>{const c=CAP[id];return `<span class="capt" title="${c.img}">${U("head")}<span class="lv">${'<i></i>'.repeat(l)}</span>${c.lv[l-1].map(tok).join('')}</span>`};
+/* 武力片：目前這面 */
+const FACE={fire:['sword','arrow','sword'],water:['sword','heart'],earth:['shield','arrow','ed-lightning-knife'],wind:['sword','again']};
+const army=(el,n)=>`<span class="army" style="background:linear-gradient(90deg,${EL[el]},${EL[el]}cc);border-color:${EL[el]}">${U(el)}<i class="bar"></i>${FACE[el].map(x=>U(x)).join('')}<span class="cnt">${n}</span></span>`;
+const HILL='hill';
+/* 戰線一半：u 從 -20（你的主塔，靠你）到 +20（敵主塔） */
+const LM={'-20':'keep','-12':'tower','-5':HILL,'5':HILL,'12':'tower','20':'keep'};
+const NEED={5:'−10',12:'−10',20:'−20'},REC={5:'−5',12:'−5',20:'−10'};
+function win(pos){const a=Math.abs(pos),s=pos<0?-1:1;if(a<5)return[-5,5];if(a<12)return s>0?[5,12]:[-12,-5];return s>0?[12,20]:[-20,-12]}
+function lab(u,pos,cap){const a=Math.abs(u);
+ if(u>0){const got=cap.includes(u),next=!got&&u===[5,12,20].find(x=>x>Math.max(pos,0)&&!cap.includes(x));
+  return `<span class="lab ${got?'got':next?'next':''}"><span>${U('flag')}${NEED[a]}</span><span>${U('sp')}+1</span></span>`}
+ const lost=pos<=u;
+ return `<span class="lab ${lost?'pen':''}"><span>${a===20?U('flag')+'+2':U('lb')+'+1'}</span><span class="rec">${U('flag')}${REC[a]}</span></span>`}
+function half(side,pos,cap){
+ const [w0,w1]=win(pos),col=pos>0?'b':pos<0?'o':'';let out=[];
+ const painted=u=>pos>0?(u>0&&u<=pos):pos<0?(u<0&&u>=pos):false;
+ let cells=[];
+ const flush=()=>{if(cells.length){out.push('<span class="cells">'+cells.join('')+'</span>');cells=[]}};
+ for(let u=-20;u<=20;u++){
+  if(LM[u]){flush();const k=LM[u];let cls='',ok='';
+   if(u>0&&cap.includes(u)){cls='cap';ok='<span class="ok">✓</span>'}
+   if(u<0&&pos<=u){cls='lost';ok='<span class="ok">!</span>'}
+   const mini=!(u===w0||u===w1);out.push(`<span class="lm ${cls} ${mini?'mini':''} ${k==='tower'?'tw':''}">${U(k)}${ok}${lab(u,pos,cap)}</span>`);continue}
+  if(u>=w0&&u<=w1){cells.push(`<span class="c ${u===0?'z':''} ${painted(u)?col:''} ${u===pos?'mk':''}"></span>`);continue}
+  if([-16,-8,8,16].includes(u)||(u===-2&&w0>-2)||(u===2&&w1<2))out.push(`<span class="d ${painted(u)?col:''}"></span>`);
+ }
+ return `<div class="half ${side}">${out.join('')}</div>`}
+function laneCard(o){return `<div class="lane">
+ <div class="side"><span class="who" style="background:${o.fc}"></span>${o.foeArmy}${o.foeCap}</div>
+ <div class="fc" style="color:${o.clashCol}">${U('clash')}${o.clash}</div>
+ <div class="sep"></div>
+ <div class="side"><span class="who" style="background:${PC.me}"></span>${o.myArmy}${o.myCap}</div></div>`}
+const Lp=3,Lcap=[5],Rp=-7,Rcap=[];
+document.getElementById('phone').innerHTML=`
+<div class="score"><span class="callout" style="left:2px;top:2px"><span class="n">1</span></span>
+ <div class="mine">${U('coin')}<span class="big">18</span><span class="mid">/</span>${U('flag')}<span class="big">45</span></div>
+ <div class="res"><span>${U('sp')} 1</span><span>${U('boltpoints')} 1</span></div>
+ <div class="opps">
+  <span class="op"><i class="pc" style="background:${PC.p2}"></i>${U('coin')}22/${U('flag')}50</span>
+  <span class="op"><i class="pc" style="background:${PC.p3}"></i>${U('coin')}15/${U('flag')}60</span>
+  <span class="op"><i class="pc" style="background:${PC.p4}"></i>${U('coin')}30/${U('flag')}55</span></div></div>
+<div class="band"><span class="callout" style="left:2px;top:78px;position:absolute"><span class="n">2</span></span>
+ <div class="ends"><span class="op"><i class="pc" style="background:${PC.p2}"></i>${U('foe')}</span><span class="op"><i class="pc" style="background:${PC.p4}"></i>${U('foe')}</span></div>
+ <div class="track">${half('L',Lp,Lcap)}<span class="me">${U('self')}</span>${half('R',Rp,Rcap)}</div>
+ <div class="lanes" style="position:relative"><span class="callout" style="left:-6px;top:-6px"><span class="n">3</span></span>
+  ${laneCard({fc:PC.p2,foeArmy:army('water',2),foeCap:capt('hold',2)+capt('guerrilla',1),clash:'+1',clashCol:'var(--lead)',myArmy:army('fire',3),myCap:capt('fort',1)+capt('raid',2)})}
+  ${laneCard({fc:PC.p4,foeArmy:army('wind',3),foeCap:capt('plunder',1)+capt('ambush',2),clash:'−3',clashCol:'var(--lag)',myArmy:'<span class="slot">＋</span>',myCap:capt('fort',1)+capt('raid',2)})}
+ </div></div>
+<div class="keep" style="height:150px"><span class="n">4</span>${U('star3ok')}${U('wind')}${U('earth')}${U('water')}${U('fire')}</div>
+<div class="keep" style="height:170px"><span class="n">5</span>${U('lb')}${U('card')}${U('sp')}</div>
+<div class="keep" style="height:60px"><span class="n">6</span>${U('head')}${U('sp')}</div>
+<div class="act"><div class="hand">${['wind','water','water','fire','fire','fire'].map(e=>`<span class="hc" style="background:${EL[e]}">${U(e)}</span>`).join('')}</div><div class="go">${U('pipnew')}${U('arrow')}</div></div>`;
+</script>
+</body>
+</html>
