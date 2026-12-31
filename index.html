@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>元素爭霸・雙獵物暗盟版（10 格・隊長擴充版｜出兵選將・關係圖示版）</title>
+<title>元素爭霸・雙獵物暗盟版（9 格・雙模式戰略版）</title>
 <style>
 
 :root{
@@ -4579,7 +4579,6 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
 #ed-me-box.ed-rel-self .ed-did :is(svg,img){width:17px!important;height:17px!important}
 #ed-me-box .ed-rel-blade{width:17px!important;height:17px!important;color:var(--ed-rel-ink);fill:currentColor}
 #view-game #control #ed-me-box.ed-rel-open{width:138px!important;padding:0 3px!important}
-#ed-hand-row:has(.ed-rel-open) #ed-knife-legend{visibility:hidden;position:absolute;pointer-events:none}
 #ed-me-box.ed-rel-open .ed-rel-switch{flex:0 0 30px;min-height:30px;padding-right:10px}
 #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-chain{flex-direction:row;gap:4px}
 #ed-me-box.ed-rel-open .ed-rel-arrow{transform:rotate(225deg);right:3px;top:13px}
@@ -4597,6 +4596,157 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
 #ed-me-box .ed-rel-r0 b{color:var(--ed-rel-red)}
 #ed-me-box .ed-rel-r1 b{color:var(--ed-rel-orange)}
 #ed-me-box .ed-rel-r2 b{color:var(--ed-rel-green)}
+</style>
+<style id="ed-playtest-seven">
+/* Seat paint follows the existing seat variables, independent of turn order. */
+#view-game #battle-ring .edb-track .edb-foe,#view-game #battle-ring .edb-card .edb-who.tag,
+body.theme-pastel #app #view-game #ed-victory .ed-dual-opp>span>em,#view-game #turn-order .ord.sc .pl,
+#view-game #battle-ring .ed-dlab .ed-dkeep,#view-game #bottom-sheet .ed-lg-cell .pl{
+  background:var(--pc)!important;color:#231e30!important;text-shadow:none!important;
+  box-shadow:inset 0 0 0 1px #33273142!important;border-radius:4px;font-weight:900!important
+}
+#view-game #battle-ring .edb-track .edb-foe{border-color:#514437!important}
+#view-game #battle-ring .ed-dlab:has(.ed-dkeep){padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#view-game #battle-ring .ed-dlab .ed-dkeep{display:inline-flex;align-items:center;gap:2px;padding:1px 2px;height:15px;line-height:13px;font-size:9px;white-space:nowrap}
+#view-game #battle-ring .edb-lm.ed-castle{overflow:visible!important;touch-action:manipulation}
+#view-game #battle-ring .ed-castle:focus-visible{outline:2px solid #225dbb!important;outline-offset:4px}
+#view-game #battle-ring .ed-castle.ed-protected::after{
+ content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;
+ box-sizing:border-box;border:2px solid #1dcf94;border-radius:50%;background:transparent;
+ box-shadow:0 0 0 1px #075c55,0 0 5px 2px #4cf3bcaa,inset 0 0 2px #eafffa;
+ z-index:2;pointer-events:auto;cursor:pointer
+}
+#view-game #battle-ring .ed-castle:not(.ed-protected)>img.p-lm-img{filter:drop-shadow(0 1px 1px #50322140)!important}
+#view-game #battle-ring .ed-castle .ed-dkeep{pointer-events:none}
+#view-game .ed-short.ed-effect>span{display:flex;justify-content:center;align-items:center;gap:1px;height:12px;line-height:12px}
+#view-game .ed-short.ed-effect .ic{width:12px!important;height:12px!important;flex:none;margin:0!important}
+#view-game .ed-short.ed-effect .ed-push{width:17px!important}
+#view-game .ed-short.ed-effect .ed-combat-mark{display:inline-flex;align-items:center;height:12px;font-size:12px}
+#view-game .ed-short.ed-effect .ed-lk{display:inline-flex;align-items:center}
+#view-game .ed-short.ed-effect{pointer-events:none}
+#view-game .ed-el-badge.ed-any-color{background:#674592!important;color:white!important;border:1px solid #fff8db!important;border-radius:6px;padding:0!important;display:grid;place-items:center;font:900 10px/1 system-ui;letter-spacing:0}
+#view-game .ed-tcard .ed-el-badge.ed-any-color{width:22px!important}
+
+
+body.theme-pastel #app #view-game #ed-victory .ed-dual-opp>span{display:grid!important;grid-template-columns:19px minmax(0,1fr);grid-template-rows:15px 11px;align-content:center;column-gap:1px!important;row-gap:0!important;height:29px!important}
+#view-game #ed-victory .ed-dual-opp>span>em{grid-row:1/3;display:grid;place-items:center;height:18px}
+#ed-victory .ed-id-line,#ed-victory .ed-counts,#ed-victory .ed-guess{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;white-space:nowrap}
+#ed-victory .ed-counts{gap:6px;font:800 10px/11px system-ui}
+#ed-victory .ed-guess small{font:800 9px/1 system-ui;color:#794118}
+#view-game #ed-victory .ed-id-line .ed-did{width:14px!important;height:14px!important;border-width:1px}
+#view-game #ed-victory .ed-id-line .ed-possible{border-style:dashed}
+#view-game #ed-victory .ed-id-line .ed-mtag{font-size:9px!important;padding:0 1px!important;line-height:12px!important}
+#view-game #ed-victory .ed-dual-goal{padding:0 4px!important;gap:2px!important}
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-owner,
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-pair{box-sizing:border-box;border-radius:7px;padding:2px 5px;border:1px solid #568e9c75;background:#cfeaf4;min-width:66px}
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-pair{background:#ffe3af;border-color:#b7773780;gap:3px;padding:2px 3px;min-width:74px}
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-arrow{right:12px;color:#345468}
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-blade{color:#693619}
+#view-game #ed-me-box.ed-rel-self:not(.ed-rel-open) .ed-rel-switch .ed-rel-blade{width:13px!important;height:13px!important}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch :is(.ed-rel-owner,.ed-rel-pair){min-width:0;padding:0 3px;height:30px}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-arrow{right:2px}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-blade{width:16px!important;height:16px!important}
+#view-game #control #ed-me-box.ed-rel-open{width:144px!important}
+/* Response keeps both edges of the captain strip reachable. */
+#app #view-game #ed-sheet-viewport #bottom-sheet.ed-response:not(.mini){left:0!important;right:0!important;width:calc(100% - 104px)!important;max-width:338px!important;margin-inline:auto!important;box-sizing:border-box;max-height:68%!important;padding:9px!important}
+#bottom-sheet.ed-response #target-options .ed-lg-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#bottom-sheet.ed-response #target-options .pick{min-width:0!important;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#bottom-sheet.ed-response #target-options .pick b{font-size:12px}
+#bottom-sheet.ed-response #target-options .pick span{font-size:11px}
+#view-game:has(#bottom-sheet.ed-response.open) #player-tactics .tcard{outline:2px solid #f2c46a;outline-offset:-2px}
+#view-game:has(#bottom-sheet.ed-response.open) #player-tactics .tcard:last-child:not(:first-child) .tc-art{order:2;margin-left:auto}
+#app #view-game #info-pop.open{z-index:350!important}
+#view-game #ed-force-ref #ed-knife-legend{grid-column:1/-1;display:flex;flex-direction:row;justify-content:space-evenly!important;align-items:center;gap:3px;width:100%;height:17px!important;min-height:17px!important;max-height:17px!important;padding:0 2px!important;border:0!important;border-top:1px solid #ccb99c!important;background:transparent!important;box-shadow:none!important}
+#view-game #ed-force-ref #ed-knife-legend p{display:flex;gap:3px;font:800 10px/15px system-ui;color:#503923!important}
+#view-game #ed-force-ref #ed-knife-legend .ic{width:11px!important;height:11px!important}
+#view-game #ed-force-ref #ed-knife-legend .ed-steal-qe{display:inline-flex}
+#view-game #ed-force-ref #ed-knife-legend .ed-push{width:19px;height:10px}
+#view-game #ed-force-ref{row-gap:1px!important;background:#fff4d9!important}
+#view-game #ed-tribe-zone .ed-tz-row{grid-template-columns:38px repeat(5,minmax(0,1fr));gap:3px}
+#view-game .ed-tcard .ed-tcard-fx{display:block;position:absolute;inset:auto 0 0;z-index:5;margin:0;padding:2px 0;background:#fffaf1f5;color:#382d29;border-radius:3px;pointer-events:none}
+#view-game .ed-short{display:block;text-align:center;font:750 10px/12px system-ui,sans-serif;white-space:nowrap;letter-spacing:0}
+#view-game .ed-short>span{display:block}
+#view-game .ed-tcard .ed-tcard-ty{position:absolute;left:0;bottom:29px;margin:0;font-size:10px;padding:0 2px;line-height:13px}
+#view-game .ed-tcard .ed-tcard-n{font-size:11px;right:1px;padding:0 2px}
+#view-game .ed-tcard .ed-el-badge{width:20px;height:20px;left:1px;top:1px}
+#view-game .ed-tcard .ed-el-badge .ic{width:15px!important;height:15px!important}
+#view-game .ed-tcard .ed-tab{width:16px;height:16px;top:21px;right:1px}
+#view-game #ed-tribe-zone .ed-tz-tip{font:700 11px/14px system-ui;color:#483426;min-height:14px}
+#view-game #control #player-hand .ed-hand-card .ed-htag{bottom:1px;left:1px;right:1px;display:flex;flex-wrap:wrap;align-content:center;gap:0 2px;line-height:12px;border-radius:4px;padding:1px 0;pointer-events:none;color:#443027}
+#view-game #control #player-hand .ed-htag b{padding:0 1px}
+#view-game #player-hand .ed-htag .ed-short{width:100%;flex:none;background:#fffaf1ed;border-radius:2px}
+#view-game #ed-tribe-zone .ed-tcard.ed-t-nomad .ed-tcard-fx{display:block!important}
+body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!important}
+@media(max-height:800px){
+ #view-game #ed-tribe-zone{padding:2px 4px;gap:2px}
+ #view-game #ed-tribe-zone .ed-tz-row>*{min-height:78px!important;height:78px!important}
+ #view-game #ed-tribe-zone>header{min-height:17px;height:17px}
+ #view-game #ed-tribe-zone .ed-tcard .ed-tab{top:20px}
+}
+#view-game #ed-away-lines .edb-half>.edb-lm:first-child .ed-dkeep{position:relative;left:14px}
+#view-game #ed-force-ref #ed-knife-legend .ed-steal-qe{height:14px;line-height:14px}
+#view-game #ed-force-ref #ed-knife-legend .ed-steal-qe>*{height:14px;line-height:14px}
+#view-game .pl-tag.c-top{--pc:#eef2f8}
+#view-game .pl-tag.c-left{--pc:#b98bff}
+#view-game .pl-tag.c-right{--pc:#ff7eb6}
+#view-game .pl-tag.c-bottom{--pc:#ffd866}
+#view-game #bottom-sheet .pl-tag,#view-game #battle-ring .pl-tag{background:var(--pc)!important;color:#231e30!important;text-shadow:none!important}
+#app #view-game #bottom-sheet.ed-response .sheet-pane.pane-target{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+#app #view-game #bottom-sheet.ed-response .sheet-foot{flex:none}
+#app #view-game #bottom-sheet.ed-response #sheet-confirm{min-height:34px;min-width:63px}
+#view-game #ed-me-box.ed-rel-self .ed-rel-switch .ed-rel-pair{min-width:76px}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-pair{min-width:0}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-owner{gap:0}
+#view-game #ed-me-box.ed-rel-open .ed-rel-switch .ed-rel-chain{gap:3px}
+#view-game #control #player-hand .ed-hand-card .ed-htag{flex-direction:row;justify-content:center}
+#view-game #ed-away-lines .ed-away-seat{background:var(--pc);color:#231e30;border-radius:3px;padding:0 1px;text-shadow:none}
+#view-game #ed-victory .ed-id-line .ed-mtag{letter-spacing:-.4px;border:0!important;margin:0!important}
+#view-game #ed-victory .ed-id-line{gap:1px}
+</style>
+<style id="ed-two-modes">
+#capx-home{width:min(92%,330px);max-width:330px;box-sizing:border-box;padding:10px 12px}
+#capx-home .ed-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:3px;background:#6a49311c;border-radius:12px}
+#capx-home .ed-mode-tabs label{position:relative;display:block}
+#capx-home .ed-mode-tabs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#capx-home .ed-mode-tabs span{display:block;padding:10px 0;font:bold 14px/20px system-ui;border-radius:9px;text-align:center}
+#capx-home .ed-mode-tabs input:checked+span{background:#70482b;color:#fff9e9;box-shadow:0 2px 4px #59311430}
+#capx-home .ed-mode-tabs input:focus-visible+span{outline:2px solid #257696}
+#capx-home #ed-mode-note{min-height:36px;margin:8px 0;font:600 12px/18px system-ui;text-align:left}
+#capx-home .ed-cap-setting{display:flex;align-items:center;justify-content:space-between;font:700 13px/1.4 system-ui;border-top:1px solid #b29a714f;padding-top:6px}
+#capx-home .ed-cap-switch{gap:7px;min-height:38px}
+#capx-home #ed-expand{appearance:none;cursor:pointer;background:#856e56;display:block;width:42px;height:24px;border-radius:16px;border:0;padding:3px}
+#capx-home #ed-expand:checked{background:#147461}
+#capx-home #ed-expand:before{content:'';display:block;background:white;width:18px;height:18px;border-radius:50%}
+#capx-home #ed-expand:checked:before{margin-left:18px}
+#capx-home #capx-count{min-width:38px;text-align:right}
+#view-game .ed-team-mark{display:inline-grid;place-items:center;border-radius:5px;color:#fff;background:#24638b;font:900 11px/15px system-ui;min-width:16px}
+#view-game .ed-team-mark.ed-team-B{background:#99401c}
+#app #view-game #control #ed-me-box.ed-team-self{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important;place-items:stretch;padding:3px!important;width:86px;flex:none}
+#ed-me-box .ed-team-own{cursor:pointer;display:grid;place-items:center;gap:3px;width:100%;height:100%;border:0;border-radius:7px;background:#fff5df;color:#503d30;font:700 11px system-ui}
+#ed-me-box .ed-team-own .ed-team-mark{font-size:22px;line-height:32px;width:40px}
+#ed-victory .ed-team-rel{font:800 10px/14px system-ui}
+</style>
+
+<style id="ed-nine-style">
+#app #view-game #battle-ring .edb-track.edb-dual{align-items:flex-start;gap:5px;padding:0 3px}
+#app #view-game #battle-ring .edb-track.edb-dual .edb-half{align-items:center!important;align-self:flex-start;padding:0 4px!important;gap:3px}
+#app #view-game #battle-ring .ed-nine-health{display:flex;flex:1;align-items:center;gap:2px;min-width:0}
+#app #view-game #battle-ring .ed-nine-health .edb-c{flex:1;min-width:0;width:auto!important;background:var(--pc,#7bb892)!important;border:1px solid #4c403549!important;height:16px!important;border-radius:3px!important;box-shadow:inset 0 2px #ffffff5c!important}
+#app #view-game #battle-ring .ed-nine-health .edb-c.ed-spent{background:#957e6755!important;box-shadow:inset 0 2px #59493538!important}
+#app #view-game #battle-ring .edb-half .edb-c.z{flex:0 0 3px;background:#695444!important;box-shadow:none!important;height:21px!important}
+#app #view-game #battle-ring .edb-c.mk{outline:1px solid #fff!important;outline-offset:0!important}
+#app #view-game #battle-ring .ed-hp-num{font:900 13px/18px system-ui;min-width:11px;text-align:center;color:#473429;text-shadow:0 1px white}
+#app #view-game #battle-ring .ed-nine-face{display:grid;place-items:center;position:relative;flex:none;width:30px;height:30px;background:var(--pc);border-radius:50%;border:1px solid #594739;padding:0;z-index:3}
+#app #view-game #battle-ring .ed-nine-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#app #view-game #battle-ring [data-ed-shield],#app #view-game #turn-order [data-ed-shield] .top-av{outline:none!important;filter:none!important;box-shadow:none!important;pointer-events:auto!important;cursor:pointer}
+#app #view-game #battle-ring [data-shield-on="1"],#app #view-game #turn-order [data-shield-on="1"] .top-av{box-shadow:0 0 0 1px #126958,0 0 0 3px #8dffd2,0 0 7px 3px #08ca92!important;border-radius:50%}
+#app #view-game #battle-ring [data-ed-shield]:focus-visible,#app #view-game #turn-order [data-ed-shield]:focus-visible{outline:2px dashed #513428!important;outline-offset:4px}
+#app #view-game #battle-ring .ed-opening-sp{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:16px;font-size:10px;font-weight:900;gap:1px;background:#fff0b6;color:#705015;border:1px solid #a67725;border-radius:12px;padding:0 3px;box-shadow:0 1px #c8a767}
+#app #view-game .ed-opening-sp svg,#app #view-game .ed-blind-sp svg{width:12px!important;height:12px!important;vertical-align:middle}
+#app #view-game .ed-blind-sp{font-size:10px;font-weight:900;color:#815117;background:#fff2c5;border-radius:9px;padding:1px 4px;white-space:nowrap}
+#app #view-game #ed-victory.ed-can-pass .ed-dual-goal{display:none!important}
+#app #view-game #ed-pass-nine{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;height:34px;min-width:64px;background:#285e51;color:#fff;border:1px solid #143d35;border-radius:9px;box-shadow:0 2px 0 #183e36;font:bold 12px/15px system-ui;padding:0 4px;cursor:pointer}
+#app #view-game #ed-pass-nine small{color:#ffe496;font-size:10px;line-height:13px}
 </style>
 </head>
 <body class="ed-v10">
@@ -4760,10 +4910,28 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
     <h1 class="home-title">元素爭霸</h1>
     <div class="home-rule" aria-hidden="true"><span></span><i>❖</i><span></span></div>
     <p class="home-sub">四人奇幻帝國戰棋</p>
-    <p class="home-ver">雙獵物・暗盟版【10 格・隊長擴充版】</p>
+    <p class="home-ver">9 格戰線 · 雙模式</p>
   </div>
 
-  <div id="capx-home" role="group" aria-label="隊長擴充"><div class="capx-h"><b>隊長擴充</b><span>開局勾選才加入隊長池</span></div><p class="capx-base">基礎 8 位：暗影刺客、魔導師、十字軍（改版）、戰略家、牧師、神射手、長征騎士、召喚師（竊盜者移出）。</p><div class="capx-grid"><label><input type="checkbox" id="capx-on-enchant" data-capx="enchant" onchange="capxCount()">附魔師</label><label><input type="checkbox" id="capx-on-bard" data-capx="bard" onchange="capxCount()">吟遊詩人</label><label><input type="checkbox" id="capx-on-siege" data-capx="siege" onchange="capxCount()">攻城器建師</label><label><input type="checkbox" id="capx-on-overlord" data-capx="overlord" onchange="capxCount()">霸王</label><label><input type="checkbox" id="capx-on-refine" data-capx="refine" onchange="capxCount()">精煉專家</label><label><input type="checkbox" id="capx-on-royal" data-capx="royal" onchange="capxCount()">皇家衛騎</label><label><input type="checkbox" id="capx-on-forge" data-capx="forge" onchange="capxCount()">鍛造專家</label><label><input type="checkbox" id="capx-on-necro" data-capx="necro" onchange="capxCount()">死靈法師</label><label><input type="checkbox" id="capx-on-tavern" data-capx="tavern" onchange="capxCount()">酒館老闆</label></div><div class="capx-btns"><button type="button" onclick="capxAll(true)">全選</button><button type="button" onclick="capxAll(false)">全不選</button></div><div class="capx-count" id="capx-count">目前隊長池：8 位</div></div><script>function capxAll(v){document.querySelectorAll("#capx-home input[data-capx]").forEach(function(c){c.checked=v});capxCount()}function capxCount(){var n=document.querySelectorAll("#capx-home input[data-capx]:checked").length;var e=document.getElementById("capx-count");if(e)e.textContent="目前隊長池："+(8+n)+" 位"+(n?"（基礎 8＋擴充 "+n+"）":"")}function capxOn(){return Array.prototype.map.call(document.querySelectorAll("#capx-home input[data-capx]:checked"),function(c){return c.dataset.capx})}</script><p class="ed-clean-opt ed-tribe-home" hidden>獨立合版入口：主塔 10 格＋一次性保護膜（跨左右戰線共享）＋核准跨線四步驟流程＋竊盜者不扣敵點改版（Ⅰ 出戰線對手 ≥1 點己 +1；Ⅱ 相鄰任一對手 ≥1 點己 +1；Ⅲ 保留 Ⅱ 並私查出戰線對方身分）。</p>
+  <div id="capx-home">
+    <div class="ed-mode-tabs" role="group" aria-label="遊戲模式">
+      <label><input type="radio" name="ed-mode" value="hidden" checked><span>隱藏身分模式</span></label>
+      <label><input type="radio" name="ed-mode" value="team" id="ed-team"><span>合作模式</span></label>
+    </div>
+    <p id="ed-mode-note" aria-live="polite">四種元素各一人。任一獵物落敗即獲勝。初級卡出兵公開牌色，自行推理身分。</p>
+    <div class="ed-cap-setting"><b>隊長擴充</b>
+      <label class="ed-cap-switch"><span>不擴充</span><input id="ed-expand" type="checkbox" role="switch" aria-label="隊長擴充"><span>擴充</span></label>
+      <output id="capx-count" for="ed-expand">8 位</output>
+    </div>
+  </div>
+  <script>
+  function capxOn(){return document.getElementById('ed-expand').checked?Rules.CAPX_EXT.slice():[]}
+  document.getElementById('capx-home').addEventListener('change',function(){
+    document.getElementById('capx-count').textContent=(8+capxOn().length)+' 位';
+    document.getElementById('ed-mode-note').textContent=document.getElementById('ed-team').checked?
+      'A、B 各兩人，開局只知道自己的隊伍。打出兩張初級卡出兵後，全桌得知你的隊伍。':'四種元素各一人。任一獵物落敗即獲勝。初級卡出兵公開牌色，自行推理身分。';
+  });
+  </script>
   <button class="btn" id="btn-start" data-view="view-game">開始遊戲</button>
 
 
@@ -4845,7 +5013,7 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
       <span class="phase" data-phase="war" data-hint="開戰：軍隊跑分">開戰</span>
       <span class="phase" data-phase="trade" data-hint="獲得：每回合獲得 3 張（公開區或牌庫盲抽）">獲得</span>
       <span class="phase" data-phase="bid" hidden data-hint="研發於貿易階段結算">研發</span>
-      <span class="phase" data-phase="action" data-hint="出戰：3 張同色出兵，或棄單張用族人效果">出戰</span>
+      <span class="phase" data-phase="action" data-hint="出戰：3 張同色出兵，或棄單張用族人效果。整個階段不出兵 +1 戰略點">出戰</span>
       <button class="btn ghost" data-act="skip"><svg class="ic"><use href="#i-skip"/></svg>結束階段</button>
     </div>
     <div id="act-row">
@@ -5543,7 +5711,7 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
   var SEATS=['bottom','left','top','right'];
 
   var LANES={tl:['left','top'],tr:['top','right'],bl:['left','bottom'],br:['bottom','right']};
-  var RULES_TEXT=['雙獵物・暗盟版【10 格・一次性保護膜版】：開局每人暗抽 1 張元素身分（風、地、水、火各一），只有自己看得到。火的獵物是風和地；風的獵物是地和水；地的獵物是水和火；水的獵物是火和風。','開局初級卡：每人開局除了原本順位手牌（0／1／2／3 張）外，額外獲得 2 張「初級卡」，分別為自己兩個獵物的元素色。初級卡不是遊民、無族人能力，只能當普通同色牌出兵；出兵或跨線介入打出初級卡時，會清楚公開該初級卡與實際顏色，供全桌推斷身分。未使用的初級卡不可被偷、棄牌時暗置移除不公開顏色，亦不洗回牌庫。','一次性主塔保護膜與危塔：中線到主塔 10 格。每座主塔整局只有一次保護膜（跨左右兩條戰線共享，全桌公開可見）：第一次被推到第 10 格時立刻消耗保護膜並進入「危塔」（無額外救援按鈕），給其他三人各一正常回合，到原推塔者下回合開始結算：仍達 10 格即倒塔（兩位獵人共贏）；推回 9 格或以下則救援成功、解除危塔（若原結算前再被推回 10 格則救援失敗）。保護膜一旦消耗不再恢復，任何後續再達 10 格（不限同一攻擊者或同一路線）直接倒塔結算。','戰線與偵查：你和左右兩位各有一條戰線，和對家沒有戰線。每條戰線首次推過第 3 格（高地）+2 戰略點（僅首次），並私下揭露你「另一條直連戰線」對手的身分（往右推過 3 格看左手邊玩家、往左推過 3 格看右手邊玩家；不是正在進攻的對手，也不是對家）。','主動跨線出兵／戰線介入權（四步驟流程）：手上至少有 1 組可出兵的 3 牌即可點「跨線介入」先選線並詢問該線任一端允許（允許前不選牌、不公開牌色）。拒絕零消耗；獲准後進入選兵並預覽各兵種兩側合法與受阻原因；單側受阻時彈出警示明示實際攻打誰，可返回重選或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不得再問同一人同線）；確認後才不可逆出兵，保留真實背叛可能並照常由原出兵者發動自己的隊長技能（單線／雙線範圍一律以軍隊實際落地側玩家為基準，資源與私密情報仍歸原出兵者；貴族反應則除原出兵者外其餘三位含被救援者皆可響應，不限顏色）。','桌面呼求與談判（純對話，無門檻、零耗牌、不立即調兵）：出戰階段可自主點「喊話」向 AI 求援、邀攻、聲稱身分（可真可假，畫面虛線框＋? 標示「未驗證」）與建議元素；AI 不主動彈窗打擾真人。','每回合：開戰 → 獲得 3 張 → 招募隊長（有戰略點可學／升時自動打開）→ 出戰。「抽」＝從牌庫盲抽；「獲得」＝從公開 5 張拿，或從牌庫盲抽，每張各自選。公開區被拿走的空位，下一位玩家回合開始才補齊；牌庫抽完，洗棄牌堆成新牌庫。','出戰：3 張同色出兵（遊民可補任意色），或棄單張主動族人用效果；每回合可把牌用光，不限次數。反應族人在條件達成時（任何人的回合）棄掉使用。用過的牌進棄牌堆。手牌上限 6。','族人（同族人四色效果相同，顏色只用於出兵；領主另外要看顏色）：祭祀（反應）你的戰線上，對面的武力片要翻面（正面翻到背面）時，讓它不翻面並移除該片，這次翻面的效果都不發生；將軍（反應）你的軍隊進攻推過第 3 格（高地）時，再推 2 格（不限顏色）；衛士（主動）你的兩條線各放 1 片盾；樂手（主動）任一支軍隊最上面那片：正面翻到背面，或背面翻回正面（翻回不算翻面）；巡守（反應）你的武力片翻面時，給予 1 把閃電穿盾刀（立刻出手，地軍與盾都擋不住）。「翻面」一律指正面翻到背面，背面翻回正面不觸發任何翻面效果；貴族（反應）其他玩家在自己的回合出兵或跨線介入時，棄除那支新軍 1 片武力片（不限顏色）；巧匠（主動）選你一支最上面是正面的軍隊，馬上執行那片正面的效果，然後移除那一片（不算翻面），並在那條線獲得 1 盾；領主（主動，四色各 1 張）移除自己一整支和它同屬性的軍隊，那支軍隊剩幾片就獲得幾點戰略點；遊民：可當任意顏色，沒有效果。','戰略點：出兵（含跨線介入）時對面那條線沒有軍隊 +1；每條線首次推過第 3 格（高地）+2（只給一次）。學隊長 2 點、升級 1 點、替換 1 點。竊盜者不扣敵方戰略點（Ⅰ 出戰線對手 ≥1 點己 +1；Ⅱ 軍隊落地側兩線任一對手 ≥1 點己 +1；Ⅲ 同 Ⅱ 並私查出戰線對方身分，不加 +2 點、不公開給他席）；召喚師Ⅰ抽 1 張、Ⅱ獲得 1 張、Ⅲ隨機拿對面 1 張手牌或獲得 1 張。','每隊三片，每次開戰用最上面那片。火：正面翻面，受傷時正面立即翻面；背面 2 把刀。風：每片固定 1 把穿盾刀（不觸發對方的盾），用完移除。地：正面當盾，比其他盾先擋 1 刀後翻面，背面閃電刀立刻攻擊後移除；自己回合不出手。水：正面偷刀（複製對面這條線一支露出刀面的軍隊：火 2 把刀、風穿盾刀；沒有就自己出 1 刀）並觸發下一片，背面 1 刀。盾標記每片擋 1 刀後移除。同一下打出的多把刀一起結算：地軍最多擋 1 刀（翻 1 片），其餘每刀各被 1 片盾擋，擋不完的打進去；地軍的閃電刀反擊等這一下結算完才出手。'];
+  var RULES_TEXT=['雙獵物・暗盟版【9 格・一次性保護膜版】：開局每人暗抽 1 張元素身分（風、地、水、火各一），只有自己看得到。火的獵物是風和地；風的獵物是地和水；地的獵物是水和火；水的獵物是火和風。','開局初級卡：每人開局除了原本順位手牌（0／1／2／3 張）外，額外獲得 2 張「初級卡」，分別為自己兩個獵物的元素色。初級卡不是遊民、無族人能力，只能當普通同色牌出兵；出兵或跨線介入打出初級卡時，會清楚公開該初級卡與實際顏色，供全桌推斷身分。未使用的初級卡不可被偷、棄牌時暗置移除不公開顏色，亦不洗回牌庫。','保護膜：每人左右兩線共用一次。任一線首次血量歸零，光環熄滅並進入危機。原進攻者下回合開始時，該線仍為零即落敗（兩位獵人共贏），否則解除危機。回推不恢復膜，危機期間另一線歸零或解除後再歸零都立即落敗。點頭像查看狀態。','左右戰線各有 9 格血量，與對家沒有直連戰線。每推進 1 格先收復己方失地，再扣對方血量。推線不揭露身分。','主動跨線出兵／戰線介入權（四步驟流程）：手上至少有 1 組可出兵的 3 牌即可點「跨線介入」先選線並詢問該線任一端允許（允許前不選牌、不公開牌色）。拒絕零消耗；獲准後進入選兵並預覽各兵種兩側合法與受阻原因；單側受阻時彈出警示明示實際攻打誰，可返回重選或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不得再問同一人同線）；確認後才不可逆出兵，保留真實背叛可能並照常由原出兵者發動自己的隊長技能（單線／雙線範圍一律以軍隊實際落地側玩家為基準，資源與私密情報仍歸原出兵者；貴族反應則除原出兵者外其餘三位含被救援者皆可響應，不限顏色）。','桌面呼求與談判（純對話，無門檻、零耗牌、不立即調兵）：出戰階段可自主點「喊話」向 AI 求援、邀攻、聲稱身分（可真可假，畫面虛線框＋? 標示「未驗證」）與建議元素；AI 不主動彈窗打擾真人。','每回合：開戰 → 獲得 3 張 → 招募隊長（有戰略點可學／升時自動打開）→ 出戰。「抽」＝從牌庫盲抽；「獲得」＝從公開 5 張拿，或從牌庫盲抽，每張各自選。公開區被拿走的空位，下一位玩家回合開始才補齊；牌庫抽完，洗棄牌堆成新牌庫。','出戰：3 張同色出兵（遊民可補任意色），或棄單張主動族人用效果；每回合可把牌用光，不限次數。反應族人在條件達成時（任何人的回合）棄掉使用。用過的牌進棄牌堆。手牌上限 6。','族人（同族人四色效果相同，顏色只用於出兵；領主另外要看顏色）：祭祀（反應）你的戰線上，對面的武力片要翻面（正面翻到背面）時，讓它不翻面並移除該片，這次翻面的效果都不發生；將軍（反應）自己出兵結算後，對該對手實際造成 0 或 1 傷害，可棄將軍對其追加 2 傷害，不連鎖；衛士（主動）你的兩條線各放 1 片盾；樂手（主動）任一支軍隊最上面那片：正面翻到背面，或背面翻回正面（翻回不算翻面）；巡守（反應）你的武力片翻面時，給予 1 把閃電穿盾刀（立刻出手，地軍與盾都擋不住）。「翻面」一律指正面翻到背面，背面翻回正面不觸發任何翻面效果；貴族（反應）其他玩家在自己的回合出兵或跨線介入時，棄除那支新軍 1 片武力片（不限顏色）；巧匠（主動）選你一支最上面是正面的軍隊，馬上執行那片正面的效果，然後移除那一片（不算翻面），並在那條線獲得 1 盾；領主（主動，四色各 1 張）移除自己一整支和它同屬性的軍隊，那支軍隊剩幾片就獲得幾點戰略點；遊民：可當任意顏色，沒有效果。','戰略點：左右線各有 1 枚戰略片，本人首次在該線出兵領取，跨線不領。整個出戰階段未出兵，結束時 +1。抽牌階段 3 張全從牌庫盲抽，抽完 +1，每回合一次。技能另外計算。學隊長 2 點、升級 1 點、替換 1 點。竊盜者不扣敵方戰略點（Ⅰ 出戰線對手 ≥1 點己 +1；Ⅱ 軍隊落地側兩線任一對手 ≥1 點己 +1；Ⅲ 同 Ⅱ 並私查出戰線對方身分，不加 +2 點、不公開給他席）；召喚師Ⅰ抽 1 張、Ⅱ獲得 1 張、Ⅲ隨機拿對面 1 張手牌或獲得 1 張。','每隊三片，每次開戰用最上面那片。火：正面翻面，受傷時正面立即翻面；背面 2 把刀。風：每片固定 1 把穿盾刀（不觸發對方的盾），用完移除。地：正面當盾，比其他盾先擋 1 刀後翻面，背面閃電刀立刻攻擊後移除；自己回合不出手。水：正面偷刀（複製對面這條線一支露出刀面的軍隊：火 2 把刀、風穿盾刀；沒有就自己出 1 刀）並觸發下一片，背面 1 刀。盾標記每片擋 1 刀後移除。同一下打出的多把刀一起結算：地軍最多擋 1 刀（翻 1 片），其餘每刀各被 1 片盾擋，擋不完的打進去；地軍的閃電刀反擊等這一下結算完才出手。'];
 
 
   function pl(p,me){return '<b class="pl c-'+p.seat+(me?' me':'')+'">'+p.order+'<span class="p">P</span></b>'}
@@ -5654,8 +5822,8 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
   function renderTop(s){
     $('#round-num').textContent=s.round;
     if(s.dual){var ordD=s.players.slice().sort(function(a,b){return a.order-b.order});
-      $('#turn-order').innerHTML='<span class="lbl" title="每座主塔還差幾格會倒">塔剩</span>'+ordD.map(function(p){var d=s.dual[p.seat];
-        return '<span class="ord sc c-'+p.seat+(p.seat===s.turn?' now':'')+(d.left<=3?' close':'')+(d.peril?' peril':'')+'" title="'+p.order+'P 的主塔還剩 '+d.left+' 格｜'+d.shieldTip+(d.perilTip?'｜'+d.perilTip:'')+'">'+'<span class="top-av"><img src="art/lord_'+p.seat+'.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></span>'+pl(p,p.seat===s.me)+'<b class="v ed-tv">'+(d.peril?'危':d.left)+(d.shield?'<i class="ed-sh-dot" title="保護膜仍在">★</i>':'')+'</b></span>'}).join('<span class="sep">›</span>');
+      $('#turn-order').innerHTML='<span class="lbl" title="兩條戰線中較低的剩餘血量">血量</span>'+ordD.map(function(p){var d=s.dual[p.seat];
+        return '<span role="button" tabindex="0" data-ed-shield="'+p.seat+'" data-shield-on="'+Number(d.shield)+'" aria-label="'+p.order+'P 血量 '+d.left+'，'+d.shieldTip+'" class="ord sc c-'+p.seat+(p.seat===s.turn?' now':'')+(d.left<=3?' close':'')+(d.peril?' peril':'')+'" title="'+p.order+'P 的最低血量 '+d.left+' 格｜'+d.shieldTip+(d.perilTip?'｜'+d.perilTip:'')+'">'+'<span class="top-av"><img src="art/lord_'+p.seat+'.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></span>'+pl(p,p.seat===s.me)+'<b class="v ed-tv">'+(d.peril?'危':d.left)+'</b></span>'}).join('<span class="sep">›</span>');
       $('#rank-strip').style.display='none';return}
     if(s.tribe){var ordT=s.players.slice().sort(function(a,b){return a.order-b.order});
       $('#turn-order').innerHTML='<span class="lbl" title="隊伍持有星數，先到 '+s.tribe.win+'★ 獲勝">隊伍'+ic('i-star','ic-g')+'</span>'+ordT.map(function(p){var tm=s.tribe.stars[SEATS.indexOf(p.seat)%2];
@@ -5674,7 +5842,7 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
   function seatHead(s,p){
     if(s.dual){var dd=s.dual[p.seat];
       return '<div class="seat-hd"><span class="lord-av" title="'+(LORDS[p.seat]||p.order+'P')+'"><img src="art/lord_'+p.seat+'.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></span>'+
-        '<span class="ptag">'+p.order+'P'+(p.seat===s.me?' 你':'')+'</span><span class="ed-tribe-star" title="'+(dd.perilTip||dd.shieldTip)+'">'+(dd.peril?'<b class="ed-peril-badge">危塔</b>':'塔剩 '+dd.left)+(dd.shield?'<i class="ed-sh-dot">★</i>':'')+'</span>'+
+        '<span class="ptag">'+p.order+'P'+(p.seat===s.me?' 你':'')+'</span><span class="ed-tribe-star" title="'+(dd.perilTip||dd.shieldTip)+'">'+(dd.peril?'<b class="ed-peril-badge">危機</b>':'血量 '+dd.left)+'</span>'+
         stat('cards','i-cards',p.hand,'手牌張數')+stat('sp','i-skill',p.sp,'戰略點')+'</div>'}
     if(s.tribe){var tm=s.tribe.stars[(SEATS.indexOf(p.seat))%2];
       return '<div class="seat-hd"><span class="lord-av" title="'+(LORDS[p.seat]||p.order+'P')+'"><img src="art/lord_'+p.seat+'.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></span>'+
@@ -5819,43 +5987,25 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
     var away=lane==='tl'||lane==='tr';
     if(away?ends[0]==='top':ends[1]===s.me){ends.reverse();ids.reverse();pos=-pos}
     var foe=bySeat(s,ends[1]), side=(lane==='bl'||lane==='tl')?'U':'D';
-    var cap=function(n){return !!first[ids[0]+':capture:'+n]};
-    var S=row.ed.steps||[4,8,15],HOLD=row.ed.hold||[10,10,15],HT=row.ed.holdTurn||[1,1,2],LI={},LMK={},NEED={},REC={};S.forEach(function(x,k){LI[x]=k;LMK[x]=(row.ed.dual?['hill','keep']:['hill','tower','keep'])[k];NEED[x]=[5,5,10][k];REC[x]=[3,3,5][k]});
-    var U=row.ed.dual?S[1]:15,a=Math.abs(pos), w=row.ed.dual?[-U,U]:a<S[0]?[-S[0],S[0]]:a<S[1]?(pos>0?[S[0],S[1]]:[-S[1],-S[0]]):(pos>0?[S[1],S[2]]:[-S[2],-S[1]]);
-    var col=pos>0?'b':pos<0?'o':'';
-    var painted=function(u){return pos>0?(u>0&&u<=pos):pos<0?(u<0&&u>=pos):false};
-    var nextT=S.filter(function(x){return x>Math.max(pos,0)&&!cap(x)})[0], nextL=S.filter(function(x){return pos>-x})[0];
-    var gift='<span class="edb-lab gift">'+ic('i-edp-gift')+'</span>';
-    var out=[],cells=[],flush=function(){if(cells.length){out.push('<span class="edb-cells">'+cells.join('')+(row.ed.dual&&u!==S[0]?'':'<span class="edb-knife-hint" aria-label="1 刀＝推 1 格">'+edMark('knife')+'<b>1</b>'+ic('i-ed-push','ed-push')+'</span>')+'</span>');cells=[]}};
-    for(var u=-U;u<=U;u++){
-      var n=Math.abs(u);
-      if(u&&LMK[n]){flush();var cls='',ok='',lab;
-        if(row.ed.dual){var hd=u>0?pos>=n:pos<=u,own=u>0?0:1,seen=!!first[ids[own]+':sp:'+n],vict=u>0?ends[1]:ends[0],peekSeat=(!away&&u>0)?(vict==='right'?'left':vict==='left'?'right':vict):vict,kn=s.dual[peekSeat].id;
-          cls=hd?(u>0?' cap ed-held':' lost'):'';ok=hd?'<span class="edb-ok">'+(u>0?'✓':'!')+'</span>':'';
-          lab='<span class="edb-lab ed-tlab ed-dlab'+(hd?(u>0?' got':' pen'):' next')+'">'+(n===U?'<span class="ed-dkeep">主塔</span>':
-            u>0&&!away?(seen?'<span class="ed-dseen">'+s.dual.badge(kn)+'</span>':'<span>'+ic('i-edp-eye','eye')+'</span><span>'+ic('i-edp-sp')+'+'+window.Rules.DUAL_SP+'</span>'):
-            '<span class="ed-dseen'+(seen?' on':'')+'">'+ic('i-edp-eye','eye')+(seen?'✓':'')+'</span>')+'</span>'}
-        else if(row.ed.tribe){var TS=[1,2,4][LI[n]],held2=u>0?pos>=n:pos<=u,spOn2=u>0&&!first[ids[0]+':sp:'+n];
-          var foeClaimed=u<0&&!!first[ids[1]+':sp:'+n];
-          var foeSP=u<0?'<i class="ed-foe-sp" aria-hidden="true">'+ic('i-edp-sp')+(foeClaimed?'<b class="ed-foe-sp-tick">✓</b>':'')+'</i>':'';
-          cls=held2?(u>0?' cap ed-held':' lost'):'';ok=held2?'<span class="edb-ok">'+(u>0?'✓':'!')+'</span>':'';
-          lab='<span class="edb-lab ed-tlab'+(held2?(u>0?' got':' pen'):' next')+'"><span class="ed-ts">'+ic('i-star')+TS+'</span>'+(spOn2?'<span>'+ic('i-edp-sp')+'+1</span>':'')+foeSP+'</span>'}
-        else if(u>0&&row.ed.push){var held=pos>=n,spOn=!first[ids[0]+':sp:'+n];cls=held?' cap ed-held':'';ok=held?'<span class="edb-ok">✓</span>':'';
-          lab='<span class="edb-lab ed-pp'+(held?' got':' next')+'">'+(spOn?'<span class="ed-pp-sp">'+ic('i-edp-sp')+'1</span>':'')+(HOLD[LI[n]]?'<span class="ed-pp-hold">'+ic('i-edp-flag')+'−'+HOLD[LI[n]]+'</span>':'')+'<span>'+ic('i-edp-start')+ic('i-edp-flag')+'−'+HT[LI[n]]+'</span></span>'}
-        else if(u>0){var got=cap(n);cls=got?' cap':'';ok=got?'<span class="edb-ok">✓</span>':'';
-          lab=!got&&n!==nextT?gift:'<span class="edb-lab'+(got?' got':' next')+'"><span>'+ic('i-edp-flag')+'−'+NEED[n]+'</span><span>'+ic('i-edp-sp')+'+1</span></span>'}
-        else{var lost=pos<=u;cls=lost?' lost':'';ok=lost?'<span class="edb-ok">!</span>':'';
-          lab=!lost&&n!==nextL?gift:'<span class="edb-lab'+(lost?' pen':' warn')+'"><span>'+(n===15?ic('i-edp-start')+ic('i-edp-flag')+'<b class="ed-bad">+2</b>':ic('i-edp-lb')+'<b class="ed-bad">+1</b>')+'</span>'+(row.ed.push?'':'<span class="rec">'+(lost?ic('i-edp-flag')+'−'+REC[n]:'<b class="ed-q" aria-label="點擊看收復獎勵">?</b>')+'</span>')+'</span>'}
-        var mini=!row.ed.dual&&!(u===w[0]||u===w[1]);
-        var detail=row.ed.dual?(u>0?(away?bySeat(s,ends[1]).order+'P 的':'敵方'):(away?bySeat(s,ends[0]).order+'P 的':'我方'))+(n===U?'主塔｜'+U+' 格｜推到這裡主塔就倒，立即結算':'高地｜3 格｜第一次推過：私下看另一側鄰居的身分、+'+window.Rules.DUAL_SP+' 戰略點（'+(first[ids[u>0?0:1]+':sp:'+n]?'已用過':'還沒用過')+'）'):row.ed.tribe?(u>0?'敵方':'我方')+['高地','防禦塔','主堡'][LI[n]]+'｜'+n+' 格｜持有值 '+[1,2,4][LI[n]]+'★（目前推過＝持有，被推回就失去）｜每條線首次推過 +1 戰略點':row.ed.push?(u>0?'敵方':'我方')+['高地','防禦塔','主塔'][LI[n]]+'｜推過＝持有：勝利需求 −'+HOLD[LI[n]]+'（被推回吐回）｜回合開始持有中再 −'+HT[LI[n]]+(row.ed.deep?'（每條線只算最深一處）':'')+'（不吐回）｜先推過者拿右上角 1 戰略點'+(u<0?'｜失守：'+(n<15?'研發加價 1':'每回合開始勝利需求 +2'):''):(u>0?'敵方':'我方')+['高地','防禦塔','主塔'][LI[n]]+'｜首攻：勝利需求 −'+NEED[n]+'、戰略點 +1｜首次收復：勝利需求 −'+REC[n]+'｜失守：'+(n<15?'研發加價 1':'每回合開始勝利需求 +2');
-        if(row.ed.tribe&&!row.ed.dual&&u<0)detail+='｜'+foe.order+'P '+(foeClaimed?'已領取':'尚未領取')+'此處戰略片';
-        out.push('<button type="button" class="edb-lm'+cls+(mini?' mini':'')+'" data-ed-step="'+n+'" title="'+detail+'" aria-label="'+detail+'">'+ic('i-edp-'+LMK[n])+ok+lab+'</button>');continue}
-      if(u>=w[0]&&u<=w[1]){cells.push('<span class="edb-c'+(u===0?' z':'')+(painted(u)?' '+col:'')+(u===pos?' mk':'')+'"></span>');continue}
-      if(!row.ed.dual&&[-12,-6,6,12].indexOf(u)>=0||(u===-2&&w[0]>-2)||(u===2&&w[1]<2))out.push('<span class="edb-d'+(painted(u)?' '+col:'')+'"></span>');
+    function openingPoint(sideIndex){
+      var id=ids[sideIndex];
+      if(s.dual.firstDeploy[id][row.ed.key])return '';
+      return '<span class="ed-opening-sp" title="本線首次出兵獲得 1 戰略點" aria-label="'+bySeat(s,ends[sideIndex]).order+'P 本線首次出兵獲得 1 戰略點">'+ic('i-edp-sp')+'1</span>';
     }
-    flush();
-    var foeEnd='<span class="edb-foe c-'+ends[1]+'" aria-label="'+foe.order+'P">'+foe.order+'P</span>';
-    var track='<div class="edb-track edb-'+side+(row.ed.dual?' edb-dual':'')+'" role="meter" aria-label="'+foe.order+'P 戰線" aria-valuemin="-'+U+'" aria-valuemax="'+U+'" aria-valuenow="'+pos+'">'+'<div class="edb-half">'+out.join('')+'</div>'+foeEnd+'</div>';
+    function health(j){
+      var seat=ends[j],lost=Math.max(0,j?pos:-pos),n=9-lost,parts='';
+      for(var k=0;k<9;k++){
+        var distance=j?k+1:9-k;
+        parts+='<span class="edb-c'+(distance<=lost?' ed-spent':'')+(distance===lost?' mk':'')+'"></span>';
+      }
+      var count='<b class="ed-hp-num">'+n+'</b>';
+      return '<span class="ed-nine-health c-'+seat+'" role="meter" aria-label="'+bySeat(s,seat).order+'P 血量" aria-valuemin="0" aria-valuemax="9" aria-valuenow="'+n+'">'+(j?'':count)+parts+(j?count:'')+'</span>';
+    }
+    function portrait(i){
+      var seat=ends[i],plr=bySeat(s,seat),d=s.dual[seat];
+      return '<button type="button" class="ed-nine-face c-'+seat+'" data-ed-shield="'+seat+'" data-shield-on="'+Number(d.shield)+'" aria-label="'+plr.order+'P '+d.shieldTip+'" title="'+plr.order+'P '+d.shieldTip+'"><img src="art_pastel/lords/lord_'+seat+'.webp" alt=""></button>';
+    }
+    var track='<div class="edb-track edb-'+side+' edb-dual">'+(away?portrait(0):'')+'<div class="edb-half">'+health(0)+'<span class="edb-c z'+(!pos?' mk':'')+'"></span>'+health(1)+'</div>'+(away?'':portrait(1))+'</div>';
     var fs=row[ends[1]], ms=row[ends[0]];
     var leftHasArmy=ms.armies.some(function(a){return a.n>0}),rightHasArmy=fs.armies.some(function(a){return a.n>0});
     var allyArrow=row.ed.tribe&&(away?rightHasArmy:leftHasArmy)?
@@ -5864,9 +6014,9 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
       '<span class="ed-advance-arrow'+(away?'':' ed-advance-left')+'" aria-hidden="true"></span>':'';
     var card='<div class="edb-card edb-c'+side+(allyArrow?' ed-advance-card':'')+'">'+allyArrow+
       '<div class="edb-row edb-one">'+
-      '<div class="edb-mine ed-slot'+(away?'':' ed-own-slot')+' c-'+ends[0]+'">'+(away?'<span class="edb-who tag">'+bySeat(s,ends[0]).order+'P</span>':'<span class="edb-who"></span>')+(ms.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(ms.wall)+'</span>':'')+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+(away?(bySeat(s,ends[0]).tactics||[]).map(edCap).join(''):'')+
-        (away?enemyArrow:'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button>'+(function(){var em=!fs.armies.some(function(a){return a.n!==0});return '<span class="ed-empty-sp'+(em?' on':'')+'" title="'+(em?'對面沒有軍隊：現在出戰 +1 戰略點':'對面有軍隊：出戰不得戰略點')+'"><span class="ed-ctr-el empty">'+ic('i-edp-eye','eye')+'</span>'+ic('i-skill','sp')+'</span>'})()+'<small class="ed-place-warning"></small>')+'</div>'+
-      '<div class="edb-them c-'+ends[1]+'">'+(away?'':enemyArrow)+(fs.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(fs.wall)+'</span>':'')+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'<span class="edb-who tag">'+foe.order+'P</span></div>'+
+      '<div class="edb-mine ed-slot'+(away?'':' ed-own-slot')+' c-'+ends[0]+'">'+(away?'<span class="edb-who tag">'+bySeat(s,ends[0]).order+'P</span>':'<span class="edb-who"></span>')+openingPoint(0)+(ms.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(ms.wall)+'</span>':'')+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+(away?(bySeat(s,ends[0]).tactics||[]).map(edCap).join(''):'')+
+        (away?enemyArrow:'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button>'+'<small class="ed-place-warning"></small>')+'</div>'+
+      '<div class="edb-them c-'+ends[1]+'">'+(away?'':enemyArrow)+openingPoint(1)+(fs.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(fs.wall)+'</span>':'')+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'<span class="edb-who tag">'+foe.order+'P</span></div>'+
       '</div></div>';
     return track+card;
   }
@@ -6036,7 +6186,12 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
       return '<li class="c-'+l.seat+'"><time>'+l.phase+'</time>'+l.html+'</li>';
     }).join('');
   }
-  function renderRules(){$('#rules-list').innerHTML=RULES_TEXT.map(function(t){return '<li>'+t+'</li>'}).join('')}
+  function renderRules(){$('#rules-list').innerHTML=RULES_TEXT.map(function(t,i){
+    if(!$('#ed-team').checked)return t;
+    if(i===0)return '合作模式：A、B 各兩人，開局只知自己。任一玩家落敗，全隊一起輸，另一隊兩人共勝，即使隊友誤擊也一樣。60 回合無人落敗則平局。';
+    if(i===1)return '兩張初級卡各自隨機，可能同色，與隊伍無關。兩張都實際用於出兵後，自動公開你的隊伍。棄牌、取消及其他同色牌不算。';
+    return t.replace('兩位獵人共贏','該方全隊落敗，另一隊共勝').replace('畫面虛線框＋? 標示','僅供參考，');
+  }).map(function(t){return '<li>'+t+'</li>'}).join('')}
 
   var STATE=null;
   var UI={
@@ -6322,6 +6477,7 @@ body.theme-pastel #view-game #control #ed-me-box.ed-rel-self{
       if(d==='research'){UI.setPhase('action');A.research('bottom','earth',0,2).then(function(){return A.research('bottom','wind',2,4)})}
     },350);});
 
+  $('#capx-home').addEventListener('change',renderRules);
   renderRules();
 })();
 </script>
@@ -6522,7 +6678,7 @@ var KINDS=['wind','earth','water','fire','wa','ef','all'];
 
 var TRIBES=['priest','general','guard','musician','ranger','noble','craftsman','lord'];
 var TRIBE_INFO={priest:{n:'祭祀',type:'react',fx:'你的戰線上，對面的武力片要翻面時：讓它不翻面，並移除該片；這次翻面的效果都不發生'},
-  general:{n:'將軍',type:'react',fx:'你的軍隊進攻推過第 3 格（高地）時，再推 2 格'},
+  general:{n:'將軍',type:'react',fx:'出兵結算後，若本次對該線對手造成 0 或 1 傷害，可棄此牌再對他造成 2 傷害'},
   guard:{n:'衛士',type:'active',fx:'你的兩條線各放 1 片盾'},
   musician:{n:'樂手',type:'active',fx:'任一支軍隊最上面那片：正面就翻到背面，背面就翻回正面；翻回正面不觸發翻面效果'},
   ranger:{n:'巡守',type:'react',fx:'你的武力片翻面時，給予 1 把閃電穿盾刀'},
@@ -6535,9 +6691,9 @@ var TRIBE_BASE=300,TRIBE_N=68,TRIBE_PUB=5,TRIBE_DRAW=3,TRIBE_WIN=8,TRIBE_STAR=[1
 
 
 var STARTER_BASE=400;
-function isStarter(c){return c>=STARTER_BASE&&c<STARTER_BASE+16}
+function isStarter(c){return c>=STARTER_BASE&&c<STARTER_BASE+32}
 function starterEl(c){return ELS[(c-STARTER_BASE)%4]}
-function starterOwner(c){return Math.floor((c-STARTER_BASE)/4)}
+function starterOwner(c){return Math.floor((c-STARTER_BASE)/4)%4}
 function makeStarter(owner,el){return STARTER_BASE+owner*4+ELS.indexOf(el)}
 function isTribe(c){return (c>=TRIBE_BASE&&c<TRIBE_BASE+TRIBE_N)||isStarter(c)||isTavern(c)}
 function tribeOf(c){if(isTavern(c))return 'tavern';if(isStarter(c))return 'starter';if(!isTribe(c))return null;var k=c-TRIBE_BASE;return k<56?TRIBES[Math.floor(k/8)]:k<64?'nomad':'lord'}
@@ -6551,16 +6707,11 @@ function tribeTeamStars(G,t){return tribeStarsOf(G,t)+tribeStarsOf(G,t+2)}
 
 
 
-var DUAL_HUNT={fire:['wind','earth'],wind:['earth','water'],earth:['water','fire'],water:['fire','wind']},DUAL_PEEK=3,DUAL_END=10,DUAL_SP=2;
+var DUAL_HUNT={fire:['wind','earth'],wind:['earth','water'],earth:['water','fire'],water:['fire','wind']},DUAL_PEEK=0,DUAL_END=9,DUAL_SP=0;
 
-var DUAL_PEEK_MODE='otherOwn';
-function dualPeekTarget(G,p,lane,foe){
-  var mode=(G.C&&G.C.DUAL_PEEK_MODE)||DUAL_PEEK_MODE;
-  if(mode==='otherOwn'){var ol=myLanes(G,p.i).filter(function(l){return l.key!==lane.key})[0];return ol?opp(ol,p.i):foe}
-  if(mode==='foeBack'){var fl=myLanes(G,foe).filter(function(l){return l.key!==lane.key})[0];return fl?opp(fl,foe):foe}
-  return foe;
-}
-function dualWinners(G,x){return [0,1,2,3].filter(function(w){var h=DUAL_HUNT[G.ident[w]];return !!h&&h.indexOf(G.ident[x])>=0})}
+var DUAL_PEEK_MODE='off';
+function dualPeekTarget(){return -1}
+function dualWinners(G,x){if(G.C.TEAM_AB){return [0,1,2,3].filter(function(w){return G.ident[w]!==G.ident[x]})}return [0,1,2,3].filter(function(w){var h=DUAL_HUNT[G.ident[w]];return !!h&&h.indexOf(G.ident[x])>=0})}
 function dualFindPeril(G,laneKey,att,foe){return (G.perils||[]).find(function(x){return x.lane===laneKey&&x.att===att&&x.foe===foe})||null}
 function dualPerilTurnEnd(G,i){
   if(!G.perils||!G.perils.length)return;
@@ -6586,7 +6737,7 @@ function* dualMove(G,p,lane,steps,why){
   var foe=opp(lane,p.i),F=lane.front,before=edPosition(lane,p.i),after=Math.min(DUAL_END,before+steps);
   if(after<=before)return 0;
   F.edPos=after*(lane.a===p.i?1:-1);
-  F.pos=Math.sign(F.edPos)*(Math.abs(F.edPos)>=DUAL_END?2:Math.abs(F.edPos)>=DUAL_PEEK?1:0);
+  F.pos=Math.sign(F.edPos)*(Math.abs(F.edPos)>=DUAL_END?2:0);
   G.stats.dmg+=after-before;
   yield {ev:'edMove',p:p.i,def:foe,lane:lane.key,from:before,to:after,steps:after-before,why:why,el:G.edPushEl||null};
 
@@ -6594,15 +6745,6 @@ function* dualMove(G,p,lane,steps,why){
     var oppPr=dualFindPeril(G,lane.key,foe,p.i);
     if(oppPr)yield {ev:'dualPerilPushBack',p:p.i,att:foe,lane:lane.key,pos:-after,settleP:oppPr.settleP,id:oppPr.id};
   }
-  var cross=before<DUAL_PEEK&&after>=DUAL_PEEK;
-  if(cross){
-    var k=p.i+':sp:'+DUAL_PEEK,first=!F.first[k];
-    var peekQ=dualPeekTarget(G,p,lane,foe);
-    if(first){F.first[k]=1;F.first[p.i+':capture:'+DUAL_PEEK]=1;p.sp+=DUAL_SP;var ss=G.stats.src[p.i];ss.spGain=(ss.spGain||0)+DUAL_SP;G.know[p.i][peekQ]=true}
-    yield {ev:'edLandmark',p:p.i,def:foe,lane:lane.key,name:'高地',step:DUAL_PEEK,stars:0,recover:false,reward:0,sp:first?DUAL_SP:0,tribe:true};
-    if(first)yield {ev:'dualPeek',p:p.i,q:peekQ,lane:lane.key};
-  }
-  if(-before>=DUAL_PEEK&&-after<DUAL_PEEK)yield {ev:'tribeLost',p:foe,by:p.i,lane:lane.key,name:'高地',stars:0};
   if(after>=DUAL_END){
     var exPr=dualFindPeril(G,lane.key,p.i,foe);
     var oneShield=G.C.ONE_SHIELD!==false;
@@ -6621,7 +6763,6 @@ function* dualMove(G,p,lane,steps,why){
       yield {ev:'dualPeril',p:p.i,foe:foe,lane:lane.key,settleP:p.i,id:pr.id,shieldConsumed:oneShield};
     }
   }
-  if(cross&&why!=='將軍'&&G.edPushEl&&(yield* tribeReact(G,p,'general',null,{why:'landmark',lane:lane.key,el:G.edPushEl,name:'高地'}))&&!G.over)yield* dualMove(G,p,lane,2,'將軍');
   if(!G.over&&why!=='牧師回血'){for(var fa of lane.sides[foe].armies.slice()){if(G.over)break;if(fa.el==='fire'&&fa.n&&!fa.faces[0]&&!fa.seal)yield* edFlip(G,G.players[foe],lane,fa)}}
   return after-before;
 }
@@ -6718,20 +6859,20 @@ function dualTalkOptions(G,p){
   for(var to=0;to<4;to++){
     if(to===p.i)continue;
     if(hs!=null&&p.i!==hs&&to===hs)continue;
-    ELS.forEach(function(cl){o.push({type:'talk',to:to,intent:'defend',target:p.i,claim:cl,wantEl:null})});
+    (G.C.TEAM_AB?['A','B']:ELS).forEach(function(cl){o.push({type:'talk',to:to,intent:'defend',target:p.i,claim:cl,wantEl:null})});
     for(var tg=0;tg<4;tg++){if(tg===p.i||tg===to)continue;
-      ELS.forEach(function(cl){o.push({type:'talk',to:to,intent:'attack',target:tg,claim:cl,wantEl:null})})}
+      (G.C.TEAM_AB?['A','B']:ELS).forEach(function(cl){o.push({type:'talk',to:to,intent:'attack',target:tg,claim:cl,wantEl:null})})}
     if(isH){
       o.push({type:'talk',to:to,intent:'defend',target:p.i,claim:null,wantEl:null});
       for(var tg2=0;tg2<4;tg2++){if(tg2===p.i||tg2===to)continue;o.push({type:'talk',to:to,intent:'attack',target:tg2,claim:null,wantEl:null})}
-      for(var tg3=0;tg3<4;tg3++){if(tg3===to)continue;ELS.forEach(function(cl){o.push({type:'talk',to:to,intent:'claim',target:tg3,claim:cl,wantEl:null})})}
+      for(var tg3=0;tg3<4;tg3++){if(tg3===to)continue;(G.C.TEAM_AB?['A','B']:ELS).forEach(function(cl){o.push({type:'talk',to:to,intent:'claim',target:tg3,claim:cl,wantEl:null})})}
     }
   }
   return o}
 function* dualTalk(G,p,o){
   G.talked=true;
   var we=o.wantEl&&ELS.indexOf(o.wantEl)>=0?o.wantEl:null;
-  var cl=o.claim&&ELS.indexOf(o.claim)>=0?o.claim:null;
+  var cl=o.claim&&(G.C.TEAM_AB?['A','B']:ELS).indexOf(o.claim)>=0?o.claim:null;
   var rop=[{stance:'agree'},{stance:'doubt'},{stance:'refuse'}];
   var ans=rop[yield {t:'ask',p:o.to,kind:'talkReply',from:p.i,intent:o.intent,target:o.target,claim:cl,wantEl:we,opts:rop}]||rop[1];
   var rec={p:p.i,to:o.to,intent:o.intent,target:o.target,claim:cl,wantEl:we,reply:ans.stance,r:G.round};
@@ -6741,7 +6882,7 @@ function* dualTalk(G,p,o){
 
 function dualLog(G,y){var L=G.pubLog,r=G.round;
   if(y.ev==='turn'){G.interveneNo={};G.talked=false}
-  else if(y.ev==='dualPeek')L.push({t:'peek',p:y.p,q:y.q,r:r});
+  else if(y.ev==='teamReveal')L.push({t:'teamReveal',p:y.p,team:y.team,r:r});
   else if(y.ev==='deploy'&&y.lane!=='keep')L.push({t:'war',p:y.p,q:opp(G.lanes[y.lane],y.p),el:y.el,lane:y.lane,starters:(y.starters||[]).slice(),r:r});
   else if(y.ev==='interveneOffer')L.push({t:'ioffer',p:y.p,askee:y.askee,lane:y.lane,r:r});
   else if(y.ev==='interveneRefuse')L.push({t:'ino',p:y.p,from:y.from,lane:y.lane,r:r});
@@ -6761,10 +6902,11 @@ function dualView(G,i){
     interveneNo:Object.assign({},G.interveneNo||{}),pubLog:G.pubLog,talked:!!G.talked,talks:(G.talks||[]).map(function(x){return Object.assign({},x)}),
     perilSeq:G.perilSeq||0,perils:(G.perils||[]).map(function(pr){return {id:pr.id,lane:pr.lane,att:pr.att,foe:pr.foe,settleP:pr.settleP,createdTurnSeq:pr.createdTurnSeq,seenOthers:Object.assign({},pr.seenOthers),left:Math.max(0,3-Object.keys(pr.seenOthers).length)}}),
     shieldUsed:(G.shieldUsed||[false,false,false,false]).slice(),
-    lanes:{},ident:G.ident.map(function(e,x){return G.know[i][x]?e:null}),know:G.know.map(function(r){return r.slice()})};
+    firstDeploy:G.firstDeploy.map(function(row){return Object.assign({},row)}),starterPlayed:G.starterPlayed.map(function(cs){return cs.slice()}),
+    lanes:{},ident:G.know[i].map(function(seen,x){return seen?G.ident[x]:null}),know:G.know.map(function(r){return r.slice()})};
   V.players=G.players.map(function(p){var me=p.i===i;
     return {i:p.i,seat:p.seat,order:p.order,score:0,winGoal:0,cups:0,sp:p.sp,hand:me?p.hand.slice():fill(p.hand.length),tech:{wind:0,earth:0,water:0,fire:0},relics:[],keep:[],learned:p.learned,
-      tactics:p.tactics.map(function(t){return t.hidden&&!me?{id:null,lv:1,hidden:true}:Object.assign({},t)}),flags:{usedTacs:Object.assign({},(p.flags&&p.flags.usedTacs)||{})}}});
+      tactics:p.tactics.map(function(t){return t.hidden&&!me?{id:null,lv:1,hidden:true}:Object.assign({},t)}),flags:{deployed:!!p.flags.deployed,blindCount:p.flags.blindCount||0,usedTacs:Object.assign({},(p.flags&&p.flags.usedTacs)||{})}}});
   Object.keys(G.lanes).forEach(function(k){var l=G.lanes[k],sd={};[l.a,l.b].forEach(function(s){var x=l.sides[s];sd[s]={crushed:x.crushed,wall:x.wall||0,fort:x.fort||0,armies:x.armies.map(dualArmyCopy)}});
     V.lanes[k]={key:k,a:l.a,b:l.b,sides:sd,front:{pos:l.front.pos,edPos:l.front.edPos||0,dead:l.front.dead,first:Object.assign({},l.front.first),hp:Object.assign({},l.front.hp)}}});
   return V}
@@ -6774,7 +6916,12 @@ function* tribeCheckWin(G,p){
 }
 function tribeRefill(G){var n=0;for(var k=0;k<TRIBE_PUB;k++)if(G.pub[k]==null){var c=drawDeck(G);if(c<0)break;G.pub[k]=c;n++}return n}
 
+function* dualBasicSP(G,p,source,lane){
+  p.sp++;var st=G.stats.src[p.i];st.spGain=(st.spGain||0)+1;
+  yield {ev:'sp',p:p.i,n:1,source:source,lane:lane||null,why:{firstDeploy:'首次出兵',blind:'三張盲抽',noDeploy:'不出戰'}[source]};
+}
 function* tribeDraw(G,p,n,why){
+  var normal=G.C.DUAL&&why==='draw'&&n===TRIBE_DRAW;
   for(var k=0;k<n&&!G.over;k++){
     var opts=[];if(G.deck.length||G.discard.length)opts.push({blind:true,left:G.deck.length});
     G.pub.forEach(function(c,s){if(c!=null)opts.push({slot:s,card:c,tribe:tribeOf(c),el:tribeEl(c)})});
@@ -6782,7 +6929,9 @@ function* tribeDraw(G,p,n,why){
     var o=opts[opts.length>1?yield {t:'ask',p:p.i,kind:'tribeDraw',opts:opts,step:k+1,total:n,why:why||'draw'}:0]||opts[0];
     var c;if(o.blind){c=drawDeck(G);if(c<0)return}else{c=G.pub[o.slot];G.pub[o.slot]=null}
     p.hand.push(c);G.stats.tribeDraw=G.stats.tribeDraw||{blind:0,pub:0};G.stats.tribeDraw[o.blind?'blind':'pub']++;
+    if(normal&&o.blind)p.flags.blindCount++;
     yield {ev:'tribeTake',p:p.i,card:o.blind?null:c,blind:!!o.blind,slot:o.blind?-1:o.slot,why:why||'draw',step:k+1,total:n};
+    if(normal&&k+1===TRIBE_DRAW&&p.flags.blindCount===3&&!p.flags.blindReward){p.flags.blindReward=true;yield* dualBasicSP(G,p,'blind')}
   }
 }
 function tribeHolding(p,tribe,el){return p.hand.filter(function(c){return (tribeOf(c)===tribe&&(!el||tribeEl(c)===el))||(isTavern(c)&&TRIBE_INFO[tribe]&&TRIBE_INFO[tribe].type==='react')})}
@@ -6818,7 +6967,7 @@ function* tribeActionPhase(G,p){
   for(var n=0;n<60&&!G.over;n++){
     var op=tribeActionOptions(G,p);
     var oo=op[yield {t:'ask',p:p.i,kind:'action',opts:op,n:n,tribe:true}]||op[0];
-    if(oo.type==='pass')break;
+    if(oo.type==='pass'){if(G.C.DUAL&&!p.flags.deployed&&!p.flags.passReward){p.flags.passReward=true;yield* dualBasicSP(G,p,'noDeploy')}break}
     if(oo.type==='spUse'){yield* allocTacticsBySP(G,p,0,-1);continue}
     if(oo.type==='war'){yield* doWar(G,p,oo);continue}
     if(oo.type==='intervene'){yield* dualIntervene(G,p,oo);continue}
@@ -6958,10 +7107,13 @@ function newGame(seed,cfg){
     var towers={};nb(i).forEach(function(n){towers[n]={};Object.keys(C.TOWER).forEach(function(k){towers[n][k]=C.TOWER[k].hp})});
     G.players.push({i:i,seat:SEATS[i],order:0,score:0,winGoal:C.WIN,cups:0,sp:0,spCounter:0,spTower:0,hand:[],
       tech:{wind:0,earth:0,water:0,fire:0},tactics:[],relics:[],towers:towers,keep:[],
-      flags:{earth4Used:false,fire4Used:0,fortUntil:false,usedTacs:{}}});
+      flags:{deployed:false,blindCount:0,earth4Used:false,fire4Used:0,fortUntil:false,usedTacs:{}}});
   }
   for(var a=0;a<4;a++){var b=(a+1)%4,k=laneKey(a,b),sides={};sides[a]={armies:[],crushed:false};sides[b]={armies:[],crushed:false};G.lanes[k]={key:k,a:a,b:b,sides:sides,front:{pos:0,hp:{},first:{},dead:-1}};G.lanes[k].front.hp[a]=C.FRONT_HP[0][0];G.lanes[k].front.hp[b]=C.FRONT_HP[0][0]}
-  if(C.DUAL){G.ident=shuffle(ELS.slice(),rng((seed||1)*31+7));G.know=[0,1,2,3].map(function(i){return [0,1,2,3].map(function(j){return i===j})});G.plunderPeeked=[0,1,2,3].map(function(){return [false,false,false,false]});G.pubLog=[];G.talks=[];G.winners=[];G.fallen=-1;G.interveneNo={};G.talked=false;G.perils=[];G.perilSeq=0;G.shieldUsed=[false,false,false,false];G.curTurnP=-1;G.turnSeq=0}
+  if(C.DUAL){
+    G.firstDeploy=G.players.map(function(p){var m={};myLanes(G,p.i).forEach(function(l){m[l.key]=false});return m});
+    G.starterPlayed=[[],[],[],[]];G.starterDealt=[[],[],[],[]];
+    G.ident=shuffle(C.TEAM_AB?['A','A','B','B']:ELS.slice(),rng((seed||1)*31+7));G.know=[0,1,2,3].map(function(i){return [0,1,2,3].map(function(j){return i===j})});G.plunderPeeked=[0,1,2,3].map(function(){return [false,false,false,false]});G.pubLog=[];G.talks=[];G.winners=[];G.fallen=-1;G.interveneNo={};G.talked=false;G.perils=[];G.perilSeq=0;G.shieldUsed=[false,false,false,false];G.curTurnP=-1;G.turnSeq=0}
   G.first=Math.floor(r()*4);
   for(var o=0;o<4;o++){var pi=(G.first+o)%4;G.order.push(pi);G.players[pi].order=o+1}
   if(useStartTac){
@@ -7475,7 +7627,7 @@ function* playTurn(G,i){
   var p=G.players[i], C=G.C;
   p.flags.earth4Used=false; p.flags.fire4Used=0; p.flags.flowUsed=false; p.flags.fortUntil=false; if(C.ED_SPECIAL)myLanes(G,i).forEach(function(l){l.sides[i].fort=0}); p.flags.heartN=0;p.flags.heartPend=0; p.flags.usedTacs={};
   if(G.marketLockBy===i)G.marketLockBy=-1;
-  if(C.DUAL){G.curTurnP=i;G.turnSeq=(G.turnSeq||0)+1}
+  if(C.DUAL){p.flags.deployed=false;p.flags.blindCount=0;p.flags.blindReward=p.flags.passReward=false;G.curTurnP=i;G.turnSeq=(G.turnSeq||0)+1}
   yield {ev:'turn',p:i,round:G.round};
   if(C.DUAL){yield* dualPerilSettle(G,i);if(G.over)return}
   if(C.TRIBE){var trf=tribeRefill(G);if(trf)yield {ev:'tribeRefill',p:i,n:trf}}
@@ -8380,20 +8532,40 @@ function edCanCaptain(G,p,t,a,lane,side){
       return !r.done&&r.value.t==='ask'&&r.value.opts.some(function(x){return !x.none});
   }
 }
-function* edSelectCaptain(G,p,a,lane,side){
+function* edSelectCaptain(G,p,a,lane,side,offered){
   var opts=[],used=p.flags.usedTacs;
   var cards=p.tactics.map(function(t){
-    var state=used[t.id]?'used':t.id==='tavern'&&!t.hidden?'passive':edCanCaptain(G,p,t,a,lane,side)?'ready':'blocked';
+    var state=used[t.id]?'used':t.id==='tavern'&&!t.hidden?'passive':offered.has(t.id)?'declined':edCanCaptain(G,p,t,a,lane,side)?'ready':'blocked';
     var card={id:t.id,lv:t.lv,hidden:!!t.hidden,state:state};
     if(state==='ready')opts.push(card);
     return card;
   });
-  if(!cards.length)return [];
+  if(!opts.length)return [];
   opts.push({skip:true});
-  var pick=opts[yield {t:'ask',kind:'capxSelect',p:p.i,opts:opts,cards:cards,lane:lane&&lane.key,side:side}];
+  var pick=opts[yield {t:'ask',kind:'capxSelect',again:offered.size>0,p:p.i,opts:opts,cards:cards,lane:lane&&lane.key,side:side}];
   return pick&&!pick.skip?p.tactics.filter(function(t){return t.id===pick.id}).slice(0,1):[];
 }
 function* doWar(G,p,o){
+  if(!G.C.DUAL)return yield* doWarBody(G,p,o);
+  var lane=G.lanes[o.lane],side=o.side!=null?o.side:p.i;
+  if(G.over||!lane||!lane.sides[side]||ELS.indexOf(o.el)<0||!canDeploy(G,G.players[side],lane,o.el))return;
+  if(o.intervene?(lane.sides[p.i]||!lane.sides[o.askee]):side!==p.i)return;
+  if(!Array.isArray(o.cards)||o.cards.length!==3||new Set(o.cards).size!==3||!o.cards.every(function(c){
+    return p.hand.indexOf(c)>=0&&(canBe(c,o.el)||(capxBard3(p)&&tribeOf(c)==='musician')||(has(p,'water',2)&&canBe(c,'water')));
+  }))return;
+  // Count actual damage before retreat or counterattacks, including all nested captain effects.
+  var foe=opp(lane,side),damage=0,it=doWarBody(G,p,o);
+  for(var r=it.next();!r.done;r=it.next(yield r.value)){
+    var e=r.value;
+    if(e.ev==='edMove'&&e.def===foe&&e.why!=='牧師回血'&&(e.p===side||e.p===p.i))damage+=e.steps;
+  }
+  if(!G.over&&damage<=1&&edPosition(lane,side)<DUAL_END&&
+      (yield* tribeReact(G,p,'general',null,{why:'lowDamage',foe:foe,side:side,lane:lane.key,damage:damage,el:o.el,intervene:!!o.intervene}))&&!G.over){
+    yield* dualMove(G,G.players[side],lane,2,'將軍');
+    cleanAll(G);if(!G.over)yield* resolveHold(G);
+  }
+}
+function* doWarBody(G,p,o){
   var C=G.C,i=p.i,side=o.side!=null?o.side:i;
   var starters=C.DUAL?o.cards.filter(isStarter).map(starterEl):[];
   removeCards(p,o.cards);if(!C.TRACKS)o.cards.forEach(function(c){capxDiscard(G,c)});
@@ -8404,10 +8576,20 @@ function* doWar(G,p,o){
   if(o.lane==='keep'){p.keep.push(a)}
   else{lane=G.lanes[o.lane];lane.sides[side].armies.push(a)}
   G.stats.deploys[o.el]=(G.stats.deploys[o.el]||0)+1;
+  var teamUp=false,claim=false;
+  if(C.DUAL&&lane){
+    p.flags.deployed=true;
+    var played=G.starterPlayed[i],was=played.length;
+    o.cards.forEach(function(c){if(isStarter(c)&&G.starterDealt[i].indexOf(c)>=0&&played.indexOf(c)<0)played.push(c)});
+    if(C.TEAM_AB&&was<2&&played.length===2){G.know.forEach(function(row){row[i]=true});teamUp=true}
+    if(!o.intervene&&side===i&&G.firstDeploy[i][o.lane]===false){G.firstDeploy[i][o.lane]=true;claim=true}
+  }
   if(o.intervene)yield {ev:'interveneDeploy',p:i,askee:o.askee,lane:o.lane,side:side,foe:opp(lane,side),el:o.el,army:a.id,betrayed:opp(lane,side)===o.askee,starters:starters};
   else yield C.DUAL?{ev:'deploy',p:i,el:o.el,lane:o.lane,army:a.id,starters:starters}:{ev:'deploy',p:i,el:o.el,lane:o.lane,army:a.id};
+  if(teamUp)yield {ev:'teamReveal',p:i,team:G.ident[i]};
+  if(claim)yield* dualBasicSP(G,p,'firstDeploy',o.lane);
   if(C.TRIBE&&lane&&G.tribeTurnP===i){for(var nq=0;nq<4&&a.n>0&&!G.over;nq++){if(C.DUAL?nq===i:nq%2===i%2)continue;if(yield* tribeReact(G,G.players[nq],'noble',null,{why:'deploy',from:side,lane:lane.key,el:o.el,army:a.id})){a.n=a.n-1;yield {ev:'tribeNoble',p:nq,from:side,army:a.id,left:a.n,lane:lane.key}}}if(G.over)return}
-  if(C.SP_V2&&lane){var fo=opp(lane,side),empty=!lane.sides[fo].armies.some(function(b){return b.n>0&&!b.seal});
+  if(!C.DUAL&&C.SP_V2&&lane){var fo=opp(lane,side),empty=!lane.sides[fo].armies.some(function(b){return b.n>0&&!b.seal});
     if(empty){p.sp+=1;var stC=G.stats.src[p.i];stC.spGain=(stC.spGain||0)+1;yield {ev:'sp',p:i,n:1,why:'對面無人'}}}
 
   if(!C.ED_SPECIAL&&C.TEST_MODE2&&has(p,'fire',4)){
@@ -8436,11 +8618,19 @@ function* doWar(G,p,o){
       else{addScore(G,p,-1,'borrow');G.tacPot[bc.k]+=1;yield {ev:'borrow',p:i,from:-1,id:bc.id,lv:1,cost:1,pot:G.tacPot[bc.k]}}
       tacs=[{id:bc.id,lv:bc.lv}];break}}
 
-  if(C.CAPX)tacs=yield* edSelectCaptain(G,p,a,lane,side);
-  else if(tacs.length===2){var tOpts=[[0,1],[1,0]];if(tacs[0].hidden||tacs[1].hidden)tOpts.push([0],[1]);
+  var offered=C.CAPX?new Set():null;
+  if(!C.CAPX&&tacs.length===2){var tOpts=[[0,1],[1,0]];if(tacs[0].hidden||tacs[1].hidden)tOpts.push([0],[1]);
     var ord=yield {t:'ask',p:i,kind:'tacticOrder',opts:tOpts};var tSel=tOpts[ord]||tOpts[0];tacs=tSel.map(function(z){return tacs[z]})}
-  for(var k=0;k<tacs.length;k++){
-    var tkObj=tacs[k];
+  // Resume here only after the previous skill generator and its child prompts finish.
+  for(var k=0;C.CAPX||k<tacs.length;k++){
+    if(C.CAPX){
+      if(k){cleanAll(G);yield* resolveHold(G);if(G.over)return}
+      tacs=yield* edSelectCaptain(G,p,a,lane,side,offered);
+      if(!tacs.length)break;
+      // A cancelled first target leaves the turn use intact but cannot loop on this deployment.
+      offered.add(tacs[0].id);
+    }
+    var tkObj=tacs[C.CAPX?0:k];
     if(tkObj.id==='tavern'){yield* capxTavernFlip(G,p,tkObj);if(G.over)return;continue}
     var deadKeep=!lane&&((tkObj.id==='investigate'&&!C.ED_CLEAN)||(tkObj.lv===1&&(tkObj.id==='guerrilla'||tkObj.id==='raid'||tkObj.id==='ambush')));
     var wasHidden=!!tkObj.hidden&&!deadKeep;
@@ -8667,7 +8857,11 @@ function* fireTactic(G,p,t,army,lane,side){
 
 function* setup(G){
   var C=G.C;
-  if(C.TRACKS||C.TRIBE){for(var o0=0;o0<4;o0++){var p0=G.players[G.order[o0]];if(C.TRIBE){draw(G,p0,C.DUAL&&C.DUAL_START?C.DUAL_START[o0]:o0);if(C.DUAL)DUAL_HUNT[G.ident[p0.i]].forEach(function(el){p0.hand.push(makeStarter(p0.i,el))});continue}p0.hand.push(G.startPool.pop(),G.startPool.pop());p0.score+=C.START_SCORE[o0]}
+  // Separate stream from role assignment and deck; a second ID bank permits same-colour pairs.
+  var dealStarter=C.TEAM_AB?rng(Math.imul(G.seed||1,7919)+103):null;
+  if(C.TRACKS||C.TRIBE){for(var o0=0;o0<4;o0++){var p0=G.players[G.order[o0]];if(C.TRIBE){draw(G,p0,C.DUAL&&C.DUAL_START?C.DUAL_START[o0]:o0);if(C.DUAL&&C.TEAM_AB){
+      for(var slot=0;slot<2;slot++)p0.hand.push(makeStarter(p0.i,ELS[Math.floor(dealStarter()*4)])+16*slot);
+    }else if(C.DUAL)DUAL_HUNT[G.ident[p0.i]].forEach(function(el){p0.hand.push(makeStarter(p0.i,el))});if(C.DUAL)G.starterDealt[p0.i]=p0.hand.filter(isStarter);continue}p0.hand.push(G.startPool.pop(),G.startPool.pop());p0.score+=C.START_SCORE[o0]}
     yield {ev:'setupCards'};
     if(C.START_TAC_DRAFT&&!C.NO_TACTICS&&G.startTacs&&G.startTacs.length>=8){
       var pairs=[],unpicked=[];
@@ -8727,10 +8921,17 @@ function audit(G){
     var nonSt=C.DUAL?all.filter(function(c){return !isStarter(c)&&!isTavern(c)}):all;
     if(nonSt.length!==TRIBE_N)err.push('牌數 '+nonSt.length);var tsn={};all.forEach(function(c){if(tsn[c])err.push('重複牌 '+c);tsn[c]=1;if(!isTribe(c))err.push('非族人牌 '+c)});
     if(G.pub.length!==TRIBE_PUB)err.push('公開區格數');
-    if(C.DUAL){if(new Set(G.ident).size!==4)err.push('身分重複');if(G.over&&(G.winners.length!==2||G.winners.indexOf(G.fallen)>=0))err.push('獲勝者不是兩位');
+    if(C.DUAL){if(C.TEAM_AB){if(['A','B'].some(function(t){return G.ident.filter(function(e){return e===t}).length!==2}))err.push('隊伍分配錯誤')}else if(new Set(G.ident).size!==4)err.push('身分重複');if(G.over&&(G.winners.length!==2||G.winners.indexOf(G.fallen)>=0))err.push('獲勝者不是兩位');
+      if(C.TEAM_AB&&G.over&&dualWinners(G,G.fallen).some(function(w){return G.winners.indexOf(w)<0}))err.push('勝方應為倒塔方的另一隊');
       if(G.deck.some(isStarter)||G.discard.some(isStarter)||G.pub.some(isStarter))err.push('初級卡汙染牌庫或棄牌堆');
       G.players.forEach(function(pl){pl.hand.forEach(function(c){if(isStarter(c)&&starterOwner(c)!==pl.i)err.push('初級卡被轉移給他人')})});
-      G.know.forEach(function(r,i){r.forEach(function(v,j){if(v&&i!==j){var okP=!!(G.plunderPeeked&&G.plunderPeeked[i]&&G.plunderPeeked[i][j]);myLanes(G,i).forEach(function(kl){if(kl.front.first[i+':sp:'+DUAL_PEEK]&&dualPeekTarget(G,G.players[i],kl,opp(kl,i))===j)okP=true});if(!okP)err.push('沒到第 3 格卻看到身分')}})})}
+      G.starterPlayed.forEach(function(cs,j){
+        if(new Set(cs).size!==cs.length||cs.some(function(c){return G.starterDealt[j].indexOf(c)<0}))err.push('起始牌記錄錯誤');
+        G.know.forEach(function(row,i){
+          var seen=i===j||!!G.plunderPeeked[i][j]||!!(C.TEAM_AB&&cs.length===2);
+          if(row[j]!==seen)err.push('身分可見性錯誤');
+        });
+      })}
     G.players.forEach(function(p){if(p.sp<0)err.push('負戰略點');if(p.tactics.length>C.TACTIC_HOLD)err.push('隊長超過 2');p.tactics.forEach(function(t){if(t.lv<1||t.lv>3)err.push('隊長等級')})});
     Object.keys(G.lanes).forEach(function(k){var l=G.lanes[k];if(Math.abs(l.front.edPos||0)>(C.DUAL?DUAL_END:15))err.push('推進超過上限');[l.a,l.b].forEach(function(sd){var els={};l.sides[sd].armies.forEach(function(a){if(els[a.el])err.push('同線同屬性');els[a.el]=1;if(a.n<0)err.push('負片數')})})});
     var tset0=G.publicTactics.filter(function(x){return x}).concat(G.tacticDeck);G.players.forEach(function(p){p.tactics.forEach(function(t){tset0.push(t.id)})});var tn0=capxPool(C).length;if(G.setupDone&&(tset0.length!==tn0||new Set(tset0).size!==tn0))err.push('隊長牌數 '+tset0.length);
@@ -10391,7 +10592,7 @@ var DEF={
   rho1:0.8908,rho2:0.2957,rho3:0.8491,rho4:0.6423,
   c_war:0.0116,c_int:0.008,c_int_ask:0.004,
   acc_int:-0.01,acc_betray:0.06,c_betray_self:0.005,
-  scout:0.006,v_sp:0.008,v_tac:0.0247,c_act:0.0109,c_react:-0.0025,c_noble:0.0485,
+  blind_sp:0.56,general_low:0.018,v_sp:0.008,v_tac:0.0247,c_act:0.0109,c_react:-0.0025,c_noble:0.0485,
   l_war:2.4,l_earth:1.7,l_post_atk:3.6,l_post_piv:1.8,l_ideploy:4.5,l_ino:1.2,l_iyes:1.4,
   l_to:0.8,l_call:3.0,
   c_betray:1.8,c_betray_pub:0.7,c_bait:1.4,c_lie:1.2,c_hostile:0.8,c_pivot:0.45,
@@ -10405,7 +10606,7 @@ var DEF={
 };
 var SAFE={};ELS.forEach(function(h){SAFE[h]=ELS.filter(function(e){return e!==h&&H[h].indexOf(e)<0})[0]});
 
-var TRAINED={W:{rho1:0.804,rho2:0.2553,rho3:0.8333,rho4:0.5804,c_war:0.0091,v_sp:0.0107,v_tac:0.0228,cv_hold:2.1471,cv_raid:1.0421,cv_fort:0.7208,cv_muster:-0.1746,cv_ambush:-0.087,cv_investigate:-0.9059,cv_guerrilla:-0.778,cv_plunder:-2.0412,c_int:0.0084,c_int_ask:0.0058,acc_int:-0.0057,acc_betray:0.052,c_betray_self:0.0047,allowP:0.6349,scout:0.007,l_war:2.5052,l_ideploy:4.1186,l_post_atk:3.4279,l_post_piv:1.9262,c_betray:1.6404},F:{sUsed:0.1385,q:0.243,q2:0.0159},baseW:{tv_craftsman:0.3979,tv_noble:-0.1017,tv_general:0.7059,tv_ranger:0.7923,tv_guard:0.986,tv_musician:-0.7829,tv_priest:-0.4597,tv_lord:0.5245,c_pair:1.8761,c_single:0.591,nomad_base:1.8843,blind:1.9477}};
+var TRAINED={"W":{"rho1":0.7536,"rho2":0.3356,"rho3":0.8557,"rho4":0.533,"c_war":0.0015,"v_sp":0.0188,"v_tac":0.0225,"cv_hold":2.1092,"cv_raid":1.4134,"cv_fort":0.4357,"cv_muster":-0.2695,"cv_ambush":-0.3393,"cv_investigate":-1.3476,"cv_guerrilla":-0.688,"cv_plunder":-2.0412,"c_int":0.0065,"c_int_ask":0.0042,"acc_int":0.0044,"acc_betray":0.0455,"c_betray_self":-0.009,"allowP":0.7789,"blind_sp":0.52,"general_low":0.013,"l_war":2.7531,"l_ideploy":4.3379,"l_post_atk":2.9748,"l_post_piv":2.0969,"c_betray":1.2455,"d_el":42.6023,"d_act":39.3612,"c_act":0.0067,"c_react":0.0019,"c_noble":0.0606},"F":{"sUsed":0.0508,"q":0.2372,"q2":0.0261},"baseW":{"tv_craftsman":0.8866,"tv_noble":-0.4671,"tv_general":0.4205,"tv_ranger":0.837,"tv_guard":1.0745,"tv_musician":-0.9848,"tv_priest":-0.5371,"tv_lord":0.2241,"c_pair":2.1013,"c_single":0.7083,"nomad_base":1.9693,"blind":2.413}};
 
 function run(gen,pick){var r=gen.next(),n=0;while(!r.done){if(++n>4000)throw new Error('dual-ai 試走過長');var y=r.value;r=gen.next(y.t==='ask'?(pick?pick(y):0):undefined)}return r.value}
 function bestKnife(y){if(y.kind!=='edCopy')return 0;var b=0,v=-1;y.opts.forEach(function(x,k){var s=(x.k||0)+(x.l||0)*1.2+(x.pierce?0.5:0);if(s>v){v=s;b=k}});return b}
@@ -10560,7 +10761,21 @@ function make(params){
   var stat=params.stat||null;
 
   var bk='',bc=null;
+  // A team's goals are estimated only from the seat's own revealed labels.
+  // Estimate from the public team count and this seat's own label, never starter colours.
+  function teamBelief(V){
+    var left={A:2,B:2},n=0;
+    V.ident.forEach(function(t){if(t)left[t]--;else n++});
+    var goal=V.ident.map(function(a,s){return V.ident.map(function(b,t){
+      if(s===t)return 0;
+      if(a&&b)return a===b?0:1;
+      if(a||b)return 1-left[a||b]/n;
+      return 2*left.A*left.B/(n*(n-1));
+    })});
+    return {goal:goal,prey:goal[V.view],trust:{cred:[1,1,1,1]}};
+  }
   function belief(V){
+    if(V.C.TEAM_AB)return teamBelief(V);
     var key=V.round+':'+V.pubLog.length+':'+V.ident.join();if(key===bk)return bc;
     var i=V.view,tr=noTrust?{cred:[1,1,1,1],postAtk:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],postPiv:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],betray:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],betrayAny:[0,0,0,0],bait:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],lied:[0,0,0,0]}:analyzeTrust(i,V.ident,V.pubLog,W);
     var perms=infer(i,V.ident,V.pubLog,W,{noBelief:noBelief,deaf:deaf,gullible:gullible,noTrust:noTrust});
@@ -10619,6 +10834,7 @@ function make(params){
 
 
   function pAllow(V,b,askee,lane){
+    if(V.C.TEAM_AB)return V.ident[askee]?(V.ident[askee]===V.ident[V.view]?W.allowP:0.15):0.5;
     var l=V.lanes[lane],other=R.opp(l,askee),kn=V.know[askee],me=V.view;
 
     var myBad=0;
@@ -10636,12 +10852,16 @@ function make(params){
     var o=y.opts,b=belief(V),V0=mod(V,b,function(){}),bk=0,bv=1e-6;
     var sk=o.findIndex(function(x){return x.type==='spUse'});
     if(sk>=0&&base(V,Object.assign({},y,{opts:[o[0],o[sk]]}))===1)return sk;
-    var tb=tacBonus(p);
+    var tb=tacBonus(p),spValue=W.v_sp*useful(V,1);
+    // Passing without a deployment earns one SP; non-deployment actions preserve that choice.
+    var passValue=p.flags.deployed?0:spValue;
     o.forEach(function(x,k){var v=-9;
-      if(x.type==='war'){var l=V.lanes[x.lane],t=R.opp(l,i),empty=!l.sides[t].armies.some(function(a){return a.n>0});
-        v=mod(V,b,function(c){sideAdd(c,x.lane,i,x.el)})-V0-W.c_war+(empty?W.v_sp*useful(V,1):0)+tb;
-        var pt=R.dualPeekTarget(V,p,l,t);
-        if(!V.know[i][pt]&&R.edPosition(l,i)<R.DUAL_PEEK&&x.el!=='earth'&&b.prey[pt]<0.99&&b.prey[pt]>0.01)v+=W.scout}
+      if(x.type==='war'){var l=V.lanes[x.lane],t=R.opp(l,i),first=!V.firstDeploy[i][x.lane];
+        if(V.C.TEAM_AB&&b.prey[t]===0&&R.edPosition(l,i)>=0)return;
+        v=mod(V,b,function(c){sideAdd(c,x.lane,i,x.el)})-V0-W.c_war+(first?spValue:0)+tb-passValue;
+        if(p.hand.some(function(c){return R.tribeOf(c)==='general'&&x.cards.indexOf(c)<0}))
+          v+=W.general_low*b.prey[t];
+      }
       else if(x.type==='intervene'){
         if(noIntervene)return;
         var l=V.lanes[x.lane],bestG=-9;
@@ -10649,12 +10869,13 @@ function make(params){
           if(!R.payWar(p,el))return;
           [l.a,l.b].forEach(function(sd){
             if(l.sides[sd].armies.some(function(a){return a.el===el}))return;
-            var fo=R.opp(l,sd),emp=!l.sides[fo].armies.some(function(a){return a.n>0});
-            var g=mod(V,b,function(c){sideAdd(c,x.lane,sd,el)})-V0-W.c_war-W.c_int+(emp?W.v_sp*useful(V,1):0)+tb-(fo===x.askee?W.c_betray_self:0);
+            var fo=R.opp(l,sd);
+            if(V.C.TEAM_AB&&b.prey[fo]===0)return;
+            var g=mod(V,b,function(c){sideAdd(c,x.lane,sd,el)})-V0-W.c_war-W.c_int+tb-(fo===x.askee?W.c_betray_self:0);
             if(g>bestG)bestG=g;
           });
         });
-        v=bestG>0?bestG*pAllow(V,b,x.askee,x.lane)-W.c_int_ask:bestG;
+        v=bestG>0?bestG*pAllow(V,b,x.askee,x.lane)-W.c_int_ask-passValue:bestG;
       }
       else if(x.type==='tribe'){
         if(x.tribe==='guard')v=mod(V,b,function(c){R.myLanes(c,i).forEach(function(l){l.sides[i].wall=(l.sides[i].wall||0)+1})})-V0-W.c_act;
@@ -10681,8 +10902,8 @@ function make(params){
     });
     if(!cands.length)return 0;
     var S=0,betP=0;
-    b.perms.forEach(function(z){
-      var pf=[0,1,2,3].map(function(x){return x===from?0:prior(z.id,V.know[from],from,x)}),u0=dot(D0,pf);
+    (V.C.TEAM_AB?[{w:1}]:b.perms).forEach(function(z){
+      var pf=V.C.TEAM_AB?b.goal[from]:[0,1,2,3].map(function(x){return x===from?0:prior(z.id,V.know[from],from,x)}),u0=dot(D0,pf);
       var us=cands.map(function(c){
 
         var bias=c.betray?(1-cr)*0.08:0;
@@ -10706,8 +10927,9 @@ function make(params){
     y.opts.forEach(function(x,k){
       if(x.cancel||!x.el)return;
       (x.sides||[]).forEach(function(sd){
-        var emp=!l.sides[sd.foe].armies.some(function(a){return a.n>0});
-        var g=mod(V,b,function(c){sideAdd(c,y.lane,sd.side,x.el)})-V0-W.c_war-W.c_int+(emp?W.v_sp*useful(V,1):0)+tb-(sd.betray?W.c_betray_self:0);
+        if(V.C.TEAM_AB&&b.prey[sd.foe]===0)return;
+
+        var g=mod(V,b,function(c){sideAdd(c,y.lane,sd.side,x.el)})-V0-W.c_war-W.c_int+tb-(sd.betray?W.c_betray_self:0);
         if(g>bv){bv=g;bk=k}
       });
     });
@@ -10722,8 +10944,9 @@ function make(params){
     var bk=cancelIdx>=0?cancelIdx:0,bv=0;
     y.opts.forEach(function(x,k){
       if(x.back||x.cancel||x.side==null)return;
-      var emp=!l.sides[x.foe].armies.some(function(a){return a.n>0});
-      var g=mod(V,b,function(c){sideAdd(c,y.lane,x.side,y.el)})-V0-W.c_war-W.c_int+(emp?W.v_sp*useful(V,1):0)+tb-(x.betray?W.c_betray_self:0);
+      if(V.C.TEAM_AB&&b.prey[x.foe]===0)return;
+
+      var g=mod(V,b,function(c){sideAdd(c,y.lane,x.side,y.el)})-V0-W.c_war-W.c_int+tb-(x.betray?W.c_betray_self:0);
       if(g>bv){bv=g;bk=k}
     });
     if(fn.trace)fn.trace={kind:'interveneSide',lane:y.lane,askee:y.askee,el:y.el,chosen:y.opts[bk],gain:+bv.toFixed(4)};
@@ -10738,6 +10961,7 @@ function make(params){
   function helpP(hv,intent){return 1/(1+Math.exp(intent==='attack'?W.s_k*(W.s_ba-hv):W.s_k*(hv-W.s_b)))}
 
   function talkChoice(V,y,b,i){
+    if(V.C.TEAM_AB)return 0; // No automatic claims based on elemental prey.
     if(mute)return 0;
     var talks=[];y.opts.forEach(function(x,k){if(x.type==='talk')talks.push([x,k])});
     if(!talks.length)return 0;
@@ -10791,6 +11015,7 @@ function make(params){
 
 
   function talkReply(V,y,i){
+    if(V.C.TEAM_AB){var t=V.ident[y.target];if(!t)return 1;if(y.claim&&y.claim!==t)return 2;if(y.intent==='claim')return 0;return (y.intent==='defend')===(t===V.ident[i])?0:2}
     var b=belief(V),cr=b.trust.cred[y.from],tg=y.target,knownEl=V.ident[tg];
 
     if(y.claim&&knownEl&&knownEl!==y.claim)return 2;
@@ -10811,7 +11036,10 @@ function make(params){
   function react(V,y,p,i){var o=y.opts;if(o.length<2)return 0;
     var x=y.ctx||{},b=belief(V),V0=mod(V,b,function(){}),v,cost=W.c_react;
     if(y.tribe==='noble'){v=mod(V,b,function(c){var h=findArmy(c,x.lane,x.army);if(h){h.a.n=h.a.n-1;R._d.cleanAll(c)}});cost=W.c_noble}
-    else if(y.tribe==='general')v=mod(V,b,function(c){push(c,x.lane,i,2)});
+    else if(y.tribe==='general'){
+      if(x.why!=='lowDamage'||x.damage>1||x.foe==null||b.prey[x.foe]===0)return 0;
+      v=mod(V,b,function(c){push(c,x.lane,x.side,2)})+W.general_low*b.prey[x.foe];
+    }
     else if(y.tribe==='ranger')v=mod(V,b,function(c){push(c,x.lane,i,1)});
     else if(y.tribe==='priest'){
       v=mod(V,b,function(c){var h=findArmy(c,x.lane,x.army);if(h&&h.a.faces.length){h.a.faces.shift();R._d.cleanAll(c)}});
@@ -10822,7 +11050,7 @@ function make(params){
 
   var gk='',gc=null,BW=Object.assign({},Base.DEF,Base.TRAINED,params.raw?{}:TRAINED.baseW,params.baseW||{}),drnd=R.rng(seed*6151+17);
   function gains(V,p,i){
-    var key=V.round+':'+V.turn+':'+V.pubLog.length+Object.keys(V.lanes).map(function(k){var l=V.lanes[k];return l.front.edPos+[l.a,l.b].map(function(s){return (l.sides[s].wall||0)+l.sides[s].armies.map(function(a){return a.id+'.'+a.n}).join()}).join('/')}).join('|');
+    var key=V.ident.join(',')+':'+V.round+':'+V.turn+':'+V.pubLog.length+Object.keys(V.lanes).map(function(k){var l=V.lanes[k];return l.front.edPos+[l.a,l.b].map(function(s){return (l.sides[s].wall||0)+l.sides[s].armies.map(function(a){return a.id+'.'+a.n}).join()}).join('/')}).join('|');
     if(key===gk)return gc;gk=key;
     var b=belief(V),V0=mod(V,b,function(){}),g={el:{},act:{}};
     ELS.forEach(function(el){var m=0;
@@ -10830,7 +11058,7 @@ function make(params){
         if(l.sides[s].armies.some(function(a){return a.el===el}))return;
         var foe=R.opp(l,s);
         if(s!==i&&(noIntervene||foe===i||b.prey[foe]<0.5))return;
-        var v=mod(V,b,function(c){sideAdd(c,k,s,el)})-V0-W.c_war-(s!==i?W.c_int:0);if(s!==i&&v>0)v*=W.allowP;if(v>m)m=v})});
+        var v=mod(V,b,function(c){sideAdd(c,k,s,el)})-V0-W.c_war+(s===i&&!V.firstDeploy[i][k]?W.v_sp*useful(V,1):0)-(s!==i?W.c_int:0);if(s!==i&&v>0)v*=W.allowP;if(v>m)m=v})});
       g.el[el]=m});
     g.act.guard=mod(V,b,function(c){R.myLanes(c,i).forEach(function(l){l.sides[i].wall=(l.sides[i].wall||0)+1})})-V0-W.c_act;
     var t1=R.tribeCraftTargets(V,p),t2=R.tribeFlipTargets(V);
@@ -10840,13 +11068,15 @@ function make(params){
   function cardVal(p,c,skip,g){
     var t=R.tribeOf(c),n={},nm=0;ELS.forEach(function(e){n[e]=0});p.hand.forEach(function(h){if(h===skip)return;if(R.tribeOf(h)==='nomad')nm++;else n[R.tribeEl(h)]++});
     var pr=function(e){var k=n[e]+nm;return k>=3?W.d_p3:k===2?W.d_p2:k===1?W.d_p1:W.d_p0};
-    if(t==='nomad'){var m=0,u=0;ELS.forEach(function(e){m=Math.max(m,n[e]);u=Math.max(u,g.el[e]*pr(e))});return BW.nomad_base+(m>=2?BW.nomad_pair:m===1?BW.nomad_single:0)+W.d_el*u}
+    if(t==='nomad'||t==='tavern'){var m=0,u=0;ELS.forEach(function(e){m=Math.max(m,n[e]);u=Math.max(u,g.el[e]*pr(e))});return BW.nomad_base+(m>=2?BW.nomad_pair:m===1?BW.nomad_single:0)+W.d_el*u}
     var e=R.tribeEl(c),k=n[e]+nm;
-    return 1+(k>=2?BW.c_pair:k===1?BW.c_single:0)+BW['tv_'+t]+W.d_el*g.el[e]*pr(e)+W.d_act*Math.max(0,g.act[t]||0)}
+    return 1+(k>=2?BW.c_pair:k===1?BW.c_single:0)+(BW['tv_'+t]||0)+W.d_el*g.el[e]*pr(e)+W.d_act*Math.max(0,g.act[t]||0)}
   function drawPick(V,y,p,i){var g=gains(V,p,i),av=0,am=0;
     var pr=function(e){var k=p.hand.filter(function(h){return R.canBe(h,e)}).length;return k>=3?W.d_p3:k===2?W.d_p2:k===1?W.d_p1:W.d_p0};
     ELS.forEach(function(e){av+=g.el[e]*pr(e)/4});['guard','craftsman','musician'].forEach(function(t){am+=Math.max(0,g.act[t])/8});
-    return best(y.opts,function(x){return x.blind?BW.blind+W.d_el*av+W.d_act*am+drnd()*0.2:cardVal(p,x.card,null,g)}).k}
+    var streak=y.why==='draw'&&y.total===3&&(p.flags.blindCount||0)===y.step-1;
+    var bonus=streak?W.blind_sp*useful(V,1)/(4-y.step):0;
+    return best(y.opts,function(x){return x.blind?BW.blind+bonus+W.d_el*av+W.d_act*am+drnd()*0.2:cardVal(p,x.card,null,g)}).k}
 
   function inner(V,y){
     var i=y.p,p=V.players[i],o=y.opts,b;
@@ -10858,7 +11088,7 @@ function make(params){
     case 'talkReply':return talkReply(V,y,i);
     case 'startTactic':return W.cap?best(o,function(x){return W['cv_'+x.id]||0}).k:base(V,y);
     case 'rextra':return W.cap?best(o,function(x){var q=W.cap*(W['cv_'+x.id]||0);return x.type==='learn'?3+q:x.type==='up'?2+(x.lv===2?0.3:0)+q:x.type==='swap'&&W.sw?W.sw+W.cap*((W['cv_'+x.id]||0)-(W['cv_'+x.mine]||0)):x.type==='done'?0.5:-1}).k:base(V,y);
-    case 'tribeDraw':return W.d_el||W.d_act?drawPick(V,y,p,i):base(V,y);
+    case 'tribeDraw':return drawPick(V,y,p,i);
     case 'discardDown':if(W.d_el||W.d_act){var dg=gains(V,p,i);return best(o,function(x){return -cardVal(p,x.card,x.card,dg)}).k}return base(V,y);
     case 'tribeReact':return react(V,y,p,i);
     case 'tribeCraft':b=belief(V);return best(o,function(t){return mod(V,b,function(c){craft(c,V,t)})}).k;
@@ -10871,11 +11101,11 @@ function make(params){
       var ln=V.lanes[y.lane],s=y.side!=null?y.side:(ln.a===i||ln.b===i?i:(ln.sides[ln.a].armies.some(function(a){return a.shield>0})?ln.a:ln.b));
       return x.blast?mod(V,b,function(c){var n=0;c.lanes[y.lane].sides[s].armies.forEach(function(a){if(a.shield){n=Math.max(n,a.shield)}});push(c,y.lane,s,n)})-0.01:mod(V,b,function(){})}).k;
     case 'ambush':b=belief(V);return best(o,function(x){return mod(V,b,function(c){var h=findArmy(c,x.lane,x.army);if(h&&h.a.faces.length){h.a.faces.shift();R._d.cleanAll(c)}})}).k;
-    case 'target':b=belief(V);return best(o,function(x){var q=V.players[x.p],adv=0;for(var t=0;t<4;t++)adv+=Math.abs(b.goal[x.p][t]-b.prey[t]);return (y.tac==='plunder'?Math.min(2,q.sp)*2:Math.min(2,q.hand.length))+adv*0.5}).k;
+    case 'target':b=belief(V);return best(o,function(x){if(V.C.TEAM_AB&&b.prey[x.p]===0)return -1;var q=V.players[x.p],adv=0;for(var t=0;t<4;t++)adv+=Math.abs(b.goal[x.p][t]-b.prey[t]);return (y.tac==='plunder'?Math.min(2,q.sp)*2:Math.min(2,q.hand.length))+adv*0.5}).k;
     default:return base(V,y)}}
 
   var fn=function(G,y){
-    var V=R.dualView(G,y.p),z=JSON.parse(JSON.stringify(y)),k=inner(V,z),c=z.opts[k]&&z.opts[k].cards,h=G.players[y.p].hand;
+    var V=R.dualView(G,y.p),z=JSON.parse(JSON.stringify(y)),k=inner(V,z),c=z.opts[k]&&z.opts[k].cards,h=V.players[y.p].hand;
     if(c&&y.opts[k].cards&&c.length===3&&c[0]!==c[1]&&c[1]!==c[2]&&c[0]!==c[2]&&c.every(function(q){return h.indexOf(q)>=0&&R.canBe(q,y.opts[k].el)}))y.opts[k].cards=c;
     if(stat)stat(V,y,k,{belief:belief,project:project,clone:clone,feats:feats,value:value});
     return k};
@@ -10898,7 +11128,7 @@ var ENCHANT_PREF={guard:3,craftsman:2,lord:1.5,musician:1};
 function best(opts,f){var k=0,v=-1e9;opts.forEach(function(x,i){var s=f(x,i);if(s>v){v=s;k=i}});return k}
 function make(params){
   var base=D.make(params||{});
-  function hostile(G,i){try{var e=base.explain(G,i);return function(q){return q===i?-1:(e.prey&&e.prey[q]!=null?e.prey[q]:0.5)}}catch(err){return function(q){return q===i?-1:0.5}}}
+  function hostile(G,i){if(G.C.TEAM_AB){var odds=base.explain(G,i).prey;return function(q){return odds[q]===0?-1:odds[q]}}try{var e=base.explain(G,i);return function(q){return q===i?-1:(e.prey&&e.prey[q]!=null?e.prey[q]:0.5)}}catch(err){return function(q){return q===i?-1:0.5}}}
   function laneFoe(V,lk,s){var l=V.lanes[lk];return l?(l.a===s?l.b:l.a):-1}
   var fn=function(G,y){
     if(!(y&&y.t==='ask'&&/^capx/.test(y.kind)))return base(G,y);
@@ -10972,7 +11202,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   function isTradePickPrompt(y){return !!(y&&y.p===ME&&(y.kind==='trade'||TPL[y.kind]))}
   var LANE_UI={'0-1':'br','0-3':'bl','1-2':'tr','2-3':'tl'};
   var KN=function(k){return k==='all'?'四色':R.DUAL[k]?EI(R.DUAL[k][0])+'/'+EI(R.DUAL[k][1]):EI(k)};
-  var EI=function(el){return '<span class="ei el-'+el+'">'+H.ic('i-'+el)+'</span>'},EN={wind:'風',earth:'地',water:'水',fire:'火'},TIERN={outer:'高地',mid:'中塔',inner:'防禦塔'};
+  var EI=function(el){return '<span class="ei el-'+el+'">'+H.ic('i-'+el)+'</span>'},EN={A:'A 隊',B:'B 隊',wind:'風',earth:'地',water:'水',fire:'火'},TIERN={outer:'高地',mid:'中塔',inner:'防禦塔'};
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms/speed)})}
   function P(i){return G.players[i]}
   function nmRaw(i){return P(i).order+'P'}
@@ -11040,18 +11270,48 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   var TTYPE={active:'主動',react:'反應',none:'無效果'};
 
   var FXI=function(id,cls){return H.ic('i-'+id,cls)},FXN=function(s){return '<span class="ed-fxn">'+s+'</span>'};
+  var edBrief={
+    priest:['敵片將翻','阻翻移除','對線敵片將翻面時，移除該片，取消翻面效果。'],
+    general:['傷害≤1','追加2傷','出兵結算後，對該對手造成 0 或 1 傷害，可棄將軍追加 2 傷害，不連鎖。'],
+    guard:['我方兩線','各加1盾','在自己的兩條戰線各放 1 盾。'],
+    musician:['任一軍頂','翻至另面','翻任一軍頂片。翻回正面不觸發效果。'],
+    ranger:['我片翻面','閃電穿盾刀','我方武力片翻面時，立即出 1 把穿盾刀。'],
+    noble:['他人出兵','新軍−1片','他人回合出兵含跨線，移除新軍 1 片。'],
+    craftsman:['發動頂正面','移除＋1盾','己軍正面頂片發動後移除，該線加 1 盾。'],
+    lord:['撤同色軍','每片1點','移除己方一支同色軍，每片換 1 戰略點。'],
+    nomad:['任意色','僅供出兵','出兵可補任意色，沒有族人能力。'],
+    starter:['獵物色','出兵公開','只能按本色出兵，出兵時公開初級卡顏色。'],
+    tavern:['任意色','代用族人','可補任意色或代用合法族人，使用後移出遊戲。']
+  };
+  function edCardLines(t){
+    var pip=FXI('edp-pip'),flip=FXI('edp-again'),shield=H.edMark('shield'),sp=FXI('edp-sp');
+    var rows={
+      priest:['敵'+pip+flip,'阻翻移除'],
+      musician:['任一頂'+pip,flip+'換面'],
+      ranger:['我'+pip+flip,'+1'+H.edMark('lpierce')],
+      general:['傷害≤1',FXI('ed-push','ed-push')+'+2'],
+      guard:['兩線各','+1'+shield],
+      noble:['他人出兵','新軍−1'+pip],
+      craftsman:['發動正面','移'+pip+'+1'+shield],
+      lord:['撤同色軍','每'+pip+'+1'+sp],
+      nomad:['僅供出兵',''],
+      starter:[teamMode()?'隨機色':'獵物色',teamMode()?'兩張揭隊':'出兵公開'],
+      tavern:['任意色','代用族人']
+    }[t]||edBrief[t];
+    return '<span class="ed-short ed-effect" aria-hidden="true"><span>'+rows[0]+'</span>'+(rows[1]?'<span>'+rows[1]+'</span>':'')+'</span>';
+  }
   function tribeFxHtml(t,el){var pip=FXI('edp-pip'),flip=FXI('edp-again'),sh=H.edMark('shield');
     return {priest:'敵方'+FXN(pip+flip)+'時：不翻，移除',
-      general:'我軍推過'+FXI('edp-hill')+'：再'+FXN(FXI('ed-push','ed-push')+'2'),
+      general:'出兵傷害 ≤1：對同一人追加'+FXN(FXI('ed-push','ed-push')+'2'),
       guard:'你的兩條線各'+FXN('＋1'+sh),
       musician:'任一軍隊最上片：'+FXN(flip)+'或翻回',
       ranger:'你的'+FXN(pip+flip)+'時：'+FXN('＋1'+H.edMark('lpierce')),
       noble:'對手回合出兵時：該軍'+FXN('−1'+pip),
       craftsman:'執行自己正面'+FXN('1'+pip)+'再移除它，'+FXN('＋1'+sh),
       lord:'移除自己一整支'+FXN(tribeElBadge(el||'all','ed-el-inline')+'軍隊')+'，獲得其數量的'+FXN(FXI('edp-sp')),
-      starter:'獵物色出兵卡（無能力・出兵公開）',
+      starter:teamMode()?'兩張隨機初級卡都出兵後公開隊伍':'獵物色出兵卡（無能力・出兵公開）',
       nomad:'可當任意顏色'}[t]||''}
-  function tribeFxText(t,el){return R.TRIBE_INFO[t].fx.replace('同屬性的',EN[el]?EN[el]+'屬性':'同屬性的')}
+  function tribeFxText(t,el){if(teamMode()&&t==='starter')return '隨機色，僅供出兵。兩張初級卡皆用於出兵後，向全桌公開你的隊伍。';return R.TRIBE_INFO[t].fx.replace('獵物色',teamMode()?'隨機色':'獵物色').replace('同屬性的',EN[el]?EN[el]+'屬性':'同屬性的')}
   var TICON={lord:'<path transform="translate(-9.6 -10.2) scale(1.8)" d="M7.5 17v-5h1v-1.5h1V12h1.2V9.5L12 7.5l1.3 2V12h1.2v-1.5h1V12h1v5z" fill="currentColor"/>',
     priest:'<path d="M18.5 12a6.5 6.5 0 1 1-1.9-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M18 3.5v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
     general:'<path d="M4 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -11063,14 +11323,15 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   var TICON_N={priest:'阻止翻面',general:'推進',guard:'盾',musician:'翻面',ranger:'閃電穿盾刀',noble:'棄除',craftsman:'鎚：提前出手',lord:'換戰略點'};
   function tribeAbIcon(t,cls){if(!TICON[t])return '';return '<span class="ed-tab'+(cls?' '+cls:'')+'" role="img" aria-label="能力：'+TICON_N[t]+'" title="能力：'+TICON_N[t]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+TICON[t]+'</svg></span>'}
   function tCol(c){var el=R.tribeEl(c);return el==='all'?'任意色':EN[el]}
+  function edNomadBadge(){return '<span class="ed-el-badge ed-any-color" aria-label="任意色">任意</span>'}
   function tribeElBadge(el,cls){var nm={wind:'風',earth:'地',water:'水',fire:'火',all:'任意色'}[el]||'';
     if(el==='all')return '<span class="ed-el-badge el-all'+(cls?' '+cls:'')+'" aria-hidden="true"><span class="ed-el-q">'+['wind','earth','water','fire'].map(function(e){return H.ic('i-'+e,'e-'+e)}).join('')+'</span></span>';
     return '<span class="ed-el-badge el-'+el+(cls?' '+cls:'')+'" aria-hidden="true">'+H.ic('i-'+el)+'</span>'}
   function tribeCardHtml(c,attrs,cls){var t=R.tribeOf(c),inf=R.TRIBE_INFO[t],el=R.tribeEl(c);
     return '<button type="button" class="ed-tcard ed-t-'+t+' el-'+el+(cls?' '+cls:'')+'" '+(attrs||'')+' aria-label="'+tCol(c)+' '+inf.n+'（'+TTYPE[inf.type]+'）：'+tribeFxText(t,el)+'" title="'+tCol(c)+'・'+inf.n+'（'+TTYPE[inf.type]+'）：'+tribeFxText(t,el)+'">'+
       '<img class="ed-tcard-art" src="art_pastel/cards/card_'+el+'.webp" alt="" draggable="false">'+
-      tribeElBadge(el)+
-      '<b class="ed-tcard-n">'+inf.n+'</b>'+tribeAbIcon(t)+(t==='nomad'?'':t==='starter'?'<i class="ed-tcard-ty ty-none">初級</i><span class="ed-tcard-fx">獵物色出兵卡・打出公開</span>':'<i class="ed-tcard-ty ty-'+inf.type+'">'+TTYPE[inf.type]+'</i><span class="ed-tcard-fx">'+tribeFxHtml(t,el)+'</span>')+'</button>'}
+      (t==='nomad'?edNomadBadge():tribeElBadge(el))+
+      '<b class="ed-tcard-n">'+(t==='tavern'?'酒館':inf.n)+'</b>'+tribeAbIcon(t)+(inf.type==='none'?'':'<i class="ed-tcard-ty ty-'+inf.type+'">'+TTYPE[inf.type]+'</i>')+'<span class="ed-tcard-fx">'+edCardLines(t)+'</span></button>'}
   function tribeLaneName(k){var u=LANE_UI[k];if(!u)return '戰線';
     var ab=String(k).split('-').map(Number),r=ab.map(tribeRel);
     if(ab.indexOf(ME)>=0){var o=r[ab[0]===ME?1:0];return '你和'+o+'之間'}
@@ -11146,7 +11407,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   function whoTag(i){return i===ME?'你':tribeRel(i)+' '+nm(i)}
   function tribeOwnerTag(i){return i===ME?'你的':tribeRel(i)+' '+nm(i)+' 的'}
   function tribeSelTip(){var ids=selectedIds();if(ids.length!==1)return '';var c=ids[0],t=R.tribeOf(c);if(!t)return '';var inf=R.TRIBE_INFO[t];
-    return '已選：<b>'+tCol(c)+'・'+inf.n+'</b>（'+TTYPE[inf.type]+'）'+tribeFxText(t,R.tribeEl(c))}
+    return '<b>'+inf.n+'・'+TTYPE[inf.type]+'</b> '+edBrief[t][2]}
   function tribeZone(){
     var z=$('#ed-tribe-zone');if(!z||!G.pub)return;
     var y=pending&&pending.y&&pending.y.p===ME?pending.y:null,k=y&&y.kind,drawing=k==='tribeDraw',priest=k==='tribePriest';
@@ -11155,19 +11416,19 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       if(c==null)return '<div class="ed-tz-slot empty" data-slot="'+sl+'"><span>空位</span><small>下一位回合開始補</small></div>';
       var can=(drawing||priest)&&y.opts.some(function(o){return o.slot===sl});
       return tribeCardHtml(c,'data-tz="pub" data-slot="'+sl+'"',can?'can':'')}).join('');
-    var tip=drawing?'<b>獲得第 '+y.step+'／'+y.total+' 張</b>'+(y.why==='muster'?'（召喚師）':'')+'：點公開牌拿取，或點牌庫盲抽'
+    var tip=drawing?'<b>獲得第 '+y.step+'／'+y.total+' 張</b>'+(y.why==='muster'?'（召喚師）':'')+(y.why==='muster'?'：明拿或盲抽':'：明拿或盲抽，3 張全盲抽 +1 戰略點')
       :priest?'<b>祭祀</b>：點 1 張公開牌，和這張祭祀互換'
-      :(tribeSelTip()||'每回合獲得 3 張，每張可選公開區或牌庫盲抽；公開區空位在下一位玩家回合開始補齊。');
+      :(tribeSelTip()||'每回合拿 3 張，可明拿或盲抽。全盲抽 +1 戰略點。');
     z.classList.toggle('picking',drawing||priest);
-    z.innerHTML='<header><strong>抽牌區</strong><button type="button" class="ed-tz-help" data-tz="help">族人一覽</button><span class="ed-tz-cnt">'+H.ic('i-cards')+'牌庫 <b>'+G.deck.length+'</b>・棄牌 <b>'+G.discard.length+'</b></span></header>'+
-      '<div class="ed-tz-row"><button type="button" class="ed-tz-deck'+(blindOk?' can':'')+'" data-tz="deck"'+(blindOk?'':' disabled')+' aria-label="牌庫 '+G.deck.length+' 張'+(blindOk?'，點擊盲抽':'')+'"><b>牌庫</b><em>'+G.deck.length+'</em><small>盲抽</small></button>'+cards+'</div>'+
+    z.innerHTML='<header><strong>抽牌區</strong><span class="ed-blind-sp" title="抽牌階段三張都從牌庫盲抽，抽完獲得 1 戰略點">全盲抽'+(drawing&&y.why!=='muster'?' '+(P(ME).flags.blindCount||0)+'/3':'')+' +1'+H.ic('i-edp-sp')+'</span><button type="button" class="ed-tz-help" data-tz="help">族人一覽</button><span class="ed-tz-cnt">'+H.ic('i-cards')+'牌庫 <b>'+G.deck.length+'</b>・棄牌 <b>'+G.discard.length+'</b></span></header>'+
+      '<div class="ed-tz-row"><button type="button" class="ed-tz-deck'+(blindOk?' can':'')+'" data-tz="deck"'+(blindOk?'':' disabled')+' aria-label="牌庫 '+G.deck.length+' 張'+(blindOk?'，點擊盲抽':'')+'"><b>牌庫</b><em>'+G.deck.length+'</em><small title="抽牌階段三張全盲抽，完成獲得 1 戰略點">盲抽</small></button>'+cards+'</div>'+
       '<p class="ed-tz-tip">'+tip+'</p>'}
   function tribeHand(){
     var y=pending&&pending.y&&pending.y.p===ME?pending.y:null,hot=y&&y.kind==='tribeReact'?y.opts.filter(function(z){return !z.none}).map(function(z){return z.card}):[];
     $$('#player-hand .ed-hand-card[data-id]').forEach(function(b){var c=+b.dataset.id,t=R.tribeOf(c);if(!t)return;var inf=R.TRIBE_INFO[t];
-      if(!b.querySelector('.ed-el-badge'))b.insertAdjacentHTML('beforeend',tribeElBadge(R.tribeEl(c)));
+      if(!b.querySelector('.ed-el-badge'))b.insertAdjacentHTML('beforeend',t==='nomad'?edNomadBadge():tribeElBadge(R.tribeEl(c)));
       if(t!=='nomad'&&!b.querySelector('.ed-tab'))b.insertAdjacentHTML('beforeend',tribeAbIcon(t));
-      if(!b.querySelector('.ed-htag'))b.insertAdjacentHTML('beforeend','<span class="ed-htag ty-'+inf.type+'"><b>'+inf.n+'</b>'+(t==='nomad'?'':'<i>'+TTYPE[inf.type]+'</i>')+'</span>');
+      if(!b.querySelector('.ed-htag'))b.insertAdjacentHTML('beforeend','<span class="ed-htag ty-'+inf.type+'"><b>'+(t==='tavern'?'酒館牌':inf.n)+'</b>'+(inf.type==='none'||t==='tavern'?'':'<i>'+TTYPE[inf.type]+'</i>') +edCardLines(t)+'</span>');
       b.title=tCol(c)+'・'+inf.n+'（'+TTYPE[inf.type]+'）：'+tribeFxText(t,R.tribeEl(c));b.setAttribute('aria-label',b.title);b.classList.toggle('ed-t-hot',hot.indexOf(c)>=0)})}
   function tribeOptFor(y,c){var t=R.tribeOf(c);if(t==='tavern'){for(var kt=0;kt<y.opts.length;kt++)if(y.opts[kt].tavern)return {o:y.opts[kt],k:kt,tavern:true};return null}for(var k=0;k<y.opts.length;k++){var o=y.opts[k];if(o.type==='tribe'&&o.tribe===t&&(t!=='lord'||o.el===R.tribeEl(c)))return {o:o,k:k}}return null}
   function tribeUseSync(){var b=$('#btn-act-tribe');if(!b)return;
@@ -11186,7 +11447,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     water:['複製刀：照抄對面這條線一支露出刀面的軍隊，並觸發下一片','1 把刀'],fire:['翻面；受傷時正面立即翻面','2 把刀']};
   function tribeForceRef(){var f=$('#ed-force-ref');if(!f||f.dataset.on)return;f.dataset.on='1';
     f.innerHTML='<div class="ed-fr-h"><b>3 張同色</b><span>出兵速查</span></div>'+['wind','earth','water','fire'].map(function(el){
-      return '<div class="ed-fr-c el-'+el+'" aria-label="'+EN[el]+'軍：正面 '+FR_TXT[el][0]+'；背面 '+FR_TXT[el][1]+'">'+H.ic('i-'+el)+'<span class="ed-fr-sides"><span class="ed-fr-s"><i>正</i>'+H.edFaceMarks(el,false)+'</span><span class="ed-fr-s bk"><i>反</i>'+H.edFaceMarks(el,true)+'</span></span></div>'}).join('')}
+      return '<div class="ed-fr-c el-'+el+'" aria-label="'+EN[el]+'軍：正面 '+FR_TXT[el][0]+'；背面 '+FR_TXT[el][1]+'">'+H.ic('i-'+el)+'<span class="ed-fr-sides"><span class="ed-fr-s"><i>正</i>'+H.edFaceMarks(el,false)+'</span><span class="ed-fr-s bk"><i>反</i>'+H.edFaceMarks(el,true)+'</span></span></div>'}).join('');f.appendChild($('#ed-knife-legend'))}
   function tribeForceHelp(){showInfoPop('武力片速查','3 張同色手牌（遊民可補任意色）出兵＝1 支軍隊、3 片該色武力片；每次開戰用最上面那片。',
     '<div class="ed-fr-list">'+['wind','earth','water','fire'].map(function(el){return '<div class="lv"><i>'+EN[el]+'</i><span>正面：'+FR_TXT[el][0]+'<br>背面：'+FR_TXT[el][1]+'</span></div>'}).join('')+'</div>')}
   function tribeRecruitFit(){var rc=$('#ed-recruit'),eco=$('#ed-economy');if(!rc||!eco||rc.__edUser)return;var m=eco.dataset.mode;rc.open=true;if(m!=='action'&&m!=='rextra'&&eco.scrollHeight>eco.clientHeight+1)rc.open=false}
@@ -11195,9 +11456,10 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       hm=new MutationObserver(function(){if(!TB()||busy)return;busy=true;try{tribeHand()}catch(e){console.error(e)}finally{hm.takeRecords();busy=false}});hm.observe(h,{childList:true,subtree:true})}
     watch();setInterval(function(){if(!hm)watch()},1000)})();
   var tribeSyncHand0=UI.syncHand;
-  UI.syncHand=function(){tribeSyncHand0.apply(this,arguments);if(TB()){tribeUseSync();var tp=$('#ed-tribe-zone .ed-tz-tip');var y=pending&&pending.y;if(tp&&!(y&&y.p===ME&&(y.kind==='tribeDraw'||y.kind==='tribePriest'))){var st=tribeSelTip();tp.innerHTML=st||'每回合獲得 3 張，每張可選公開區或牌庫盲抽；公開區空位在下一位玩家回合開始補齊。'}}};
+  UI.syncHand=function(){tribeSyncHand0.apply(this,arguments);if(TB()){tribeUseSync();var tp=$('#ed-tribe-zone .ed-tz-tip');var y=pending&&pending.y;if(tp&&!(y&&y.p===ME&&(y.kind==='tribeDraw'||y.kind==='tribePriest'))){var st=tribeSelTip();tp.innerHTML=st||'每回合拿 3 張，可明拿或盲抽。空位下家回合補。'}}};
   function renderTribeVictory(){
     if(DU())dualHud();else tribeHud();
+    syncPass9();
     tribeHudRest()}
   function tribeHud(){
     var p=P(ME),myT=ME%2,st=[R.tribeTeamStars(G,0),R.tribeTeamStars(G,1)],W=R.TRIBE_WIN,mine=R.tribeStarsOf(G,ME),sp=H.ic('i-edp-sp');
@@ -11216,17 +11478,17 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     tribeRecruitFit()
     $('#ed-economy').classList.remove('ed-trading')}
   function tribeHelp(){showInfoPop('族人一覽','顏色用於出兵，3 張同色；只有領主的效果也看顏色。主動＝自己出戰階段棄掉使用；反應＝任何人的回合，條件達成時棄掉使用。',
-    '<div class="ed-tribe-list">'+R.TRIBES.concat(['nomad']).map(function(t){var inf=R.TRIBE_INFO[t];return '<div class="lv"><i>'+tribeAbIcon(t,'ed-tab-inline')+inf.n+'</i><span>（'+TTYPE[inf.type]+'）'+inf.fx+'</span></div>'}).join('')+'<div class="lv"><i>顏色</i><span class="ed-el-legend">'+[['wind','風'],['earth','地'],['water','水'],['fire','火'],['all','任意色']].map(function(x){return '<span>'+tribeElBadge(x[0],'ed-el-inline')+x[1]+'</span>'}).join('')+'</span></div>'+'<div class="lv"><i>圖示</i><span class="ed-el-legend ed-fxi ed-fx-legend">'+[[FXI('edp-pip'),'武力片'],[FXI('edp-again'),'翻面'],[FXI('edp-tower'),'地標'],[FXI('ed-push','ed-push'),'推進'],[H.edMark('shield'),'盾'],[H.edMark('lpierce'),'閃電穿盾'],[FXI('edp-sp'),'戰略點']].map(function(x){return '<span><em>'+x[0]+'</em>'+x[1]+'</span>'}).join('')+'</span></div>'+'<div class="lv"><i>張數</i><span>七族人 56＋領主 4＋遊民 8＝68 張</span></div></div>')}
+    '<div class="ed-tribe-list">'+R.TRIBES.concat(['nomad','starter','tavern']).map(function(t){var inf=R.TRIBE_INFO[t];return '<div class="lv"><i>'+tribeAbIcon(t,'ed-tab-inline')+inf.n+'</i><span>（'+TTYPE[inf.type]+'）' +(teamMode()&&t==='starter'?tribeFxText(t):inf.fx)+(t==='craftsman'?'。地軍正面直接移除，不觸發翻面。':'')+'</span></div>'}).join('')+'<div class="lv"><i>顏色</i><span class="ed-el-legend">'+[['wind','風'],['earth','地'],['water','水'],['fire','火'],['all','任意色']].map(function(x){return '<span>'+tribeElBadge(x[0],'ed-el-inline')+x[1]+'</span>'}).join('')+'</span></div>'+'<div class="lv"><i>圖示</i><span class="ed-el-legend ed-fxi ed-fx-legend">'+[[FXI('edp-pip'),'武力片'],[FXI('edp-again'),'翻面'],[FXI('ed-push','ed-push'),'推進'],[H.edMark('shield'),'盾'],[H.edMark('lpierce'),'閃電穿盾'],[FXI('edp-sp'),'戰略點']].map(function(x){return '<span><em>'+x[0]+'</em>'+x[1]+'</span>'}).join('')+'</span></div>'+'<div class="lv"><i>張數</i><span>七族人 56＋領主 4＋遊民 8＝68 張</span></div></div>')}
   function tribePrompt(y){var o=y.opts;
     switch(y.kind){
     case 'interveneAsk': dualIntAsk(y);return true;
     case 'intervenePick': dualIntPickAsk(y);return true;
     case 'interveneSide': dualIntSideAsk(y);return true;
-    case 'tribeDraw': render();coach('<b>獲得第 '+y.step+'／'+y.total+' 張</b>：點抽牌區的公開牌，或點牌庫盲抽','#ed-tribe-zone');return true;
+    case 'tribeDraw': render();coach('<b>獲得第 '+y.step+'／'+y.total+' 張</b>'+(y.why==='muster'?'：明拿或盲抽':'：點公開牌或牌庫，3 張全盲抽 +1 戰略點'),'#ed-tribe-zone');return true;
     case 'tribePriest': render();coach('<b>祭祀</b>：點 1 張公開牌，和這張祭祀互換','#ed-tribe-zone');return true;
     case 'tribeReact':{var x=y.ctx||{},inf=R.TRIBE_INFO[y.tribe],c=o[1].card,multi=o.length>2;
-      var why={preflip:(x.owner===ME?'你的':whoTag(x.owner)+' 的')+EI(x.el)+'軍武力片要翻面',landmark:'你的'+EI(x.el)+'軍推到'+(x.name||'地標'),flip:'你的'+EI(x.el)+'軍武力片翻面',block:'你的地軍擋刀翻面',deploy:whoTag(x.from)+' 出兵 '+EI(x.el)+'軍（'+tribeLaneName(x.lane)+'）'}[x.why]||'條件達成';
-      render();choose('反應時機：'+inf.n+(multi?'（你有 '+(o.length-1)+' 張）':'（'+tCol(c)+'）'),(x.lane?'<i data-lane="'+x.lane+'" hidden></i>':'')+why+'。<br><b class="tg-fx">'+inf.fx+'</b>'+(multi?'<br>一次只能用 1 張；沒用的留在手上，下次條件成立還會再問。':''),['<b>不使用</b><span>'+(multi?'全部留著':'留著這張')+'</span>'].concat(o.slice(1).map(function(z){return '<b>棄掉'+(multi?tCol(z.card)+'・'+inf.n:'')+'使用</b><span class="ed-fxi">'+tribeFxHtml(y.tribe,R.tribeEl(z.card))+'</span>'})),0);if(x.lane&&G.lanes[x.lane]){var tb=$('#target-options'),pk=tb.innerHTML;tb.classList.add('ed-lg-mode');tb.innerHTML=laneMapHtml(x)+'<div class="ed-lg-extra">'+pk+'</div>'}return true}
+      var why=x.why==='lowDamage'?'本次出兵對 '+whoTag(x.foe)+' 造成 '+x.damage+' 傷害，可對其追加 2 傷害':{preflip:(x.owner===ME?'你的':whoTag(x.owner)+' 的')+EI(x.el)+'軍武力片要翻面',landmark:'你的'+EI(x.el)+'軍推到'+(x.name||'地標'),flip:'你的'+EI(x.el)+'軍武力片翻面',block:'你的地軍擋刀翻面',deploy:whoTag(x.from)+' 出兵 '+EI(x.el)+'軍（'+tribeLaneName(x.lane)+'）'}[x.why]||'條件達成';
+      render();choose('反應時機：'+inf.n+(multi?'（你有 '+(o.length-1)+' 張）':'（'+tCol(c)+'）'),(x.lane?'<i data-lane="'+x.lane+'" hidden></i>':'')+why+'。<br><b class="tg-fx">'+inf.fx+'</b>'+(multi?'<br>一次只能用 1 張；沒用的留在手上，下次條件成立還會再問。':''),['<b>不使用</b><span>'+(multi?'全部留著':'留著這張')+'</span>'].concat(o.slice(1).map(function(z){return '<b>棄掉'+(multi?tCol(z.card)+'・'+inf.n:'')+'使用</b><span class="ed-fxi">'+tribeFxHtml(y.tribe,R.tribeEl(z.card))+'</span>'})),0);if(x.why!=='lowDamage'&&x.lane&&G.lanes[x.lane]){var tb=$('#target-options'),pk=tb.innerHTML;tb.classList.add('ed-lg-mode');tb.innerHTML=laneMapHtml(x)+'<div class="ed-lg-extra">'+pk+'</div>'}return true}
     case 'rextra': render();$('#ed-recruit').open=true;UI.setFocus&&UI.setFocus('bid');
       choose('招募隊長：使用戰略點（目前 '+y.sp+' 點）','場上兩個隊長皆可選：2 點學習、1 點升級或替換同階；未用完的戰略點可保留。',o.map(function(x){
         if(x.type==='done')return '<b>保留戰略點</b><span>保留剩餘 '+x.sp+' 點</span>';
@@ -11252,7 +11514,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       $('#sheet-confirm').textContent='確認棄牌';$('#sheet-confirm').disabled=true;openSheet('discard');return true}
     case 'action': renderEdVictory();syncActionRelicUI();syncEdDeploy();UI.guide();tribeUseSync();
       var hasWar=o.some(function(x){return x.type==='war'}),hasT=o.some(function(x){return x.type==='tribe'}),hasI=o.some(function(x){return x.type==='intervene'}),hasC=o.some(function(x){return x.type==='talk'});dualActionSync();
-      if(!hasWar&&!hasT&&!hasI&&!hasC){$('#phase-bar [data-act="skip"]').classList.add('guide','blink');coach('沒有可出兵的 3 張同色，也沒有可用的主動族人，按「結束階段」')}
+      if(!hasWar&&!hasT&&!hasI&&!hasC){$('#phase-bar [data-act="skip"]').classList.add('guide','blink');coach('沒有可出兵的 3 張同色，也沒有可用的主動族人，'+(canPass9()?'按右上「不出戰」獲得 1 戰略點':'按「結束出戰」'))}
       else coach((hasWar?'選 3 張同色牌（遊民可補任意色），點左線或右線的「＋」出兵':'')+(hasWar&&hasT?'；':'')+(hasT?'選 1 張主動族人，按「用…」棄掉使用':'')+(hasI?(hasWar||hasT?'；':'')+'按「跨線介入」先問允許再選兵':'')+(hasC?(hasWar||hasT||hasI?'；':'')+'按「喊話」可主動向 AI 對話':''),'#act-row');
       return true}
     return false}
@@ -11310,23 +11572,55 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
 
   function DU(){return !!(G&&G.C&&G.C.DUAL)}
   var DST=null;
-  function dualReset(){edRelationsOpen=false;DGRAPH.mode='collapsed';DST={ioffer:[0,0,0,0],iyes:[0,0,0,0],ino:[0,0,0,0],ideploy:[0,0,0,0],betray:[0,0,0,0],starters:[[],[],[],[]],perils:0,saved:0,peek:[],talks:[]}}
+  function dualReset(){edRelationsOpen=false;TALK_UI={to:-1,intent:'defend',target:-1,claim:'none',wantEl:'none'};
+    $('#ed-me-box').classList.remove('ed-team-self');DGRAPH.mode='collapsed';DST={ioffer:[0,0,0,0],iyes:[0,0,0,0],ino:[0,0,0,0],ideploy:[0,0,0,0],betray:[0,0,0,0],starters:[[],[],[],[]],perils:0,saved:0,peek:[],talks:[]}}
   function dualPerilOf(i){return (G&&G.perils||[]).filter(function(pr){return pr.foe===i})}
   function dualPerilOnLane(k){return (G&&G.perils||[]).filter(function(pr){return pr.lane===k})}
   function dualOldBot(b){return function(G0,y){if(y.kind==='interveneAsk'||y.kind==='intervenePick'||y.kind==='interveneSide')return 0;if(y.kind==='talkReply')return 2;var V=R.dualView(G0,y.p),z=JSON.parse(JSON.stringify(y)),k=b(V,z);if(z.opts[k]&&z.opts[k].cards)y.opts[k].cards=z.opts[k].cards;return k}}
+  function teamMode(){return !!(G&&G.C.TEAM_AB)}
+  function teamMark(t){
+    return t?'<span class="ed-team-mark ed-team-'+t+'" aria-label="'+t+' 隊">'+t+'</span>':'?';
+  }
+  function teamLabel(i){
+    var t=dualIdOf(i);
+    return t?t+' 隊・'+(t===dualIdOf(ME)?'隊友':'敵隊'):'未揭露';
+  }
+  function teamInfo(){
+    var rows=G.players.filter(function(p){return p.i!==ME}).map(function(p){
+      return '<div class="lv"><i>'+nm(p.i)+'</i><span>'+teamLabel(p.i)+'・已出初級卡 '+G.starterPlayed[p.i].length+'/2'+'</span></div>';
+    }).join('');
+    showInfoPop('合作模式 · 你在 '+dualIdOf(ME)+' 隊',
+      'A、B 各兩人。任一方落敗，另一隊兩人共勝，即使隊友誤擊也一樣。兩張初級卡都實際出兵後，向全桌公開所屬隊伍。',
+      '<div class="ed-tribe-list">'+rows+'</div><p>初級卡獨立隨機，牌色與隊伍無關。喊話不算揭露。</p>');
+  }
+  function teamHud(){
+    var box=$('#ed-me-box'),me=dualIdOf(ME);
+    box.classList.remove('ed-rel-self','ed-rel-open');box.classList.add('ed-team-self');
+    box.setAttribute('aria-label','自己所屬隊伍');
+    box.innerHTML='<button class="ed-team-own" data-ed-team-info type="button"><span>我的隊伍</span>'+teamMark(me)+'<span>初級卡 '+G.starterPlayed[ME].length+'/2</span></button>';
+    $('#ed-victory').innerHTML='<button class="ed-dual-goal" data-ed-team-info type="button">'+teamMark(me)+' 隊情報</button>'+
+      '<div class="edv-opp ed-dual-opp">'+G.players.filter(function(p){return p.i!==ME}).sort(function(a,b){return a.order-b.order}).map(function(p){
+        var id=dualIdOf(p.i),txt=teamLabel(p.i);
+        return '<span data-ed-team-info data-seat="'+p.i+'" class="c-'+SEAT[p.i]+'" title="'+txt+'" aria-label="'+p.order+'P '+txt+'"><em>'+p.order+'P</em>'+
+          '<span class="ed-id-line">'+teamMark(id)+'<b class="ed-team-rel">'+(id?(id===me?'隊友':'敵隊'):'初 '+G.starterPlayed[p.i].length+'/2')+'</b></span>'+
+          '<span class="ed-counts"><u>'+H.ic('i-edp-sp')+p.sp+'</u><u>'+H.ic('i-edp-card')+p.hand.length+'</u></span></span>';
+      }).join('')+'</div>';
+    edPaintAway();dualGraphSync({});
+  }
   function dualSeen(i){return i===ME||G.over||!!G.know[ME][i]}
   function dualIdOf(i){return dualSeen(i)?G.ident[i]:null}
-  function dualBadge(el,cls){return '<span class="ed-did'+(el?' el-'+el:' unk')+(cls?' '+cls:'')+'" aria-label="'+(el?EN[el]+'身分':'身分未知')+'">'+(el?H.ic('i-'+el):'?')+'</span>'}
+  function dualBadge(el,cls){if(teamMode())return teamMark(el);return '<span class="ed-did'+(el?' el-'+el:' unk')+(cls?' '+cls:'')+'" aria-label="'+(el?EN[el]+'身分':'身分未知')+'">'+(el?H.ic('i-'+el):'?')+'</span>'}
   function dualClaims(i){var m={};if(DST)DST.talks.forEach(function(x){if(x.target===i&&x.claim)m[x.p]=x});return Object.keys(m).map(function(k){return m[k]})}
   function dualClaim(i){var c=null;if(DST)DST.talks.forEach(function(x){if(x.target===i&&x.claim&&x.p!==ME)c=x});return c}
   function dualCommon(a,b){return R.DUAL_HUNT[a].filter(function(e){return R.DUAL_HUNT[b].indexOf(e)>=0})[0]||null}
   function dualClaimBadge(el,cls){return '<span class="ed-did claim el-'+el+(cls?' '+cls:'')+'" aria-label="有人說是'+EN[el]+'，未驗證">'+H.ic('i-'+el)+'<i>?</i></span>'}
   function dualPush(i){var m=0;R.myLanes(G,i).forEach(function(l){m=Math.max(m,R.edPosition(l,i))});return m}
   function dualLeft(i){var m=0;R.myLanes(G,i).forEach(function(l){m=Math.max(m,-R.edPosition(l,i))});return R.DUAL_END-m}
-  function dualRel(i){if(i===ME)return 'me';var un=[],left=R.ELS.slice();[0,1,2,3].forEach(function(x){var e=dualIdOf(x);if(e)left.splice(left.indexOf(e),1);else un.push(x)});
-    var yes=0,no=0;(function go(k,rest,id){if(k===un.length){var t=id[i]||dualIdOf(i);R.DUAL_HUNT[G.ident[ME]].indexOf(t)>=0?yes++:no++;return}
-      rest.forEach(function(e,q){var r2=rest.slice();r2.splice(q,1);var n=Object.assign({},id);n[un[k]]=e;go(k+1,r2,n)})})(0,left,{});
-    return no===0?'prey':yes===0?'safe':'unk'}
+  function dualRel(i){
+    if(i===ME)return 'me';
+    var id=dualIdOf(i);if(!id)return 'unk';
+    return teamMode()?(id===dualIdOf(ME)?'safe':'prey'):(R.DUAL_HUNT[dualIdOf(ME)].indexOf(id)>=0?'prey':'safe')
+  }
   var DREL={prey:'獵物',safe:'不是獵物',unk:'未知'};
   var STANCE={agree:'同意',doubt:'懷疑',refuse:'拒絕'};
   var DGRAPH={mode:'collapsed',q:'water'};
@@ -11339,16 +11633,14 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     [0,1,2,3].forEach(function(s){
       if(s===ME)return;
       var el=known[s]||null,infExact=false;
-      if(!el&&unks.length===1&&rem.length===1){el=rem[0];infExact=true}
+
       if(el){
         var iH=R.DUAL_HUNT[meEl].indexOf(el)>=0,hMe=R.DUAL_HUNT[el].indexOf(meEl)>=0,cp=dualCommon(meEl,el);
         if(iH&&!hMe)out[s]={s:s,el:el,infExact:infExact,st:'prey_coop',badge:'獵·合'+EN[cp],bcls:'mt-prey',tip:'我的獵物・對'+EN[cp]+'可暫合（非固定盟友）'};
         else if(iH&&hMe)out[s]={s:s,el:el,infExact:infExact,st:'prey_mutual',badge:'互獵',bcls:'mt-mut',tip:'雙向互獵（無共同目標）'};
         else out[s]={s:s,el:el,infExact:infExact,st:'nonprey_hunter',badge:'追我·合'+EN[cp],bcls:'mt-hunt',tip:'非你獵物（他倒你輸）且追你・對'+EN[cp]+'可暫合'};
       }else{
-        var allP=rem.length>0&&rem.every(function(e){return R.DUAL_HUNT[meEl].indexOf(e)>=0});
-        if(allP)out[s]={s:s,el:null,infExact:false,st:'prey_inferred',badge:'必獵',bcls:'mt-inf',tip:'邏輯排除必為你的獵物之一（元素未分）'};
-        else out[s]={s:s,el:null,infExact:false,st:'unknown',badge:'',bcls:'',tip:'身分未知'};
+        out[s]={s:s,el:null,infExact:false,st:'unknown',badge:'',bcls:'',tip:'身分未知'};
       }
     });
     return out;
@@ -11400,7 +11692,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       '<line x1="182" y1="74" x2="138" y2="118" stroke="#ff6b57" stroke-width="1.8" stroke-dasharray="4 3" marker-start="url(#edzr)" marker-end="url(#edzr)"/>'+
       '<rect x="135" y="88" width="50" height="16" rx="4" fill="#171c28" stroke="rgba(255,107,87,.6)"/>'+
       '<text x="160" y="99" text-anchor="middle" font-size="9" font-weight="900" fill="#ff8f80">雙向互獵</text>'+nodes+'</svg>'+
-      '<div class="ed-z-q"><b>'+EN[qEl]+'塔倒下時：</b><span class="w">'+qW.map(function(e){return EN[e]}).join('＋')+' 共同獲勝</span>（<span class="l">'+qL.map(function(e){return EN[e]}).join('、')+' 落敗</span>）</div>'+
+      '<div class="ed-z-q"><b>'+EN[qEl]+'落敗時：</b><span class="w">'+qW.map(function(e){return EN[e]}).join('＋')+' 共同獲勝</span>（<span class="l">'+qL.map(function(e){return EN[e]}).join('、')+' 落敗</span>）</div>'+
       '<div class="ed-z-foot"><span>實線：單向獵殺｜紅虛線：雙向互獵</span><span>「合X」僅代表共同目標，非固定盟友</span></div></div>';
   }
   function dualGraphSync(states){
@@ -11420,7 +11712,40 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var sd=G.lanes[laneKey].sides[s],arr=sd.armies.filter(function(a){return a.n>0}).map(function(a){return EN[a.el]+a.n+'片'});
     if(sd.wall)arr.push('盾×'+sd.wall);if(sd.fort)arr.push('牧盾×'+sd.fort);
     return arr.length?arr.join('、'):'空線'}
-  function dualState(){var o={badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗（再達 10 格直接倒塔）':'主塔保護膜仍在（首次達 10 格進危塔）',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危塔(10格)':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
+  // Only public starter plays and the observer's established knowledge constrain this list.
+  function edIdentityHint(i,sr){
+    var known=dualIdOf(i),clues=Array.from(new Set(DST.starters[i]||[]));
+
+    var source=clues.length?'公開初級卡：'+clues.map(function(e){return EN[e]}).join('、'):'';
+    var claim=known?null:dualClaim(i);
+    var tip=source+(claim?' 言稱'+EN[claim.claim]+'（未驗證）':'');
+    var content;
+    if(known)content=dualBadge(known)+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'');
+    else if(clues.length){
+      content='<span class="ed-guess"><small>初</small>'+clues.map(function(e){return dualBadge(e).replace('身分','色初級卡')}).join('')+'</span>';
+    }else content=(claim?dualClaimBadge(claim.claim):dualBadge(null))+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'');
+    return {html:content,tip:tip,source:source};
+  }
+  // The pastel skin rebuilds the away summary after each board render.
+  function edPaintAway(){
+    var box=$('#ps-away-summary');
+    if(!box||box.edWatch)return;
+    function paint(){
+      box.querySelectorAll('.ps-away-pill').forEach(function(pill){
+        if(pill.children.length)return;
+        var parts=pill.textContent.split(/([1-4]P)/);
+        if(parts.length===1)return;
+        pill.replaceChildren.apply(pill,parts.map(function(part){
+          if(!/^[1-4]P$/.test(part))return part;
+          var pl=G.players.find(function(p){return p.order+'P'===part});
+          if(!pl)return part;
+          var b=document.createElement('b');b.className='ed-away-seat c-'+SEAT[pl.i];b.textContent=part;return b;
+        }));
+      });
+    }
+    box.edWatch=new MutationObserver(paint);box.edWatch.observe(box,{childList:true});paint();
+  }
+  function dualState(){var o={firstDeploy:G.firstDeploy,badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗':'保護膜有效',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危機（0 血）':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
   // Only the local element and the public victory table enter this view.
   var edRelationsOpen=false;
   function edVictoryRelations(me){
@@ -11428,8 +11753,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     function badge(el){return dualBadge(el,'ed-rel-'+el)}
     function chain(el){
       var pair=hunt[el];
-      return '<span class="ed-rel-chain"><span class="ed-rel-owner">'+badge(el)+H.ic('i-sword','ed-rel-blade')+'</span>'+
-        '<span class="ed-rel-pair">'+badge(pair[0])+badge(pair[1])+'</span></span>';
+      return '<span class="ed-rel-chain"><span class="ed-rel-owner">'+badge(el)+'</span>'+
+        '<span class="ed-rel-pair">'+H.ic('i-sword','ed-rel-blade')+badge(pair[0])+badge(pair[1])+'</span></span>';
     }
     function name(el){return EN[el]+'攻'+hunt[el].map(function(e){return EN[e]}).join('或')}
     Object.keys(hunt).forEach(function(el){
@@ -11458,18 +11783,27 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(e.key==='Escape'&&edRelationsOpen&&DU()){edRelationsOpen=false;edVictoryRelations(G.ident[ME])}
   });
   function dualHud(){
+    ['.edb-me','.edb-opp'].forEach(function(sel,j){
+      var el=$(sel),id=j?SEAT.indexOf('top'):ME;
+      if(!el)return;
+      var on=!G.shieldUsed[id];
+      el.dataset.edShield=SEAT[id];el.dataset.shieldOn=Number(on);
+      el.setAttribute('role','button');el.tabIndex=0;
+      el.setAttribute('aria-label',P(id).order+'P 保護膜'+(on?'有效':'已消耗')+'，查看規則');
+    });
+    if(teamMode())return teamHud();
     var me=G.ident[ME],hu=R.DUAL_HUNT[me],sp=H.ic('i-edp-sp'),states=dualSeatStates();
-    edVictoryRelations(me);
-    $('#ed-victory').innerHTML='<button type="button" class="ed-dual-goal" data-dg="'+(DGRAPH.mode==='zoom'?'collapsed':'zoom')+'" aria-label="目標：'+hu.map(function(e){return EN[e]}).join('或')+'的主塔倒下就贏；點開關係圖">'+hu.map(function(e){return dualBadge(e)}).join('')+'<span>'+(DGRAPH.mode==='collapsed'?'關係圖▾':'塔倒贏')+'</span></button>'+
+    edVictoryRelations(me);edPaintAway();
+    $('#ed-victory').innerHTML='<button type="button" class="ed-dual-goal" data-dg="'+(DGRAPH.mode==='zoom'?'collapsed':'zoom')+'" aria-label="目標：'+hu.map(function(e){return EN[e]}).join('或')+'落敗就贏；點開關係圖">'+hu.map(function(e){return dualBadge(e)}).join('')+'<span>'+(DGRAPH.mode==='collapsed'?'關係圖▾':'落敗即勝')+'</span></button>'+
       '<div class="edv-opp ed-dual-opp">'+G.players.filter(function(q){return q.i!==ME}).sort(function(a,b){return a.order-b.order}).map(function(q){var sr=states[q.i]||{st:'unknown',badge:'',bcls:'',tip:'未知'};
-        var cl=dualIdOf(q.i)?null:dualClaim(q.i);
-        return '<span class="c-'+SEAT[q.i]+' st-'+sr.st+'" data-dg="zoom" data-seat="'+q.i+'" title="'+sr.tip+'" aria-label="'+q.order+'P（'+tribeRel(q.i)+'）：'+(sr.el?EN[sr.el]+'身分、':cl?'有人說是'+EN[cl.claim]+'（未驗證）、':'身分未知、')+sr.tip+'、主塔剩 '+dualLeft(q.i)+' 格、戰略點 '+q.sp+'、手牌 '+q.hand.length+'"><em>'+q.order+'P</em>'+(cl?dualClaimBadge(cl.claim):dualBadge(sr.el))+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'')+'<u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span>'}).join('')+'</div>';
+        var hint=edIdentityHint(q.i,sr);
+        return '<span class="c-'+SEAT[q.i]+' st-'+sr.st+'" data-dg="zoom" data-seat="'+q.i+'" title="'+sr.tip+' '+hint.tip+'" aria-label="'+q.order+'P（'+tribeRel(q.i)+'）：'+(dualSeen(q.i)?EN[sr.el]+'身分、':'身分未揭、')+hint.tip+sr.tip+'、主血量 '+dualLeft(q.i)+' 格、戰略點 '+q.sp+'、手牌 '+q.hand.length+'"><em>'+q.order+'P</em><span class="ed-id-line">'+hint.html+'</span><span class="ed-counts"><u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span></span>'}).join('')+'</div>';
     dualGraphSync(states)}
   function dualTable(){return '<div class="ed-tribe-list">'+R.ELS.map(function(e){var w=R.ELS.filter(function(x){return R.DUAL_HUNT[x].indexOf(e)>=0});
-      return '<div class="lv'+(e===G.ident[ME]?' ed-dual-cur':'')+'"><i>'+dualBadge(e)+EN[e]+'</i><span>獵物：'+R.DUAL_HUNT[e].map(function(x){return EN[x]}).join('、')+'　｜　'+EN[e]+'塔倒下時：'+w.map(function(x){return EN[x]}).join('＋')+' 贏</span></div>'}).join('')+'</div>'}
-  function dualInfo(){var me=G.ident[ME],h=R.DUAL_HUNT[me];showInfoPop('你的身分：'+dualBadge(me)+EN[me],'任何一座主塔倒下就結算，不管是誰推倒的。<b>'+h.map(function(e){return EN[e]}).join('、')+'</b> 的主塔倒下你就贏。',
+      return '<div class="lv'+(e===G.ident[ME]?' ed-dual-cur':'')+'"><i>'+dualBadge(e)+EN[e]+'</i><span>獵物：'+R.DUAL_HUNT[e].map(function(x){return EN[x]}).join('、')+'　｜　'+EN[e]+'落敗時：'+w.map(function(x){return EN[x]}).join('＋')+' 贏</span></div>'}).join('')+'</div>'}
+  function dualInfo(){if(teamMode())return teamInfo();var me=G.ident[ME],h=R.DUAL_HUNT[me];showInfoPop('你的身分：'+dualBadge(me)+EN[me],'任一玩家落敗就結算，不管是誰推倒的。<b>'+h.map(function(e){return EN[e]}).join('、')+'</b> 落敗你就贏。',
     dualTable()+'<div class="ed-tribe-list ed-dual-known">'+G.players.filter(function(q){return q.i!==ME}).map(function(q){var e=dualIdOf(q.i),r=dualRel(q.i),bt=DST.betray[q.i]||0;
-      return '<div class="lv"><i>'+nm(q.i)+'</i><span>'+tribeRel(q.i)+'・'+(e?'你看過：'+dualBadge(e)+EN[e]:'還沒看過')+'・'+(r==='unk'?'可能是獵物，也可能不是':r==='prey'?'一定是你的獵物':'不是你的獵物，他的塔倒下你會輸')+
+      return '<div class="lv"><i>'+nm(q.i)+'</i><span>'+tribeRel(q.i)+'・'+(e?'你看過：'+dualBadge(e)+EN[e]:'還沒看過')+'・'+(r==='unk'?'可能是獵物，也可能不是':r==='prey'?'一定是你的獵物':'不是你的獵物，他落敗你會輸')+
       (DST&&DST.starters[q.i]&&DST.starters[q.i].length?'・<b style="color:#d9822b">已公開初級卡：'+DST.starters[q.i].map(function(se){return EN[se]}).join('、')+'</b>':'')+
       (bt?'・<b style="color:#c43d22">曾跨線背叛 '+bt+' 次</b>':'')+
       (e?'<br>'+(dualCommon(me,e)?'你們的共同獵物：'+dualBadge(dualCommon(me,e))+EN[dualCommon(me,e)]+'（它倒下，你們兩個一起贏）':'你們沒有共同獵物'):'')+
@@ -11496,7 +11830,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     choose('跨線介入請求：'+whoTag(y.from)+' 想介入你和 '+nm(other)+' 的戰線',
       '<b>注意：同意只允許他介入這條線，不能指定他站哪一側</b>；允許前你看不到他的牌屬性與選側，他可能幫你打 '+nm(other)+'，也<b>可能站對面直接打你（背叛）</b>，或在檢視落點後自行撤回。拒絕則零消耗。<br>'+
       '目前線況：'+(pos>=0?'你推進 +'+pos:'對方推進 +'+(-pos))+'｜你側〔'+dualSideSummary(y.lane,ME)+'〕 vs '+nm(other)+' 側〔'+dualSideSummary(y.lane,other)+'〕。<br>'+
-      nm(other)+'：'+(r==='prey'?'<b>是你的獵物</b>'+(e?'（'+EN[e]+'）':''):r==='safe'?'<b>不是你的獵物</b>'+(e?'（'+EN[e]+'）':''):'身分未知')+'；請求者 '+nm(y.from)+'：'+(fe?'你看過是 '+dualBadge(fe)+EN[fe]:'未看過身分')+(bt?'（<b style="color:#c43d22">曾背叛 '+bt+' 次</b>）':'')+'。',
+      nm(other)+'：'+(teamMode()?teamLabel(other):r==='prey'?'<b>是你的獵物</b>'+(e?'（'+EN[e]+'）':''):r==='safe'?'<b>不是你的獵物</b>'+(e?'（'+EN[e]+'）':''):'身分未知')+'；請求者 '+nm(y.from)+'：'+(fe?'你看過是 '+dualBadge(fe)+EN[fe]:'未看過身分')+(bt?'（<b style="color:#c43d22">曾背叛 '+bt+' 次</b>）':'')+'。',
       ['<b>拒絕介入</b><span>對方零消耗，此回合不能再問你這條線</span>','<b>允許介入</b><span>對方獲准後再選兵種與放置側，出兵前仍可撤回</span>'],0);
     var tb=$('#target-options'),pk=tb.innerHTML;tb.classList.add('ed-lg-mode');tb.innerHTML=laneMapHtml({lane:null})+'<div class="ed-lg-extra">'+pk+'</div>';
     var c=tb.querySelector('.ed-lg-cell[data-lane="'+y.lane+'"]');if(c)c.classList.add('hot');$('#sheet-confirm').textContent='確定'}
@@ -11564,7 +11898,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var targets=intent==='defend'?[ME]:intent==='attack'?opps.filter(function(x){return x!==to}):[ME].concat(opps.filter(function(x){return x!==to}));
     if(targets.indexOf(TALK_UI.target)<0)TALK_UI.target=targets[0];
     var tg=TALK_UI.target,truth=dualIdOf(tg);
-    if(intent==='claim'&&TALK_UI.claim==='none')TALK_UI.claim=truth||'fire';
+    if(intent==='claim'&&TALK_UI.claim==='none')TALK_UI.claim=truth||(teamMode()?'A':'fire');
     choose('桌面喊話／呼求（純對話、零耗牌、不強制調兵）',
       '可自由向一位 AI 求援、邀攻、聲稱身分（可真可假，系統標「未驗證」）與建議元素。AI 會即時口頭表態（同意／懷疑／拒絕），並於自己正常回合自主決定是否跨線或出兵。',['x'],-1);
     var tb=$('#target-options');tb.classList.add('ed-lg-mode');
@@ -11575,7 +11909,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
         return '<button type="button" class="btn ed-talk-b'+(p[0]===intent?' on':'')+'" data-tk="intent" data-v="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div></div>';
     var row3=intent==='defend'?'':'<div class="ed-talk-sec"><small>3. 討論對象</small><div class="ed-talk-row">'+targets.map(function(x){
       return '<button type="button" class="btn ed-talk-b'+(x===tg?' on':'')+'" data-tk="target" data-v="'+x+'">'+(x===ME?'你自己':P(x).order+'P')+'</button>'}).join('')+'</div></div>';
-    var claimList=(intent==='claim'?[]:[['none','不聲稱']]).concat(R.ELS.map(function(e){return [e,EN[e]+(e===truth?'(真)':'')]}));
+    var claimList=(intent==='claim'?[]:[['none','不聲稱']]).concat((teamMode()?['A','B']:R.ELS).map(function(e){return [e,EN[e]+(e===truth?'(真)':'')]}));
     var row4='<div class="ed-talk-sec"><small>'+(intent==='defend'?'3. 自稱身分（未驗證）':'4. 聲稱 '+(tg===ME?'你':P(tg).order+'P')+' 是（未驗證）')+'</small><div class="ed-talk-row">'+claimList.map(function(p){
       return '<button type="button" class="btn ed-talk-b'+(p[0]===TALK_UI.claim?' on':'')+'" data-tk="claim" data-v="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div></div>';
     var row5=intent==='claim'?'':'<div class="ed-talk-sec"><small>建議元素（可選）</small><div class="ed-talk-row">'+[['none','不指定'],['wind','風穿盾'],['earth','地防禦'],['water','水複製'],['fire','火雙刀']].map(function(p){
@@ -11591,6 +11925,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     answer(m.k);
   }
   document.addEventListener('click',function(ev){if(!DU()||!ev.target.closest)return;
+    if(teamMode()&&ev.target.closest('[data-ed-team-info],[data-dg],[data-dual]')){ev.preventDefault();ev.stopPropagation();teamInfo();return}
     var dge=ev.target.closest('[data-dg-el]');if(dge){ev.preventDefault();ev.stopPropagation();DGRAPH.q=dge.getAttribute('data-dg-el');dualGraphSync(dualSeatStates());return}
     var dg=ev.target.closest('[data-dg]');if(dg){ev.preventDefault();ev.stopPropagation();var act=dg.getAttribute('data-dg');if(act==='info'){DGRAPH.mode='collapsed';dualGraphSync(dualSeatStates());dualInfo();return}DGRAPH.mode=(act==='collapse')?'collapsed':act;dualHud();return}
     if(ev.target.id==='ed-rel-zoom'){DGRAPH.mode='collapsed';dualHud();return}
@@ -11626,19 +11961,19 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       var ch=$('#battle-ring .chip[data-id="'+e.army+'"]');if(ch){UI.fx(ch,'drop');A.float(ch,e.betrayed?'背叛介入':'跨線介入',e.betrayed?'dmg':'gain')}
       coach(nm(e.p)+' 跨線放 '+EI(e.el)+'軍在 '+nm(e.side)+' 側打 '+nm(e.foe)+(stArr.length?'（含初級卡：'+stArr.map(function(se){return EN[se]}).join('、')+'）':'')+(e.betrayed?'（背叛！）':''),'#battle-ring');await sleep(950);break}
     case 'dualPeril': DST.perils++;render();
-      log(e.p,'auto','<span class="lg-dmg">【危塔'+(e.shieldConsumed?'・消耗保護膜':'')+'】</span>'+nm(e.foe)+' 的主塔（'+tribeLaneName(e.lane)+'）首次達 10 格'+(e.shieldConsumed?'，立即消耗整局一次性保護膜並':'')+'進入危塔！給其他三人各一正常回合，將於 '+nm(e.settleP)+' 下回合開始結算。',[e.foe,e.settleP]);
-      A.float($('#battle-ring'),e.shieldConsumed?'破膜・危塔！':'危塔！','dmg');coach(nm(e.foe)+' 主塔消耗一次性保護膜並進入<b>危塔</b>！於 '+nm(e.settleP)+' 下回合開始結算（推回 ≤9 格可救，之後再達 10 即倒）','#battle-ring');await sleep(900);break;
+      log(e.p,'auto','<span class="lg-dmg">【危機'+(e.shieldConsumed?'・消耗保護膜':'')+'】</span>'+nm(e.foe)+' 的血條（'+tribeLaneName(e.lane)+'）首次達 9 格'+(e.shieldConsumed?'，立即消耗整局一次性保護膜並':'')+'進入危機！給其他三人各一正常回合，將於 '+nm(e.settleP)+' 下回合開始結算。',[e.foe,e.settleP]);
+      A.float($('#battle-ring'),e.shieldConsumed?'破膜・危機！':'危機！','dmg');coach(nm(e.foe)+' 血條消耗一次性保護膜並進入<b>危機</b>！於 '+nm(e.settleP)+' 下回合開始結算（推回 ≤8 格可救，回推不恢復保護膜）','#battle-ring');await sleep(900);break;
     case 'dualPerilPushBack': render();
-      log(e.p,'auto','【危塔反推】將 '+tribeLaneName(e.lane)+' 推回至 <b>'+e.pos+' 格</b>（原結算前若未再達 10 格即可解除危塔）。',[e.att,e.settleP]);await sleep(350);break;
+      log(e.p,'auto','【危機反推】將 '+tribeLaneName(e.lane)+' 推回至 <b>'+e.pos+' 格</b>（原結算前若未再達 9 格即可解除危機）。',[e.att,e.settleP]);await sleep(350);break;
     case 'dualPerilBack': render();
-      log(e.p,'auto','<span class="lg-dmg">【危塔再陷】</span>原結算前 '+nm(e.foe)+' 主塔再度被推到 10 格（救援失敗，仍於 '+nm(e.settleP)+' 下回合開始結算）。',[e.foe,e.settleP]);
-      coach(nm(e.foe)+' 主塔原結算前再達 10 格，救援失敗！','#battle-ring');await sleep(650);break;
+      log(e.p,'auto','<span class="lg-dmg">【危機再陷】</span>原結算前 '+nm(e.foe)+' 血條再度被推到 9 格（救援失敗，仍於 '+nm(e.settleP)+' 下回合開始結算）。',[e.foe,e.settleP]);
+      coach(nm(e.foe)+' 血條原結算前再達 9 格，救援失敗！','#battle-ring');await sleep(650);break;
     case 'dualPerilSaved': DST.saved++;render();
-      log(e.p,'auto','<span class="lg-heal">【救援成功】</span>'+nm(e.p)+' 主塔（'+tribeLaneName(e.lane)+'）已退回 '+e.pos+' 格，危塔解除未倒！',[e.att]);
-      A.float($('#battle-ring'),'危塔解除','gain');coach(nm(e.p)+' 主塔危塔解除！','#battle-ring');await sleep(750);break;
+      log(e.p,'auto','<span class="lg-heal">【救援成功】</span>'+nm(e.p)+' 血條（'+tribeLaneName(e.lane)+'）已退回 '+e.pos+' 格，危機解除！',[e.att]);
+      A.float($('#battle-ring'),'危機解除','gain');coach(nm(e.p)+' 危機解除！','#battle-ring');await sleep(750);break;
     case 'dualTalk':{DST.talks.push({p:e.p,to:e.to,intent:e.intent,target:e.target,claim:e.claim,wantEl:e.wantEl,reply:e.reply,r:G.round});
       var itxt=e.intent==='defend'?'向 '+nm(e.to)+' 求援守線':e.intent==='attack'?'邀 '+nm(e.to)+' 合推 '+nm(e.target):'向 '+nm(e.to)+' 聲稱 '+nm(e.target)+' 身分';
-      var ctxt=e.claim?'，說'+(e.target===e.p?'自己':nm(e.target))+'是 '+EI(e.claim)+EN[e.claim]+'（未驗證）':'';
+      var ctxt=e.claim?'，說'+(e.target===e.p?'自己':nm(e.target))+'是 '+(teamMode()?teamMark(e.claim):EI(e.claim))+EN[e.claim]+'（未驗證）':'';
       var wtxt=e.wantEl?'，建議派 '+EI(e.wantEl)+EN[e.wantEl]+'軍':'';
       var rtxt=' → '+nm(e.to)+' 表態：<b>'+(STANCE[e.reply]||e.reply)+'</b>';
       log(e.p,'action','喊話：'+itxt+ctxt+wtxt+rtxt+'。',[e.to,e.target]);render();
@@ -11650,12 +11985,20 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       render();await sleep(300);break;
     case 'plunderPeekDup':
       log(e.p,'auto','<span class="lg-tac">【竊盜者 Ⅲ】</span>出戰線對方（'+nm(e.q)+'）身分先前已看過，無新增情報。',[e.q]);render();await sleep(250);break;
+    case 'teamReveal':
+      render();log(e.p,'auto','【公開隊伍】兩張初級卡皆已出兵，'+nm(e.p)+' 屬於 '+teamMark(e.team)+' 隊。');
+      coach(nm(e.p)+' 公開隊伍：'+teamMark(e.team),'#ed-victory');await sleep(600);break;
     case 'dualPeek': DST.peek.push([e.p,e.q]);render();
       var _pkSrc=e.src==='plunder'?'（竊盜者 Ⅲ）':'';
+      if(teamMode()&&e.p===ME){
+        log(ME,'auto','私下查明 '+nm(e.q)+' 是 '+teamLabel(e.q)+'。',[e.q]);
+        showInfoPop('只有你能看到 · 竊盜者情報',nm(e.q)+'　'+teamMark(dualIdOf(e.q))+' '+teamLabel(e.q),'隊伍資訊已更新。');
+        await sleep(600);break;
+      }
       if(e.p===ME){var el=G.ident[e.q],r=dualRel(e.q);log(e.p,'auto',_pkSrc+'你看到 '+nm(e.q)+' 的身分：'+EI(el)+EN[el]+(r==='prey'?'，是你的獵物。':'，不是你的獵物。'),[e.q]);
-        showInfoPop('只有你看得到'+_pkSrc+'：'+nm(e.q)+' 的身分','<span class="ed-dual-peek">'+dualBadge(el,'big')+'<b>'+EN[el]+'</b></span>'+(r==='prey'?'他是你的<b>獵物</b>：他的主塔倒下，你就贏。':'他<b>不是</b>你的獵物：他的主塔倒下，你會輸。另外兩位一定都是你的獵物。'),'');await sleep(600)}
+        showInfoPop('只有你看得到'+_pkSrc+'：'+nm(e.q)+' 的身分','<span class="ed-dual-peek">'+dualBadge(el,'big')+'<b>'+EN[el]+'</b></span>'+(r==='prey'?'他是你的<b>獵物</b>：他落敗，你就贏。':'他<b>不是</b>你的獵物：他落敗，你會輸。另外兩位一定都是你的獵物。'),'');await sleep(600)}
       else{log(e.p,'auto',_pkSrc+'看了 '+nm(e.q)+' 的身分（只有他自己知道內容）。',[e.q]);coach(nm(e.p)+_pkSrc+'私下看了 '+(e.q===ME?'<b>你</b>':nm(e.q))+' 的身分','#battle-ring');await sleep(700)}break;
-    case 'dualFall': render();log(e.p,'auto',(e.secondHit?'<span class="lg-dmg">【無保護膜・直接倒塔】</span>':'')+'推倒 '+nm(e.foe)+' 的主塔！'+nm(e.foe)+' 是'+EI(G.ident[e.foe])+EN[G.ident[e.foe]]+'，獲勝：'+(e.winners.map(function(w){return nm(w)+'（'+EN[G.ident[w]]+'）'}).join('＋'))+'。',[e.foe].concat(e.winners));A.float($('#battle-ring'),'主塔倒下','word');await sleep(900);break}}
+    case 'dualFall': render();log(e.p,'auto',(e.secondHit?'<span class="lg-dmg">【無保護膜・直接落敗】</span>':'')+'推倒 '+nm(e.foe)+' 的血條！'+nm(e.foe)+' 是'+(teamMode()?teamMark(G.ident[e.foe]):EI(G.ident[e.foe]))+EN[G.ident[e.foe]]+'，獲勝：'+(e.winners.map(function(w){return nm(w)+'（'+EN[G.ident[w]]+'）'}).join('＋'))+'。',[e.foe].concat(e.winners));A.float($('#battle-ring'),'落敗','word');await sleep(900);break}}
 
 
   function dualChart(){var pts=HIST.concat([{round:G.round,t:totals()}]),n=pts.length,W=300,Hh=120,top=R.DUAL_END+1;
@@ -11664,10 +12007,11 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       G.players.map(function(p){return '<polyline class="c-'+SEAT[p.i]+(p.i===ME?' me':'')+'" points="'+pts.map(function(x,k){return X(k).toFixed(1)+','+Y(x.t[p.i]).toFixed(1)}).join(' ')+'"/>'}).join('')+'</svg>'}
   function dualEnd(){
     var f=G.fallen,tu=G.stats.tribeUse||{},ord=G.players.slice().sort(function(a,b){return (G.winners.indexOf(b.i)>=0)-(G.winners.indexOf(a.i)>=0)||(a.i===f)-(b.i===f)||a.order-b.order});
-    var li=ord.map(function(p){var w=G.winners.indexOf(p.i)>=0;return '<li class="c-'+SEAT[p.i]+(p.i===ME?' me':'')+'"><i>'+(w?'勝':'')+'</i>'+H.pl({seat:SEAT[p.i],order:p.order},p.i===ME)+dualBadge(G.ident[p.i])+'<span class="ed-dual-eid">'+EN[G.ident[p.i]]+'　獵物 '+R.DUAL_HUNT[G.ident[p.i]].map(function(e){return EN[e]}).join('、')+'</span>'+(p.i===ME?'<span class="you">你</span>':'')+'<b>'+(p.i===f?'主塔倒下':'塔剩 '+dualLeft(p.i))+'</b></li>'}).join('');
+    var li=ord.map(function(p){var w=G.winners.indexOf(p.i)>=0;return '<li class="c-'+SEAT[p.i]+(p.i===ME?' me':'')+'"><i>'+(w?'勝':'')+'</i>'+H.pl({seat:SEAT[p.i],order:p.order},p.i===ME)+dualBadge(G.ident[p.i])+'<span class="ed-dual-eid">'+(teamMode()?EN[G.ident[p.i]]:EN[G.ident[p.i]]+'　獵物 '+R.DUAL_HUNT[G.ident[p.i]].map(function(e){return EN[e]}).join('、'))+'</span>'+(p.i===ME?'<span class="you">你</span>':'')+'<b>'+(p.i===f?'落敗':'血量 '+dualLeft(p.i))+'</b></li>'}).join('');
     var td=function(fn){return G.players.map(function(p){return '<td>'+fn(p)+'</td>'}).join('')};
     var rows='<tr><th>看過誰</th>'+td(function(p){return DST.peek.filter(function(x){return x[0]===p.i}).map(function(x){return P(x[1]).order+'P'}).join('、')||'·'})+'</tr><tr><th>跨線 請求／成功／背叛</th>'+td(function(p){return DST.ioffer[p.i]+'／'+DST.ideploy[p.i]+'／'+DST.betray[p.i]})+'</tr><tr><th>喊話聲稱</th>'+td(function(p){return DST.talks.filter(function(x){return x.p===p.i&&x.claim}).map(function(x){return '<span class="ed-dual-said">'+(x.target===p.i?'自稱':P(x.target).order+'P')+dualBadge(x.claim)+(x.claim===G.ident[x.target]?'真':'假')+'</span>'}).join('')||'·'})+'</tr><tr><th>戰略點</th>'+td(function(p){return p.sp})+'</tr><tr><th>隊長</th>'+td(function(p){return p.tactics.map(function(t){return D.TACTICS[t.id].n+D.ROMAN[t.lv-1]}).join('<br>')||'·'})+'</tr>';
-    var why=f>=0?nm(G.toppler)+' 推倒 '+nm(f)+' 的主塔（'+EN[G.ident[f]]+'）→ '+G.winners.map(function(w){return nm(w)+EN[G.ident[w]]}).join('＋')+' 共同獲勝':'60 回合都沒有主塔倒下，無人獲勝';
+    var why=f>=0?nm(G.toppler)+' 推倒 '+nm(f)+' 的血條（'+EN[G.ident[f]]+'）→ '+G.winners.map(function(w){return nm(w)+EN[G.ident[w]]}).join('＋')+' 共同獲勝':'60 回合都無人落敗，無人獲勝';
+    if(teamMode()&&f>=0)why=nm(G.toppler)+' 推倒'+(G.ident[G.toppler]===G.ident[f]?'同隊 ':' ')+nm(f)+' 的血條。'+EN[G.ident[f]]+'全隊落敗，'+EN[G.ident[G.winners[0]]]+'的 '+WNM()+' 共同獲勝。';
     var html='<div id="end-overlay"><div class="end-card panel"><div class="end-hd '+(WON()?'win':'')+'"><b>'+(WON()?'勝利':f>=0?WNM()+' 獲勝':'無人獲勝')+'</b><span>第 '+G.round+' 回合結束</span></div><p class="ed-dual-why">'+why+'</p>'+
       '<ol class="end-rank">'+li+'</ol><h4>各家狀態</h4><table class="end-src"><tr><th></th>'+G.players.map(function(p){return '<th>'+H.pl({seat:SEAT[p.i],order:p.order},p.i===ME)+'</th>'}).join('')+'</tr>'+rows+'</table>'+
       '<h4>族人使用次數（全場）</h4><table class="end-src"><tr>'+R.TRIBES.map(function(t){return '<th>'+R.TRIBE_INFO[t].n+'</th>'}).join('')+'</tr><tr>'+R.TRIBES.map(function(t){return '<td>'+(tu[t]||'·')+'</td>'}).join('')+'</tr></table>'+
@@ -11704,8 +12048,15 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   document.addEventListener('click',function(event){
     var toggle=event.target.closest('#ed-show-levels');
     if(toggle){var expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));toggle.textContent=expanded?'查看Ⅱ、Ⅲ階':'收合Ⅱ、Ⅲ階';$$('.ed-higher-levels').forEach(function(el){el.hidden=expanded});return}
-    var tick=event.target.closest('[data-ed-step]');
-    if(tick)showInfoPop(tick.dataset.edStep+' 格',tick.getAttribute('aria-label'),'');
+    var tick=event.target.closest('[data-ed-shield]');
+    if(tick&&G){
+      var seatId=SEAT.indexOf(tick.dataset.edShield);
+      if(seatId<0)return;
+      showInfoPop(P(seatId).order+'P · 保護膜'+(G.shieldUsed[seatId]?'已消耗':'有效'),
+        '兩線共用一次。任一線首次歸零即破膜，進入危機。原進攻者下回合開始，該線仍為零即落敗，否則解除危機。',
+        '回推不恢復保護膜。危機中另一線歸零，或解除後再歸零，都立即落敗。');
+      return;
+    }
 
     var ac=!tick&&event.target.closest('#battle-ring .ed-army[data-id]');
     if(ac&&G&&G.lanes){var aid=+ac.dataset.id,arm=null;
@@ -11714,6 +12065,10 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
         var row=function(lbl,back){return '<div class="ed-face-pop"><b>'+lbl+'</b> '+H.edFaceMarks(arm.el,back)+'</div>'};
         var pcs=arm.faces.map(function(b,k){return (k===0?'▶ ':'')+'第 '+(k+1)+' 片：'+(b?'背面':'正面')}).join('<br>');
         showInfoPop(NMx+'軍（剩 '+arm.faces.length+' 片）',row('正面',false)+row('背面',true)+'<div class="ed-face-pop-list">'+(pcs||'沒有武力片')+'<br><small>▶ 為下次開戰使用的那片</small></div>','')}}
+  });
+  document.addEventListener('keydown',function(ev){
+    var t=ev.target.closest('[data-ed-shield][role="button"]');
+    if(t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();t.click()}
   });
   function edDeployOptions(key){
     var y=pending&&pending.y, cards=selectedIds();
@@ -11743,11 +12098,22 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   }
   document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='ed-away-lines')drawEdAway()},true);
   window.addEventListener('resize',function(){drawEdV();drawEdAway()});
+  function canPass9(){
+    return G&&pending&&pending.y.p===ME&&pending.y.kind==='action'&&!P(ME).flags.deployed&&pending.y.opts.some(function(o){return o.type==='pass'})
+  }
+  function syncPass9(){
+    var box=$('#ed-victory');if(!box)return;
+    var b=box.querySelector('#ed-pass-nine'),show=!!canPass9();
+    box.classList.toggle('ed-can-pass',show);
+    if(!show){if(b)b.remove();return}
+    if(!b)box.insertAdjacentHTML('beforeend','<button type="button" id="ed-pass-nine" title="本階段未出兵，結束出戰獲得 1 戰略點" aria-label="不出戰，獲得1戰略點">不出戰<small>獲得1戰略點</small></button>');
+  }
   function syncEdDeploy(){
     if(!G)return;
     drawEdV();drawEdAway();
     var end=$('#phase-bar [data-act="skip"]');
     if(end)end.innerHTML=H.ic('i-skip')+(pending&&pending.y.p===ME&&pending.y.kind==='action'?'結束出戰':'結束階段');
+    syncPass9();
     $$('[data-ed-deploy]').forEach(function(button){
       var key=button.dataset.edDeploy, options=edDeployOptions(key), lane=G.lanes[key], foe=P(R.opp(lane,ME));
       var active=pending&&pending.y.p===ME&&pending.y.kind==='action';
@@ -11786,6 +12152,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     t.title='抵達 '+topSt+'★ 得 +'+eb+' 分'+(w?'（首達得分片已被領取）':first?'（首位額外 +'+first+' 分）':'')})}
 
   function renderSkip(){var y=pending&&pending.y;
+    syncPass9();
     [['trade','#trade-board',G.tracks?null:'跳過傭兵貿易'],['bid','#bid-board','不出價'],['tactic','#tactic-board','不調整隊長']].forEach(function(x){var b=$(x[1]+' .phase-skip');
       var on=x[2]&&y&&y.p===ME&&y.kind===x[0];if(on&&!b){$(x[1]).insertAdjacentHTML('beforeend','<button class="tag-btn brass phase-skip" data-skip="'+x[0]+'">'+x[2]+' ›</button>')}else if(!on&&b)b.remove()})}
   function renderKeep(){G.players.forEach(function(p){var k=$('#seat-'+SEAT[p.i]+' .keep-army');if(k)k.innerHTML=p.keep.map(function(a){return H.chip({el:a.el,n:a.n,fresh:a.tokens,shield:a.shield||0,id:a.id})}).join('')})}
@@ -12076,7 +12443,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     case 'bidSkip': if(e.p===ME){log(e.p,'外交','手牌或金幣不足，目前無可出價的外交卡，略過出價。');coach('無符合條件的外交卡，略過出價');await sleep(500)} break;
     case 'rgoal': log(e.p,'auto','研發：勝利需求 −'+e.n+'。');render();await sleep(350);break;
     case 'rcup': A.float(seatStat(e.p,'cup'),'+雷印','gain');render();await sleep(350);break;
-    case 'sp': A.float(seatStat(e.p,'sp'),'+'+e.n,'sp');if(e.why)log(e.p,'auto',e.why+'：戰略點 <b>+'+e.n+'</b>。');render();await sleep(350);break;
+    case 'sp': A.float(seatStat(e.p,'sp'),'+'+e.n,'sp');var reason9=({firstDeploy:'本線首次出兵',noDeploy:'本回合不出戰',blind:'三張全盲抽'})[e.source]||e.why;if(reason9)log(e.p,'auto',reason9+'：戰略點 <b>+'+e.n+'</b>。');render();await sleep(350);break;
     case 'rpt': A.float(seatStat(e.p,'score'),'+'+e.n,'gain');log(e.p,'auto','外交卡獎勵 <span class="lg-gain">+'+e.n+' 分</span>。');render();await sleep(350);break;
     case 'undefended':{log(e.p,'war','對面無人防守，從傭兵貿易軌拿 1 張（'+KN(R.kindOf(e.card))+'）。');
       var uel=R.elOf(e.card),usrc=tradeAnchor(uel),udst=playerAnchor(e.p);
@@ -12169,12 +12536,12 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       render();break;
     case 'setupDone': render();break;
     case 'tribeTake': case 'tribeRefill': case 'tribeUse': case 'tribeNoble': case 'tribeLost': case 'tribeWin': case 'stealSP': case 'invSkip': case 'tribePriestStop': case 'tribeCraft': case 'tribeLord': await tribeEv(e);break;
-    case 'interveneOffer': case 'interveneAccept': case 'interveneRefuse': case 'interveneCancel': case 'interveneBlocked': case 'interveneDeploy': case 'plunderSP': case 'plunderPeekDup': case 'dualTalk': case 'dualPeek': case 'dualPeril': case 'dualPerilPushBack': case 'dualPerilBack': case 'dualPerilSaved': case 'dualFall': await dualEv(e);break;
+    case 'interveneOffer': case 'interveneAccept': case 'interveneRefuse': case 'interveneCancel': case 'interveneBlocked': case 'interveneDeploy': case 'plunderSP': case 'plunderPeekDup': case 'dualTalk': case 'teamReveal': case 'dualPeek': case 'dualPeril': case 'dualPerilPushBack': case 'dualPerilBack': case 'dualPerilSaved': case 'dualFall': await dualEv(e);break;
     case 'end':{var cur=curTurn();cur.end=totals();cur.endGoal=goals();render();$('#coach').classList.remove('show');
       var wp=P(G.winner);
       if(window.BGM)BGM.stop(2800);
       if(WON()&&UI.anim.celebrate)UI.anim.celebrate();
-      if(DU()){await UI.anim.banner(WON()?'勝利！':G.winners.length?WNM()+' 獲勝':'無人獲勝','第 '+G.round+' 回合'+(G.fallen>=0?' · '+nmRaw(G.fallen)+'（'+EN[G.ident[G.fallen]]+'）的主塔倒下':'（回合上限）'));showEnd();break}
+      if(DU()){await UI.anim.banner(WON()?'勝利！':G.winners.length?WNM()+' 獲勝':'無人獲勝','第 '+G.round+' 回合'+(G.fallen>=0?' · '+nmRaw(G.fallen)+'（'+EN[G.ident[G.fallen]]+'）落敗':'（回合上限）'));showEnd();break}
       if(G.C.TRIBE){await UI.anim.banner(WON()?'勝利！':WNM()+' 獲勝','第 '+G.round+' 回合 · 隊伍持有 '+R.tribeTeamStars(G,G.winner%2)+'★'+(G.timeout?'（回合上限）':''));showEnd();break}
       await UI.anim.banner(WON()?'勝利！':WNM()+' 獲勝','第 '+G.round+' 回合 · 現有 '+R.winTotal(wp,G)+' ≥ 聲望 '+wp.winGoal);showEnd();break;}
     default: render();
@@ -12232,8 +12599,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     p.classList.add('open');p.setAttribute('aria-hidden','false');
   }
   function closeInfoPop(){var p=$('#info-pop');if(p){p.classList.remove('open');p.setAttribute('aria-hidden','true')}}
-  function answer(k){closeInfoPop();var p=pending;pending=null;actionChoice=null;if(p&&isTradePickPrompt(p.y))tradeManual=null;var tbp=$('#trade-board');if(tbp){tbp.classList.remove('picking');var tpq=tbp.querySelector('.plaque');if(tpq){tpq.textContent='傭兵貿易';tpq.classList.remove('flash')}}var rb=$('#recruit-board');if(rb)rb.classList.remove('has-sel');$('#bottom-sheet').classList.remove('rex-mode');$('#sheet-confirm').style.display='';$('#sheet-confirm').textContent='確認';$('#sheet-confirm').disabled=false;$$('.blink').forEach(function(n){n.classList.remove('blink')});$('#view-game').classList.remove('picking');renderSkip();syncActionRelicUI();UI.closeSheet();$('#coach').classList.remove('show');p.res(k)}
-  function openSheet(m){var bs=$('#bottom-sheet');bs.dataset.mode=m;bs.classList.remove('mini','rex-mode');
+  function answer(k){closeInfoPop();var p=pending;pending=null;actionChoice=null;if(p&&isTradePickPrompt(p.y))tradeManual=null;var tbp=$('#trade-board');if(tbp){tbp.classList.remove('picking');var tpq=tbp.querySelector('.plaque');if(tpq){tpq.textContent='傭兵貿易';tpq.classList.remove('flash')}}var rb=$('#recruit-board');if(rb)rb.classList.remove('has-sel');$('#bottom-sheet').classList.remove('rex-mode','ed-response');$('#sheet-confirm').style.display='';$('#sheet-confirm').textContent='確認';$('#sheet-confirm').disabled=false;$$('.blink').forEach(function(n){n.classList.remove('blink')});$('#view-game').classList.remove('picking');renderSkip();syncActionRelicUI();UI.closeSheet();$('#coach').classList.remove('show');p.res(k)}
+  function openSheet(m){var bs=$('#bottom-sheet');bs.classList.toggle('ed-response',!!(pending&&pending.y.kind==='tribeReact'&&m==='target'));bs.dataset.mode=m;bs.classList.remove('mini','rex-mode');
     if(!$('#sheet-mini')){var bt=document.createElement('button');bt.type='button';bt.id='sheet-mini';bt.className='btn ghost sm';bs.appendChild(bt);
       bt.addEventListener('click',function(ev){ev.stopPropagation();var on=bs.classList.toggle('mini');bt.textContent=on?'展開':'隱藏 ▾'})}
     UI.openSheet()}
@@ -12410,8 +12777,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var o=y.opts;
     switch(y.kind){
     case 'capxSelect': {
-      var states={used:'本回合已使用',blocked:'目前無合法效果',passive:'招募／升級時生效'};
-      choose('出兵後選擇隊長','點選一位立即使用，或跳過留待本回合下次出兵。',y.cards.map(function(c){
+      var states={declined:'本次略過，後續出兵可用',used:'本回合已使用',blocked:'目前無合法效果',passive:'招募／升級時生效'};
+      choose(y.again?'再使用一位隊長？':'出兵後選擇隊長','每次選一位，結算後可再選。跳過只結束本次選將。',y.cards.map(function(c){
         var d=D.TACTICS[c.id],text=states[c.state]||(c.id==='tavern'?'翻開並補拿萬用牌':(c.hidden?'翻開並發動':'發動'));
         return '<b>'+d.n+' '+D.ROMAN[c.lv-1]+'</b><span>'+d.lv[c.lv-1]+'</span><strong>'+text+'</strong>';
       }),0,y.cards.map(function(c){return c.state!=='ready'}));
@@ -12769,7 +13136,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       );
       return}
 
-    if(G&&canInspect()&&!(y&&y.kind==='tactic')&&(el=t.closest('.tcard[data-tac],.tac[data-tac]'))){stop();
+    if(G&&(canInspect()||(y&&y.kind==='tribeReact'&&t.closest('#player-tactics')))&&!(y&&y.kind==='tactic')&&(el=t.closest('.tcard[data-tac],.tac[data-tac]'))){stop();
       var tid=el.dataset.tac, td=D.TACTICS[tid];
       if(td){
         var meP=P(ME), ownT=meP.tactics.filter(function(x){return x.id===tid})[0];
@@ -12953,6 +13320,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(y.kind==='bid'&&t.closest('#bid-cancel')){stop();UI.closeSheet();prompt(y);return}
     if(y.kind==='bid'&&t.closest('#sheet-confirm')){stop();var bk=+$('#bottom-sheet').dataset.bidk;if(bk>0)answer(bk);return}
 
+    if(t.closest('#ed-pass-nine')){stop();if(canPass9())answer(y.opts.findIndex(function(o){return o.type==='pass'}));return}
     if(t.closest('#phase-bar [data-act="skip"]')){stop();
       if(G.tracks&&y.kind==='trade'){coach('傭兵貿易階段一定要拿牌：拿 1 張可以得分');setTimeout(function(){if(pending&&pending.y===y)prompt(y)},1500)}
       else if(y.kind==='trade'||y.kind==='tactic'||y.kind==='action'||y.kind==='bid')answer(0);
@@ -13214,7 +13582,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       var T=window.__trace=window.__trace||[];T.push((y.t==='ask'?'ask:'+y.kind+':p'+y.p:'ev:'+y.ev));if(T.length>30)T.shift();
       if(y.t==='ask'){
         if(y.p===ME){render();ans=await ask(y);try{edLaneFlash()}catch(e){}if(y.kind==='tribeReact'&&!(ans>0))try{log(y.p,'auto','有問你是否發動【'+R.TRIBE_INFO[y.tribe].n+'】：選擇不使用')}catch(e){}}
-        else{await sleep(y.kind==='action'?500:250);ans=AIS[y.p](G,y)}
+        else{await sleep(y.kind==='action'?500:250);ans=AIS[y.p](R.dualView(G,y.p),y)}
       } else {try{await onEv(y)}catch(err){T.push('ERR '+err.message);throw err}}
       T.push('ok');
       res=it.next(ans);
@@ -13237,12 +13605,12 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var chkCS=$('#chk-coop-split'), coopSplit=!!(chkCS&&chkCS.checked), coopMode=coopSplit;
     var chkPP=$('#chk-push-plus'), pushPlus=!!(chkPP&&chkPP.checked);
     coopSplit=true;coopMode=true;pushPlus=false;snatchMode=false;
-    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
+    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,TEAM_AB:$('#ed-team').checked,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
     if(D&&D.setTestMode2)D.setTestMode2(testMode2);
     var vg=$('#view-game');if(vg){vg.dataset.testMode=testMode?'1':'';vg.dataset.testMode2=testMode2?'1':'';vg.dataset.snatch=snatchMode?'1':'';}
     var actPh=$('#phase-bar .phase[data-phase="action"]');
     if(actPh)actPh.dataset.hint='3 張同色出兵，或棄單張用族人效果';PH_META.trade.n='獲得';
-    var seed=sd||(Date.now()%1e9)|0;window.__seed=seed;G=R.newGame(seed,cfg);window.__G=G;window.__render=function(){render()};dualReset();AIS=[0,1,2,3].map(function(i){if(G.C.DUAL&&window.DualAI)return /[?&]dualai=v4/.test(location.search)?dualOldBot(TribeAI.make({seed:seed*4+i})):(window.DualAICapx?DualAICapx.make({seed:seed*4+i}):DualAI.make({seed:seed*4+i}));if(G.C.TRIBE&&window.TribeAI)return TribeAI.make({seed:seed*4+i,old:/[?&]tribeai=old/.test(location.search),v3:/[?&]tribeai=v3/.test(location.search)});return window.AI?AI.make(Object.assign({seed:seed*4+i},AI.edPersona(G.C,i))):function(G,y){return bot(y)}});
+    var seed=sd||(Date.now()%1e9)|0;window.__seed=seed;G=R.newGame(seed,cfg);window.__G=G;window.__render=function(){render()};dualReset();AIS=[0,1,2,3].map(function(i){if(G.C.DUAL&&window.DualAI)return (window.DualAICapx?DualAICapx.make({seed:seed*4+i}):DualAI.make({seed:seed*4+i}));if(G.C.TRIBE&&window.TribeAI)return TribeAI.make({seed:seed*4+i,old:/[?&]tribeai=old/.test(location.search),v3:/[?&]tribeai=v3/.test(location.search)});return window.AI?AI.make(Object.assign({seed:seed*4+i},AI.edPersona(G.C,i))):function(G,y){return bot(y)}});
     UI.showView('view-game');render();if(window.BGM)BGM.start(1);
     loop().catch(function(err){console.error(err);coach('發生錯誤：'+err.message)}).then(function(){running=false});
   }
@@ -13252,7 +13620,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
 
 
   var PH_IC={'開戰':'i-clash','傭兵貿易':'i-trophy','準備':'i-recruit','行動':'i-sword','外交':'i-research','技能':'i-star','聖物':'i-relic'};
-  var MAJOR=/^(第一個到|出戰|請求 |允許 |拒絕 |跨線出兵|喊話|看了|你看到|【危塔|【救援|推倒|打 .+?【|推進 |摧毀|推過|攻破|打退|擊潰|克制|被 .{1,4} 的軍隊克制|觸發 隊長|解鎖技能|獲得|外交軌|得標外交卡|學會|升級|替換為|轉升為|換取聖物|用掉 1 份雷印|溢出|對面無人防守|堡壘換分|失去|【)/;
+  var MAJOR=/^(第一個到|出戰|請求 |允許 |拒絕 |跨線出兵|喊話|看了|你看到|【危機|【救援|推倒|打 .+?【|推進 |摧毀|推過|攻破|打退|擊潰|克制|被 .{1,4} 的軍隊克制|觸發 隊長|解鎖技能|獲得|外交軌|得標外交卡|學會|升級|替換為|轉升為|換取聖物|用掉 1 份雷印|溢出|對面無人防守|堡壘換分|失去|【)/;
   function isMajor(html){return MAJOR.test(plain(html))}
   function entryAffectsMe(e){return e.i===ME||(e.affects&&e.affects.indexOf(ME)>=0)}
   var logFilter='all';
@@ -14399,8 +14767,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
           }
           if (!laneVis || !activeLane) break;
           var depLn = laneNode(activeLane);
-          var emptySpBadge = mine && depLn && depLn.querySelector('.ed-empty-sp.on');
-          var emptySpPt = emptySpBadge ? relBox(emptySpBadge) : null;
+
           var depPt = laneSideCenter(activeLane, mine);
           if (depPt) {
             setTimeout(function () {
@@ -14409,18 +14776,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
               spawnLandingDust(depPt, dur(380, mine, speed));
             }, dur(190, mine, speed));
           }
-          if (emptySpPt) {
-            ctx.emptySpFlownAt = Date.now();
-            var meHud = visibleHudEl(ME, SEAT, ME);
-            var meHudPt = relBox(meHud);
-            if (meHudPt) {
-              setTimeout(function () {
-                flyOrb(emptySpPt, meHudPt, 'sp', '✦ +1 空線', dur(400, true, speed), -48, 0).then(function () {
-                  triggerClass(meHud, 'pfx-hud-pop', 380);
-                });
-              }, dur(220, true, speed));
-            }
-          }
+
           break;
         }
 
@@ -15035,7 +15391,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
         case 'first6':
         case 'rgoal': {
 
-          if (e.ev === 'sp' && mine && (Date.now() - ctx.emptySpFlownAt) < 550) break;
+
           var gEl = visibleHudEl(e.p, SEAT, ME);
           var gPt2 = relBox(gEl);
           if (gEl && gPt2 && e.n) {
