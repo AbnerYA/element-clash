@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>元素爭霸・雙獵物暗盟版（9 格・雙模式戰略版）</title>
+<title>元素爭霸・雙獵物暗盟版（9 格・將軍開戰修正版）</title>
 <style>
 
 :root{
@@ -1457,6 +1457,8 @@ svg.ic{width:1em;height:1em;fill:currentColor;flex:none;display:inline-block;ver
 #ed-recruit-cards .tac-slot .tcard.empty{align-items:center;justify-content:center;min-height:4.4em;color:#7e8699;font:700 .8em var(--sans);letter-spacing:.08em;background:rgba(12,15,22,.45);box-shadow:none}
 .tcard .tn{display:flex;align-items:center;gap:.28em;padding-right:4.1em;font-size:1em;line-height:1.18}
 .tcard .tn .tn-txt{flex:none}
+.tac-q{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;min-width:15px;border-radius:50%;border:1px solid rgba(255,220,130,.72);background:rgba(40,32,20,.78);color:#ffe49c;font:800 10px/1 var(--sans);letter-spacing:0;cursor:help;vertical-align:middle;margin-left:.22em;transition:background .15s,transform .15s}
+.tac-q:hover,.tac-q:focus-visible{background:#ffd257;color:#1e160a;transform:scale(1.12);outline:none}
 .tcard .tn .tpot{position:static;right:auto;bottom:auto;display:inline-flex;align-items:center;gap:.12em;padding:.06em .32em;border-radius:.55em;
   font:700 .72em/1.15 var(--num);letter-spacing:0;color:#969ba8;background:rgba(10,12,18,.82);border:1px solid #4d5364;white-space:nowrap}
 .tcard .tn .tpot.on{color:#ffd77a;border-color:#ffd77a;background:rgba(255,215,122,.14)}
@@ -4423,6 +4425,14 @@ body.theme-pastel #view-game #ed-victory .ed-dual-opp>span{flex:1 1 0;min-width:
 body.theme-pastel #view-game #ed-victory .ed-dual-opp .p-opp-av{display:none!important}
 body.theme-pastel #view-game #ed-victory .ed-dual-opp em{border:0;padding:0 1px;background:transparent!important;font-size:10px!important}
 body.theme-pastel #view-game #ed-victory .ed-dual-opp .ed-did{width:16px;height:16px;font-size:10px}
+#view-game #ed-victory.ed-dual-hidden{display:none!important}
+.ed-map-id{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:rgba(248,242,226,.94);border:1.5px solid var(--pc,#c8b48a);color:#2c2216;font:700 11px/1.15 var(--sans);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;vertical-align:middle;margin-left:4px;flex:none}
+.ed-map-id .ed-guess{display:inline-flex;align-items:center;gap:2px}
+.ed-map-id .ed-guess small{font-size:10px;opacity:.85}
+.ed-map-id .ed-did{width:15px;height:15px;flex:none}
+.ed-map-id .ed-counts{display:inline-flex;align-items:center;gap:3px;font-size:10px;opacity:.9}
+.ed-map-id .ed-counts u{display:inline-flex;align-items:center;gap:1px;text-decoration:none}
+.ed-map-id .ed-counts .ic{width:11px;height:11px}
 body.theme-pastel #view-game #ed-victory .ed-dual-opp .ed-did .ic,body.theme-pastel #view-game #ed-victory .ed-dual-opp .ed-did img{width:11px!important;height:11px!important}
 body.theme-pastel #view-game #ed-victory .ed-dual-opp u{gap:0;margin:0;padding:0;text-decoration:none}
 body.theme-pastel #view-game #ed-victory .ed-dual-opp u .ic,body.theme-pastel #view-game #ed-victory .ed-dual-opp u img{width:10px!important;height:10px!important}
@@ -5688,30 +5698,30 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
     }).join('');
   }
   var TACTICS={
-    guerrilla:{n:'暗影刺客',o:'棄牌',lv:['本線對手棄 1 張','任選 1 玩家棄 1 張','2 位對手各棄 1 張'],hi:['任選棄1','2人各棄1'],
+    guerrilla:{n:'暗影刺客',o:'棄牌',lv:['本線對手棄 1 張','任 1 對手棄 1 張','2 位對手各棄 1 張'],hi:['任選棄1','2人各棄1'],
       full:['出戰該線對面玩家隨機棄 1 張手牌。','任選 1 位對手隨機棄 1 張手牌。','任選 2 位對手，各隨機棄 1 張手牌。']},
-    plunder:{n:'竊盜者',o:'取戰略點／偵查',lv:['出戰線對手有戰略點：己+1','落地側兩線任一對手有戰略點：己+1','同Ⅱ，並私查出戰線對方身分'],hi:['兩線任一+1','並私查身分'],
+    plunder:{n:'竊盜者',o:'取戰略點／偵查',lv:['本線對手有點：己 +1','兩線任一有點：己 +1','同Ⅱ＋私查本線身分'],hi:['兩線任一+1','並私查身分'],
       full:['本次出戰這條線的對手當下至少有 1 戰略點時，自己獲得 1 戰略點（對方不變）。','軍隊落地側兩條相鄰戰線任一對手（不含本人）當下至少有 1 戰略點時，自己獲得 1 戰略點（即使兩人都有也僅 1 點，對方不變）。','保留 Ⅱ 效果，並私下查看本次出戰線對方的身分牌（不額外 +2 戰略點、不公開給他席；已查過則無新增情報）。']},
-    hold:{n:'十字軍',o:'防禦',lv:['本軍 2 防禦片','本軍 3 防禦片','3 片，可全耗打等量傷害'],hi:['3防禦片','耗片傷害'],
+    hold:{n:'十字軍',o:'防禦',lv:['本軍 +2 防禦片','任一己軍 +2 防禦片','同Ⅱ，可耗盾打等傷'],hi:['任一軍 +2','耗盾攻擊'],
       full:['本軍獲得 2 枚防禦片。','本軍獲得 3 枚防禦片。','本軍獲得 3 枚防禦片；之後可消耗本軍全部防禦片（含地武力等其他來源），對本線對手造成等量傷害。']},
     drill:{n:'演練',o:'外交',lv:['本軍 −1 片，外交 +1','出戰屬性外交 +1','任一軌 +1，達 ★ 抽 1'],hi:['不扣片+1','任軌+抽1'],
       full:['棄除這個軍隊 1 武力片，並該屬性的外交軌 +1 格。','出戰屬性的外交軌 +1 格。','任選一條外交軌 +1 格；若因此到達 ★ 里程碑，抽 1 張牌。']},
-    investigate:{n:'戰略家',o:'借技',lv:['用場上 1 隊長 Ⅰ 階','用場上 1 隊長 Ⅱ 階','用全場 1 隊長 Ⅱ 階'],hi:['場上 Ⅱ','全場 Ⅱ'],
+    investigate:{n:'戰略家',o:'借技',lv:['用場上 1 隊長 Ⅰ','用場上 1 隊長 Ⅱ','用全場 1 隊長 Ⅱ'],hi:['場上 Ⅱ','全場 Ⅱ'],
       full:['免費使用場上（公共區）1 張隊長的 Ⅰ 階技能。','免費使用場上（公共區）1 張隊長的 Ⅱ 階技能。','免費使用全場（場上＋所有玩家已公開）任 1 張隊長的 Ⅱ 階技能。']},
-    fort:{n:'牧師',o:'恢復',lv:['失地回 2','失地回 3','回 3，防禦 +1 一回合'],hi:['失地回3','防+1'],
+    fort:{n:'牧師',o:'恢復',lv:['失地回 2 格','失地回 3 格','回 3 格＋兩線各 +1 盾'],hi:['失地回3','防+1'],
       full:['戰線靠近你方時，把戰線往對方推回 2 格。','戰線靠近你方時，把戰線往對方推回 3 格。','戰線靠近你方時推回 3 格，且你每條戰線放 1 片防禦片（擋 1 刀後移除），留到你下回合開始。']},
-    raid:{n:'神射手',o:'直擊',lv:['本線 1 傷','任一戰線 1 傷','任一戰線 1 傷，對方有軍隊再 1 次'],hi:['任線1傷','有軍再射'],
+    raid:{n:'神射手',o:'直擊',lv:['本線直擊 1 傷','任線直擊 1 傷','任線 1 傷，有敵軍再射'],hi:['任線1傷','有軍再射'],
       full:['對出戰該線無視防禦造成 1 傷害。','對任一戰線無視防禦造成 1 傷害。','對任一戰線無視防禦造成 1 傷害；若該線對方有軍隊，再發動 1 次。']},
-    ambush:{n:'長征騎士',o:'擊殺',lv:['本戰區棄敵 1 片','任一戰線棄敵 1 片','任一戰線棄敵 1 片，本軍 +1 片'],hi:['任線棄1','棄敵1·己+1'],
+    ambush:{n:'長征騎士',o:'擊殺',lv:['本線棄敵 1 片','任線棄敵 1 片','任線棄敵 1 片，本軍 +1'],hi:['任線棄1','棄敵1·己+1'],
       full:['棄掉出戰這條線敵軍最上面 1 武力片（翻到反面的就棄反面，下面一片遞補）。','棄掉你任一戰線敵軍最上面 1 武力片（翻到反面的就棄反面，下面一片遞補）。','棄掉你任一戰線敵軍最上面 1 武力片（翻到反面的就棄反面，下面一片遞補），並使本次出戰的本軍 +1 武力片（依本軍武力計算）。']},
-    muster:{n:'召喚師',o:'增援',lv:['抽 1 張','獲得 1 張','隨機拿對面 1 張或獲得 1 張'],hi:['獲得1張','偷1或獲得1'],
+    muster:{n:'召喚師',o:'增援',lv:['盲抽 1 張','獲得 1 張','偷對面 1 張或獲得 1 張'],hi:['獲得1張','偷1或獲得1'],
       full:['從牌庫抽 1 張。','獲得 1 張（從公開區拿，或從牌庫盲抽）。','二選一：隨機拿出戰這條線對面玩家 1 張手牌，或獲得 1 張（公開區或牌庫盲抽）。']}
   };
   var ROMAN=['Ⅰ','Ⅱ','Ⅲ'];
   var SEATS=['bottom','left','top','right'];
 
   var LANES={tl:['left','top'],tr:['top','right'],bl:['left','bottom'],br:['bottom','right']};
-  var RULES_TEXT=['雙獵物・暗盟版【9 格・一次性保護膜版】：開局每人暗抽 1 張元素身分（風、地、水、火各一），只有自己看得到。火的獵物是風和地；風的獵物是地和水；地的獵物是水和火；水的獵物是火和風。','開局初級卡：每人開局除了原本順位手牌（0／1／2／3 張）外，額外獲得 2 張「初級卡」，分別為自己兩個獵物的元素色。初級卡不是遊民、無族人能力，只能當普通同色牌出兵；出兵或跨線介入打出初級卡時，會清楚公開該初級卡與實際顏色，供全桌推斷身分。未使用的初級卡不可被偷、棄牌時暗置移除不公開顏色，亦不洗回牌庫。','保護膜：每人左右兩線共用一次。任一線首次血量歸零，光環熄滅並進入危機。原進攻者下回合開始時，該線仍為零即落敗（兩位獵人共贏），否則解除危機。回推不恢復膜，危機期間另一線歸零或解除後再歸零都立即落敗。點頭像查看狀態。','左右戰線各有 9 格血量，與對家沒有直連戰線。每推進 1 格先收復己方失地，再扣對方血量。推線不揭露身分。','主動跨線出兵／戰線介入權（四步驟流程）：手上至少有 1 組可出兵的 3 牌即可點「跨線介入」先選線並詢問該線任一端允許（允許前不選牌、不公開牌色）。拒絕零消耗；獲准後進入選兵並預覽各兵種兩側合法與受阻原因；單側受阻時彈出警示明示實際攻打誰，可返回重選或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不得再問同一人同線）；確認後才不可逆出兵，保留真實背叛可能並照常由原出兵者發動自己的隊長技能（單線／雙線範圍一律以軍隊實際落地側玩家為基準，資源與私密情報仍歸原出兵者；貴族反應則除原出兵者外其餘三位含被救援者皆可響應，不限顏色）。','桌面呼求與談判（純對話，無門檻、零耗牌、不立即調兵）：出戰階段可自主點「喊話」向 AI 求援、邀攻、聲稱身分（可真可假，畫面虛線框＋? 標示「未驗證」）與建議元素；AI 不主動彈窗打擾真人。','每回合：開戰 → 獲得 3 張 → 招募隊長（有戰略點可學／升時自動打開）→ 出戰。「抽」＝從牌庫盲抽；「獲得」＝從公開 5 張拿，或從牌庫盲抽，每張各自選。公開區被拿走的空位，下一位玩家回合開始才補齊；牌庫抽完，洗棄牌堆成新牌庫。','出戰：3 張同色出兵（遊民可補任意色），或棄單張主動族人用效果；每回合可把牌用光，不限次數。反應族人在條件達成時（任何人的回合）棄掉使用。用過的牌進棄牌堆。手牌上限 6。','族人（同族人四色效果相同，顏色只用於出兵；領主另外要看顏色）：祭祀（反應）你的戰線上，對面的武力片要翻面（正面翻到背面）時，讓它不翻面並移除該片，這次翻面的效果都不發生；將軍（反應）自己出兵結算後，對該對手實際造成 0 或 1 傷害，可棄將軍對其追加 2 傷害，不連鎖；衛士（主動）你的兩條線各放 1 片盾；樂手（主動）任一支軍隊最上面那片：正面翻到背面，或背面翻回正面（翻回不算翻面）；巡守（反應）你的武力片翻面時，給予 1 把閃電穿盾刀（立刻出手，地軍與盾都擋不住）。「翻面」一律指正面翻到背面，背面翻回正面不觸發任何翻面效果；貴族（反應）其他玩家在自己的回合出兵或跨線介入時，棄除那支新軍 1 片武力片（不限顏色）；巧匠（主動）選你一支最上面是正面的軍隊，馬上執行那片正面的效果，然後移除那一片（不算翻面），並在那條線獲得 1 盾；領主（主動，四色各 1 張）移除自己一整支和它同屬性的軍隊，那支軍隊剩幾片就獲得幾點戰略點；遊民：可當任意顏色，沒有效果。','戰略點：左右線各有 1 枚戰略片，本人首次在該線出兵領取，跨線不領。整個出戰階段未出兵，結束時 +1。抽牌階段 3 張全從牌庫盲抽，抽完 +1，每回合一次。技能另外計算。學隊長 2 點、升級 1 點、替換 1 點。竊盜者不扣敵方戰略點（Ⅰ 出戰線對手 ≥1 點己 +1；Ⅱ 軍隊落地側兩線任一對手 ≥1 點己 +1；Ⅲ 同 Ⅱ 並私查出戰線對方身分，不加 +2 點、不公開給他席）；召喚師Ⅰ抽 1 張、Ⅱ獲得 1 張、Ⅲ隨機拿對面 1 張手牌或獲得 1 張。','每隊三片，每次開戰用最上面那片。火：正面翻面，受傷時正面立即翻面；背面 2 把刀。風：每片固定 1 把穿盾刀（不觸發對方的盾），用完移除。地：正面當盾，比其他盾先擋 1 刀後翻面，背面閃電刀立刻攻擊後移除；自己回合不出手。水：正面偷刀（複製對面這條線一支露出刀面的軍隊：火 2 把刀、風穿盾刀；沒有就自己出 1 刀）並觸發下一片，背面 1 刀。盾標記每片擋 1 刀後移除。同一下打出的多把刀一起結算：地軍最多擋 1 刀（翻 1 片），其餘每刀各被 1 片盾擋，擋不完的打進去；地軍的閃電刀反擊等這一下結算完才出手。'];
+  var RULES_TEXT=['雙獵物・暗盟版【9 格・一次性保護膜版】：開局每人暗抽 1 張元素身分（風、地、水、火各一），只有自己看得到。火的獵物是風和地；風的獵物是地和水；地的獵物是水和火；水的獵物是火和風。','開局初級卡：每人開局除了原本順位手牌（0／1／2／3 張）外，額外獲得 2 張「初級卡」，分別為自己兩個獵物的元素色。初級卡不是遊民、無族人能力，只能當普通同色牌出兵；出兵或跨線介入打出初級卡時，會清楚公開該初級卡與實際顏色，供全桌推斷身分。未使用的初級卡不可被偷、棄牌時暗置移除不公開顏色，亦不洗回牌庫。','保護膜：每人左右兩線共用一次。任一線首次血量歸零，光環熄滅並進入危機。原進攻者下回合開始時，該線仍為零即落敗（兩位獵人共贏），否則解除危機。回推不恢復膜，危機期間另一線歸零或解除後再歸零都立即落敗。點頭像查看狀態。','左右戰線各有 9 格血量，與對家沒有直連戰線。每推進 1 格先收復己方失地，再扣對方血量。推線不揭露身分。','主動跨線出兵／戰線介入權（四步驟流程）：手上至少有 1 組可出兵的 3 牌即可點「跨線介入」先選線並詢問該線任一端允許（允許前不選牌、不公開牌色）。拒絕零消耗；獲准後進入選兵並預覽各兵種兩側合法與受阻原因；單側受阻時彈出警示明示實際攻打誰，可返回重選或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不得再問同一人同線）；確認後才不可逆出兵，保留真實背叛可能並照常由原出兵者發動自己的隊長技能（單線／雙線範圍一律以軍隊實際落地側玩家為基準，資源與私密情報仍歸原出兵者；貴族反應則除原出兵者外其餘三位含被救援者皆可響應，不限顏色）。','桌面呼求與談判（純對話，無門檻、零耗牌、不立即調兵）：出戰階段可自主點「喊話」向 AI 求援、邀攻、聲稱身分（可真可假，畫面虛線框＋? 標示「未驗證」）與建議元素；AI 不主動彈窗打擾真人。','每回合：開戰 → 獲得 3 張 → 招募隊長（有戰略點可學／升時自動打開）→ 出戰。「抽」＝從牌庫盲抽；「獲得」＝從公開 5 張拿，或從牌庫盲抽，每張各自選。公開區被拿走的空位，下一位玩家回合開始才補齊；牌庫抽完，洗棄牌堆成新牌庫。','出戰：3 張同色出兵（遊民可補任意色），或棄單張主動族人用效果；每回合可把牌用光，不限次數。反應族人在條件達成時（任何人的回合）棄掉使用。用過的牌進棄牌堆。手牌上限 6。','族人（同族人四色效果相同，顏色只用於出兵；領主另外要看顏色）：祭祀（反應）你的戰線上，對面的武力片要翻面（正面翻到背面）時，讓它不翻面並移除該片，這次翻面的效果都不發生；將軍（反應）開戰結束後，若本次開戰對同一對手合計造成恰好 1 傷害，可棄將軍對其追加 2 傷害，不連鎖；衛士（主動）你的兩條線各放 1 片盾；樂手（主動）任一支軍隊最上面那片翻面（正面翻到背面，或背面翻回正面，皆屬翻面）；巡守（反應）你的武力片翻面時，給予 1 把閃電穿盾刀（立刻出手，地軍與盾都擋不住）。「翻面」包含正面翻到背面與背面翻回正面；貴族（反應）其他玩家在自己的回合出兵或跨線介入時，棄除那支新軍 1 片武力片（不限顏色）；巧匠（主動）選你一支最上面是正面的軍隊，馬上執行那片正面的效果，然後移除那一片（不算翻面），並在那條線獲得 1 盾；領主（主動，四色各 1 張）移除自己一整支和它同屬性的軍隊，那支軍隊剩幾片就獲得幾點戰略點；遊民：可當任意顏色，沒有效果。','戰略點：左右線各有 1 枚戰略片，本人首次在該線出兵領取，跨線不領。整個出戰階段未出兵，結束時 +1。抽牌階段 3 張全從牌庫盲抽，抽完 +1，每回合一次。技能另外計算。學隊長 2 點、升級 1 點、替換 1 點。竊盜者不扣敵方戰略點（Ⅰ 出戰線對手 ≥1 點己 +1；Ⅱ 軍隊落地側兩線任一對手 ≥1 點己 +1；Ⅲ 同 Ⅱ 並私查出戰線對方身分，不加 +2 點、不公開給他席）；召喚師Ⅰ抽 1 張、Ⅱ獲得 1 張、Ⅲ隨機拿對面 1 張手牌或獲得 1 張。','每隊三片，每次開戰用最上面那片。火：正面翻面，受傷時正面立即翻面；背面 2 把刀。風：正面 1 把穿盾刀（不觸發對方的盾），背面 1 把普通刀，用完移除。地：正面當盾，比其他盾先擋 1 刀後翻面，背面閃電刀立刻攻擊後移除；自己回合不出手。水：正面偷刀（複製對面這條線一支露出刀面的軍隊：火 2 把刀、風穿盾刀；沒有就自己出 1 刀）並觸發下一片，背面 1 刀。盾標記每片擋 1 刀後移除。同一下打出的多把刀一起結算：地軍最多擋 1 刀（翻 1 片），其餘每刀各被 1 片盾擋，擋不完的打進去；地軍的閃電刀反擊等這一下結算完才出手。'];
 
 
   function pl(p,me){return '<b class="pl c-'+p.seat+(me?' me':'')+'">'+p.order+'<span class="p">P</span></b>'}
@@ -5764,6 +5774,11 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
     var d=TACTICS[t.id];return '<button type="button" class="tac" data-tac="'+t.id+'" title="點擊查看【'+d.n+'】完整說明">'+ic('i-skill','tac-ic')+'<span>'+d.n+'</span><i>'+ROMAN[t.lv-1]+'</i></button>';
   }
   function tacTags(p){var h=p.tactics.map(tacTag).join('');return '<div class="tacs'+(h?'':' none')+'">'+h+'</div>'}
+  function tacHelpBtn(id){
+    var d=TACTICS[id];if(!d)return '';
+    var tip=('【'+d.n+'】細部規則（點擊展開）：\nⅠ '+d.full[0]+'\nⅡ '+d.full[1]+'\nⅢ '+d.full[2]).replace(/"/g,'&quot;');
+    return '<span class="tac-q" role="button" tabindex="0" data-tac-help="'+id+'" title="'+tip+'">?</span>';
+  }
   function tcard(id,lv,extra,potHtml,hidden){
     var d=TACTICS[id];
     var body=lv>0
@@ -5773,7 +5788,7 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
     var tagHtml=hidden?'<span class="tag-tac is-hid" title="目前背面朝上覆蓋，對手看不到；你出戰發動此隊長時才會公開">❖ 暗牌</span>':'<span class="tag-tac">'+ic('i-skill')+'隊長</span>';
     return '<button class="tcard'+(hidden?' is-hidden':'')+'" data-tac="'+id+'">'+(extra||'')+tagHtml+(potHtml||'')+
       '<span class="tc-art"><img src="'+tacImg(id)+'" alt="'+d.n+'"></span>'+
-      '<span class="tc-body"><span class="tn"><span class="tn-txt">'+d.n+(lv>0?'（'+d.o+'）':'')+'</span></span>'+body+'</span></button>';
+      '<span class="tc-body"><span class="tn"><span class="tn-txt">'+d.n+'</span>'+tacHelpBtn(id)+'</span>'+body+'</span></button>';
   }
   function rcard(id,disc){
     var rd=window.Rules&&window.Rules.RELICS&&window.Rules.RELICS[id];if(!rd)return '<div class="tcard empty"></div>';
@@ -5802,7 +5817,7 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
     var flip=ic('i-edp-arrow','ed-flip'), again=ic('i-edp-again','ed-flip');
     if(el==='earth')return back?edMark('lightning'):edMark('shield')+flip+edMark('shieldx')+again;
     if(el==='fire')return back?edMark('knife')+edMark('knife'):again;
-    if(el==='wind')return edMark('pierce');
+    if(el==='wind')return back?edMark('knife'):edMark('pierce');
     return back?edMark('knife'):edMark('steal')+flip;
   }
   function edPieces(a){
@@ -6678,9 +6693,9 @@ var KINDS=['wind','earth','water','fire','wa','ef','all'];
 
 var TRIBES=['priest','general','guard','musician','ranger','noble','craftsman','lord'];
 var TRIBE_INFO={priest:{n:'祭祀',type:'react',fx:'你的戰線上，對面的武力片要翻面時：讓它不翻面，並移除該片；這次翻面的效果都不發生'},
-  general:{n:'將軍',type:'react',fx:'出兵結算後，若本次對該線對手造成 0 或 1 傷害，可棄此牌再對他造成 2 傷害'},
+  general:{n:'將軍',type:'react',fx:'開戰結束後，若對同一對手合計造成恰好 1 傷害，可棄此牌再對他造成 2 傷害'},
   guard:{n:'衛士',type:'active',fx:'你的兩條線各放 1 片盾'},
-  musician:{n:'樂手',type:'active',fx:'任一支軍隊最上面那片：正面就翻到背面，背面就翻回正面；翻回正面不觸發翻面效果'},
+  musician:{n:'樂手',type:'active',fx:'任一支軍隊最上面那片翻面（正面→背面或背面→正面，皆屬翻面）'},
   ranger:{n:'巡守',type:'react',fx:'你的武力片翻面時，給予 1 把閃電穿盾刀'},
   noble:{n:'貴族',type:'react',fx:'其他玩家在自己的回合出兵或跨線介入時，棄除那支新軍 1 片武力片'},
   craftsman:{n:'巧匠',type:'active',fx:'選你一支最上面是正面的軍隊：馬上執行那片正面的效果，然後移除那一片，並在那條線獲得 1 盾'},
@@ -7017,7 +7032,7 @@ function* tribeCraftDo(G,p,lane,a){var _ke=G.edKnifeEl;G.edKnifeEl=a.el;
   yield {ev:'tribeCraft',p:p.i,lane:lane.key,army:a.id,el:a.el};
   if(a.el==='fire'){yield* edFlip(G,p,lane,a);if(!G.over&&a.faces.length&&a.faces[0])a.faces.shift()}
   else if(a.el==='earth'){a.faces.shift()}
-  else{var chain=yield* tribeStrikeStep(G,p,lane,a);while(chain&&a.n&&!G.over)chain=yield* tribeStrikeStep(G,p,lane,a)}
+  else{yield* tribeStrikeStep(G,p,lane,a)}
   G.edKnifeEl=_ke;if(G.over)return;
   cleanAll(G);
   lane.sides[p.i].wall=(lane.sides[p.i].wall||0)+1;yield {ev:'edWall',p:p.i,lanes:[lane.key],tribe:true,craft:true}}
@@ -7327,7 +7342,6 @@ function* edFlowFire(G,p){
 
 function* edFlip(G,q,lane,a){
   if(!a.faces.length)return;
-  if(G.C.TRIBE&&a.faces[0]){a.faces[0]=false;yield {ev:'edFlip',p:q.i,lane:lane.key,army:a.id,el:a.el,back:false,revert:true};return}
   if(G.C.TRIBE&&(yield* tribePriestStop(G,lane,a,q))){a.faces.shift();return}
   a.faces[0]=!a.faces[0];
   yield {ev:'edFlip',p:q.i,lane:lane.key,army:a.id,el:a.el,back:a.faces[0]};
@@ -7403,8 +7417,30 @@ function* edKnives(G,p,lane,count,lightning,pierce,per){
 }
 function* edWar(G,p){
   G.edTurn=p.i;
-  yield* edWarBody(G,p);
+  var hits=new Map();
+  if(!G.C.DUAL)yield* edWarBody(G,p);
+  else{
+    // Collect actual movement, after shields, across all strikes on both lanes.
+    var it=edWarBody(G,p);
+    for(var r=it.next();!r.done;r=it.next(yield r.value)){
+      var e=r.value;
+      if(e.ev!=='edMove'||e.p!==p.i||e.why==='牧師回血'||e.def==null)continue;
+      var hit=hits.get(e.def);
+      if(!hit){hit={why:'warEnd',foe:e.def,side:p.i,lane:e.lane,damage:0};hits.set(e.def,hit)}
+      hit.damage+=e.steps;
+    }
+  }
   G.edTurn=-1;G.edArmy=null;
+  // Reactions run outside the collector, once per qualifying opponent.
+  for(var ctx of hits.values()){
+    if(G.over)return;
+    var lane=G.lanes[ctx.lane];
+    if(ctx.damage!==1||edPosition(lane,p.i)>=DUAL_END)continue;
+    if(yield* tribeReact(G,p,'general',null,ctx)){
+      yield* dualMove(G,p,lane,2,'將軍');
+      cleanAll(G);if(!G.over)yield* resolveHold(G);
+    }
+  }
 }
 function* edWarBody(G,p){
   var i=p.i, lanes=myLanes(G,i);
@@ -8553,17 +8589,7 @@ function* doWar(G,p,o){
   if(!Array.isArray(o.cards)||o.cards.length!==3||new Set(o.cards).size!==3||!o.cards.every(function(c){
     return p.hand.indexOf(c)>=0&&(canBe(c,o.el)||(capxBard3(p)&&tribeOf(c)==='musician')||(has(p,'water',2)&&canBe(c,'water')));
   }))return;
-  // Count actual damage before retreat or counterattacks, including all nested captain effects.
-  var foe=opp(lane,side),damage=0,it=doWarBody(G,p,o);
-  for(var r=it.next();!r.done;r=it.next(yield r.value)){
-    var e=r.value;
-    if(e.ev==='edMove'&&e.def===foe&&e.why!=='牧師回血'&&(e.p===side||e.p===p.i))damage+=e.steps;
-  }
-  if(!G.over&&damage<=1&&edPosition(lane,side)<DUAL_END&&
-      (yield* tribeReact(G,p,'general',null,{why:'lowDamage',foe:foe,side:side,lane:lane.key,damage:damage,el:o.el,intervene:!!o.intervene}))&&!G.over){
-    yield* dualMove(G,G.players[side],lane,2,'將軍');
-    cleanAll(G);if(!G.over)yield* resolveHold(G);
-  }
+  yield* doWarBody(G,p,o);
 }
 function* doWarBody(G,p,o){
   var C=G.C,i=p.i,side=o.side!=null?o.side:i;
@@ -10859,8 +10885,6 @@ function make(params){
       if(x.type==='war'){var l=V.lanes[x.lane],t=R.opp(l,i),first=!V.firstDeploy[i][x.lane];
         if(V.C.TEAM_AB&&b.prey[t]===0&&R.edPosition(l,i)>=0)return;
         v=mod(V,b,function(c){sideAdd(c,x.lane,i,x.el)})-V0-W.c_war+(first?spValue:0)+tb-passValue;
-        if(p.hand.some(function(c){return R.tribeOf(c)==='general'&&x.cards.indexOf(c)<0}))
-          v+=W.general_low*b.prey[t];
       }
       else if(x.type==='intervene'){
         if(noIntervene)return;
@@ -11037,7 +11061,7 @@ function make(params){
     var x=y.ctx||{},b=belief(V),V0=mod(V,b,function(){}),v,cost=W.c_react;
     if(y.tribe==='noble'){v=mod(V,b,function(c){var h=findArmy(c,x.lane,x.army);if(h){h.a.n=h.a.n-1;R._d.cleanAll(c)}});cost=W.c_noble}
     else if(y.tribe==='general'){
-      if(x.why!=='lowDamage'||x.damage>1||x.foe==null||b.prey[x.foe]===0)return 0;
+      if(x.why!=='warEnd'||x.damage!==1||x.foe==null||b.prey[x.foe]===0)return 0;
       v=mod(V,b,function(c){push(c,x.lane,x.side,2)})+W.general_low*b.prey[x.foe];
     }
     else if(y.tribe==='ranger')v=mod(V,b,function(c){push(c,x.lane,i,1)});
@@ -11272,9 +11296,9 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   var FXI=function(id,cls){return H.ic('i-'+id,cls)},FXN=function(s){return '<span class="ed-fxn">'+s+'</span>'};
   var edBrief={
     priest:['敵片將翻','阻翻移除','對線敵片將翻面時，移除該片，取消翻面效果。'],
-    general:['傷害≤1','追加2傷','出兵結算後，對該對手造成 0 或 1 傷害，可棄將軍追加 2 傷害，不連鎖。'],
+    general:['開戰後＝1傷','追加2傷','開戰結束後，對同一對手合計造成恰好 1 傷害，可棄將軍追加 2 傷害，不連鎖。'],
     guard:['我方兩線','各加1盾','在自己的兩條戰線各放 1 盾。'],
-    musician:['任一軍頂','翻至另面','翻任一軍頂片。翻回正面不觸發效果。'],
+    musician:['任一軍頂','翻至另面','翻任一軍頂片（正面↔背面皆屬翻面）。'],
     ranger:['我片翻面','閃電穿盾刀','我方武力片翻面時，立即出 1 把穿盾刀。'],
     noble:['他人出兵','新軍−1片','他人回合出兵含跨線，移除新軍 1 片。'],
     craftsman:['發動頂正面','移除＋1盾','己軍正面頂片發動後移除，該線加 1 盾。'],
@@ -11289,7 +11313,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       priest:['敵'+pip+flip,'阻翻移除'],
       musician:['任一頂'+pip,flip+'換面'],
       ranger:['我'+pip+flip,'+1'+H.edMark('lpierce')],
-      general:['傷害≤1',FXI('ed-push','ed-push')+'+2'],
+      general:['開戰後＝1傷',FXI('ed-push','ed-push')+'+2'],
       guard:['兩線各','+1'+shield],
       noble:['他人出兵','新軍−1'+pip],
       craftsman:['發動正面','移'+pip+'+1'+shield],
@@ -11302,7 +11326,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   }
   function tribeFxHtml(t,el){var pip=FXI('edp-pip'),flip=FXI('edp-again'),sh=H.edMark('shield');
     return {priest:'敵方'+FXN(pip+flip)+'時：不翻，移除',
-      general:'出兵傷害 ≤1：對同一人追加'+FXN(FXI('ed-push','ed-push')+'2'),
+      general:'開戰結束後，恰好 1 傷：對同一人追加'+FXN(FXI('ed-push','ed-push')+'2'),
       guard:'你的兩條線各'+FXN('＋1'+sh),
       musician:'任一軍隊最上片：'+FXN(flip)+'或翻回',
       ranger:'你的'+FXN(pip+flip)+'時：'+FXN('＋1'+H.edMark('lpierce')),
@@ -11443,7 +11467,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   (function(){var mo=null,busy=false;function watch(){var bar=$('#pfx-mission-bar');if(!bar||mo)return;
       mo=new MutationObserver(function(){if(!TB()||busy)return;busy=true;try{tribeMission()}finally{mo.takeRecords();busy=false}});mo.observe(bar,{childList:true,subtree:true,characterData:true})}
     setInterval(function(){if(!mo)watch()},1000)})();
-  var FR_TXT={wind:['穿盾刀（不觸發對方的盾）','穿盾刀；每片固定 1 把，用完移除'],earth:['盾：比其他盾先擋 1 刀，擋下後翻面','閃電刀：出現立刻攻擊，之後移除'],
+  var FR_TXT={wind:['穿盾刀（不觸發對方的盾）','1 把普通刀'],earth:['盾：比其他盾先擋 1 刀，擋下後翻面','閃電刀：出現立刻攻擊，之後移除'],
     water:['複製刀：照抄對面這條線一支露出刀面的軍隊，並觸發下一片','1 把刀'],fire:['翻面；受傷時正面立即翻面','2 把刀']};
   function tribeForceRef(){var f=$('#ed-force-ref');if(!f||f.dataset.on)return;f.dataset.on='1';
     f.innerHTML='<div class="ed-fr-h"><b>3 張同色</b><span>出兵速查</span></div>'+['wind','earth','water','fire'].map(function(el){
@@ -11487,8 +11511,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     case 'tribeDraw': render();coach('<b>獲得第 '+y.step+'／'+y.total+' 張</b>'+(y.why==='muster'?'：明拿或盲抽':'：點公開牌或牌庫，3 張全盲抽 +1 戰略點'),'#ed-tribe-zone');return true;
     case 'tribePriest': render();coach('<b>祭祀</b>：點 1 張公開牌，和這張祭祀互換','#ed-tribe-zone');return true;
     case 'tribeReact':{var x=y.ctx||{},inf=R.TRIBE_INFO[y.tribe],c=o[1].card,multi=o.length>2;
-      var why=x.why==='lowDamage'?'本次出兵對 '+whoTag(x.foe)+' 造成 '+x.damage+' 傷害，可對其追加 2 傷害':{preflip:(x.owner===ME?'你的':whoTag(x.owner)+' 的')+EI(x.el)+'軍武力片要翻面',landmark:'你的'+EI(x.el)+'軍推到'+(x.name||'地標'),flip:'你的'+EI(x.el)+'軍武力片翻面',block:'你的地軍擋刀翻面',deploy:whoTag(x.from)+' 出兵 '+EI(x.el)+'軍（'+tribeLaneName(x.lane)+'）'}[x.why]||'條件達成';
-      render();choose('反應時機：'+inf.n+(multi?'（你有 '+(o.length-1)+' 張）':'（'+tCol(c)+'）'),(x.lane?'<i data-lane="'+x.lane+'" hidden></i>':'')+why+'。<br><b class="tg-fx">'+inf.fx+'</b>'+(multi?'<br>一次只能用 1 張；沒用的留在手上，下次條件成立還會再問。':''),['<b>不使用</b><span>'+(multi?'全部留著':'留著這張')+'</span>'].concat(o.slice(1).map(function(z){return '<b>棄掉'+(multi?tCol(z.card)+'・'+inf.n:'')+'使用</b><span class="ed-fxi">'+tribeFxHtml(y.tribe,R.tribeEl(z.card))+'</span>'})),0);if(x.why!=='lowDamage'&&x.lane&&G.lanes[x.lane]){var tb=$('#target-options'),pk=tb.innerHTML;tb.classList.add('ed-lg-mode');tb.innerHTML=laneMapHtml(x)+'<div class="ed-lg-extra">'+pk+'</div>'}return true}
+      var why=x.why==='warEnd'?'開戰結束，對 '+whoTag(x.foe)+' 造成 '+x.damage+' 傷害，可對其追加 2 傷害':{preflip:(x.owner===ME?'你的':whoTag(x.owner)+' 的')+EI(x.el)+'軍武力片要翻面',landmark:'你的'+EI(x.el)+'軍推到'+(x.name||'地標'),flip:'你的'+EI(x.el)+'軍武力片翻面',block:'你的地軍擋刀翻面',deploy:whoTag(x.from)+' 出兵 '+EI(x.el)+'軍（'+tribeLaneName(x.lane)+'）'}[x.why]||'條件達成';
+      render();choose('反應時機：'+inf.n+(multi?'（你有 '+(o.length-1)+' 張）':'（'+tCol(c)+'）'),(x.lane?'<i data-lane="'+x.lane+'" hidden></i>':'')+why+'。<br><b class="tg-fx">'+inf.fx+'</b>'+(multi?'<br>一次只能用 1 張；沒用的留在手上，下次條件成立還會再問。':''),['<b>不使用</b><span>'+(multi?'全部留著':'留著這張')+'</span>'].concat(o.slice(1).map(function(z){return '<b>棄掉'+(multi?tCol(z.card)+'・'+inf.n:'')+'使用</b><span class="ed-fxi">'+tribeFxHtml(y.tribe,R.tribeEl(z.card))+'</span>'})),0);if(x.why!=='warEnd'&&x.lane&&G.lanes[x.lane]){var tb=$('#target-options'),pk=tb.innerHTML;tb.classList.add('ed-lg-mode');tb.innerHTML=laneMapHtml(x)+'<div class="ed-lg-extra">'+pk+'</div>'}return true}
     case 'rextra': render();$('#ed-recruit').open=true;UI.setFocus&&UI.setFocus('bid');
       choose('招募隊長：使用戰略點（目前 '+y.sp+' 點）','場上兩個隊長皆可選：2 點學習、1 點升級或替換同階；未用完的戰略點可保留。',o.map(function(x){
         if(x.type==='done')return '<b>保留戰略點</b><span>保留剩餘 '+x.sp+' 點</span>';
@@ -11497,7 +11521,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
         return '<b>【'+D.TACTICS[x.mine].n+'】<em class="tac-tag tac-tag-swap">換成</em>【'+D.TACTICS[x.id].n+'】</b><span>維持 '+D.ROMAN[x.lv-1]+'・花 1 點</span>'}),0);return true;
     case 'tribeCraft': laneChoose('巧匠：選一支軍隊提前出手','執行這支軍隊最上面那片正面的效果，然後移除那片（不算翻面），並在那條線 +1 盾',o,function(x){return {lane:x.lane,owner:ME,label:EI(x.el)+'<b>剩 '+x.n+' 片</b><small>'+(x.el==='earth'?'直接移除':'提前出手')+'</small>'}});return true;
     case 'tribeLord': laneChoose('領主：選一支要移除的軍隊','整支軍隊移除，剩幾片就獲得幾點戰略點',o,function(x){return {lane:x.lane,owner:ME,label:EI(x.el)+'<b>剩 '+x.n+' 片</b><small>＋'+x.n+' '+H.ic('i-edp-sp')+'</small>'}});return true;
-    case 'tribeMusician': laneChoose('樂手：翻面或翻回 1 片武力片','選一支軍隊。下方顯示翻轉後那一面的效果。翻到背面由軍隊主人結算；翻回正面時不觸發翻面效果。',o,function(x){
+    case 'tribeMusician': laneChoose('樂手：翻面 1 片武力片','選一支軍隊。下方顯示翻轉後那一面的效果；正面→背面與背面→正面皆屬翻面，可觸發祭祀與巡守反應。',o,function(x){
       var nextBack=!x.back;
       return {lane:x.lane,owner:x.owner,label:'<span class="ed-musician-army">'+EI(x.el)+'<b>剩 '+x.n+' 片</b></span>'+
         '<small>'+(nextBack?'翻到背面':'翻回正面')+'</small>'+
@@ -11794,11 +11818,21 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(teamMode())return teamHud();
     var me=G.ident[ME],hu=R.DUAL_HUNT[me],sp=H.ic('i-edp-sp'),states=dualSeatStates();
     edVictoryRelations(me);edPaintAway();
-    $('#ed-victory').innerHTML='<button type="button" class="ed-dual-goal" data-dg="'+(DGRAPH.mode==='zoom'?'collapsed':'zoom')+'" aria-label="目標：'+hu.map(function(e){return EN[e]}).join('或')+'落敗就贏；點開關係圖">'+hu.map(function(e){return dualBadge(e)}).join('')+'<span>'+(DGRAPH.mode==='collapsed'?'關係圖▾':'落敗即勝')+'</span></button>'+
-      '<div class="edv-opp ed-dual-opp">'+G.players.filter(function(q){return q.i!==ME}).sort(function(a,b){return a.order-b.order}).map(function(q){var sr=states[q.i]||{st:'unknown',badge:'',bcls:'',tip:'未知'};
-        var hint=edIdentityHint(q.i,sr);
-        return '<span class="c-'+SEAT[q.i]+' st-'+sr.st+'" data-dg="zoom" data-seat="'+q.i+'" title="'+sr.tip+' '+hint.tip+'" aria-label="'+q.order+'P（'+tribeRel(q.i)+'）：'+(dualSeen(q.i)?EN[sr.el]+'身分、':'身分未揭、')+hint.tip+sr.tip+'、主血量 '+dualLeft(q.i)+' 格、戰略點 '+q.sp+'、手牌 '+q.hand.length+'"><em>'+q.order+'P</em><span class="ed-id-line">'+hint.html+'</span><span class="ed-counts"><u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span></span>'}).join('')+'</div>';
-    dualGraphSync(states)}
+    var ev=$('#ed-victory');
+    if(ev){ev.innerHTML='';ev.classList.add('ed-dual-hidden')}
+    DGRAPH.mode='collapsed';
+    dualGraphSync(states);
+    $('#battle-ring .ed-map-id').forEach(function(n){n.remove()});
+    var placed={};
+    G.players.filter(function(q){return q.i!==ME}).forEach(function(q){
+      var seat=SEAT[q.i], sr=states[q.i]||{st:'unknown',badge:'',bcls:'',tip:'未知'}, hint=edIdentityHint(q.i,sr);
+      var chipHtml='<button type="button" class="ed-map-id c-'+seat+' st-'+sr.st+'" data-map-id="'+q.i+'" title="'+sr.tip+' '+hint.tip+'">'+
+        '<span class="ed-id-line">'+hint.html+'</span>'+
+        '<span class="ed-counts"><u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span></button>';
+      var anchor=$('#battle-ring .edb-track .edb-foe.c-'+seat) || $('#battle-ring .edb-them.c-'+seat+' .edb-who');
+      if(anchor&&!placed[seat]){placed[seat]=1;anchor.insertAdjacentHTML('afterend',chipHtml)}
+    });
+  }
   function dualTable(){return '<div class="ed-tribe-list">'+R.ELS.map(function(e){var w=R.ELS.filter(function(x){return R.DUAL_HUNT[x].indexOf(e)>=0});
       return '<div class="lv'+(e===G.ident[ME]?' ed-dual-cur':'')+'"><i>'+dualBadge(e)+EN[e]+'</i><span>獵物：'+R.DUAL_HUNT[e].map(function(x){return EN[x]}).join('、')+'　｜　'+EN[e]+'落敗時：'+w.map(function(x){return EN[x]}).join('＋')+' 贏</span></div>'}).join('')+'</div>'}
   function dualInfo(){if(teamMode())return teamInfo();var me=G.ident[ME],h=R.DUAL_HUNT[me];showInfoPop('你的身分：'+dualBadge(me)+EN[me],'任一玩家落敗就結算，不管是誰推倒的。<b>'+h.map(function(e){return EN[e]}).join('、')+'</b> 落敗你就贏。',
@@ -12425,7 +12459,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     case 'edFlipScore': log(e.p,'auto','【雷爆】翻面 +1 分');render();break;
     case 'edFlipFoe': log(e.p,'auto','風軍正面：對面這條線的軍隊全部翻面');render();await sleep(250);break;
     case 'edFlip':{var fTag=e.lane?'（'+logLaneTag(e.lane,e.p)+'）':'';
-      log(e.p,'auto',fTag+EI(e.el)+'軍'+(e.revert?'武力片翻回正面（不算翻面）':(e.back?'武力片翻面（正面→背面）':'翻到正面')));render();var fc=$('#battle-ring .chip[data-id="'+e.army+'"]');if(fc)A.float(fc,e.revert?'翻回':'翻面','dmg');await sleep(250);break;}
+      log(e.p,'auto',fTag+EI(e.el)+'軍'+(e.back?'武力片翻面（正面→背面）':'武力片翻面（背面→正面）'));render();var fc=$('#battle-ring .chip[data-id="'+e.army+'"]');if(fc)A.float(fc,'翻面','dmg');await sleep(250);break;}
     case 'edShieldMark': log(e.p,'auto',(e.lane?'（'+logLaneTag(e.lane,e.p)+'）':'')+H.edMark('shield')+(e.used?' 防禦片擋下 1 刀後移除':' 擋下 1 刀'));render();break;
     case 'edEarthBreak': log(e.p,'auto',(e.lane?'（'+logLaneTag(e.lane,e.p)+'）':'')+H.edMark('shield')+' 地軍背面擋下 1 刀，移除 1 片（剩 '+e.left+' 片）');render();break;
     case 'edWall': if(e.tribe){if(!e.craft)log(e.p,'action','【衛士】兩條戰線各放 1 片盾。');render();await sleep(300);break}
@@ -12736,27 +12770,27 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
 
 
   var CAPX_T={
-    mage:{n:'魔導師',o:'閃電穿盾',lv:['拆本軍 1 片→2 刀','拆己方 2 片→3 刀','拆己方 2 片→4 刀'],hi:['2 片→3 刀','2 片→4 刀'],
+    mage:{n:'魔導師',o:'閃電穿盾',lv:['拆本軍 1 片→2 閃電刀','拆己方 2 片→3 閃電刀','拆己方 2 片→4 閃電刀'],hi:['2 片→3 刀','2 片→4 刀'],
       full:['移除本次出戰軍隊 1 片武力片，立即在出戰線打出 2 把閃電穿盾刀。','移除己方 2 片武力片（落地側兩條線的己方軍隊任選），在出戰線合計打出 3 把閃電穿盾刀。可拆的片不足 2 片時不發動。','移除己方 2 片武力片，在出戰線合計打出 4 把閃電穿盾刀。']},
-    hold:{n:'十字軍',o:'防禦',lv:['本軍 +2 防禦片','己方任一軍 +2 防禦片','任一軍 +2，可耗盾攻擊'],hi:['任一軍 +2','耗盾攻擊'],
+    hold:{n:'十字軍',o:'防禦',lv:['本軍 +2 防禦片','任一己軍 +2 防禦片','同Ⅱ，可耗盾打等傷'],hi:['任一軍 +2','耗盾攻擊'],
       full:['本次出戰軍隊獲得 2 枚防禦片。','落地側兩條線任一支己方軍隊獲得 2 枚防禦片。','同 Ⅱ；之後可消耗該軍全部防禦片（地軍可連地面一起）對該線對手造成等量傷害。消耗地面＝照原效果翻面（閃電刀反擊，可被祭祀阻止、可接巡守）。']},
-    enchant:{n:'附魔師',o:'借族人',lv:['亮出自己的主動族人發動','用公開區主動族人發動','用公開區的，用完收進手牌'],hi:['用公開區','收進手牌'],
+    enchant:{n:'附魔師',o:'借族人',lv:['亮手牌主動族人發動','用公開區主動族人發動','用公開區，用完入手牌'],hi:['用公開區','收進手牌'],
       full:['亮出自己 1 張主動族人牌（衛士、樂手、巧匠、領主），合法時發動，不消耗這張牌。','改用公開區任 1 張主動族人牌發動，牌留在公開區。','用公開區任 1 張主動族人牌發動，結算後把那張牌收進手牌。']},
-    bard:{n:'吟遊詩人',o:'翻面',lv:['兩線任 1 支軍隊翻面','兩線任 2 支不同軍隊翻面','同Ⅱ＋樂手可當任意色出兵'],hi:['翻 2 支','樂手萬用'],
+    bard:{n:'吟遊詩人',o:'翻面',lv:['兩線翻 1 支軍隊','兩線翻 2 支不同軍隊','同Ⅱ＋樂手當任意色'],hi:['翻 2 支','樂手萬用'],
       full:['落地側兩條線任選 1 支軍隊（敵我皆可），最上面那片翻面（背面則翻回正面）。','任選 2 支不同軍隊各翻 1 片。','同 Ⅱ；這張隊長公開時，樂手出兵視為任意顏色（仍只算 1 張）。']},
-    siege:{n:'攻城器建師',o:'拆防禦',lv:['兩線移除敵方 1 片防禦','兩線移除敵方 2 片','全場移除敵方 2 片'],hi:['移除 2 片','全場 2 片'],
+    siege:{n:'攻城器建師',o:'拆防禦',lv:['兩線拆敵 1 片防禦','兩線拆敵 2 片防禦','全場拆敵 2 片防禦'],hi:['拆 2 片','全場 2 片'],
       full:['落地側兩條線移除敵方 1 片防禦片（盾、牆、牧師防禦片、地軍正面）。移除不是消耗：地面移除不觸發任何效果。','同上，移除 2 片。','全場任選移除敵方 2 片。']},
-    overlord:{n:'霸王',o:'封印',lv:['出戰線敵方 1 支封印','兩線敵方 1 支封印','全場敵方 1 支封印'],hi:['兩線任 1 支','全場任 1 支'],
+    overlord:{n:'霸王',o:'封印',lv:['本線封印敵 1 軍','兩線封印敵 1 軍','全場封印敵 1 軍'],hi:['兩線任 1 軍','全場任 1 軍'],
       full:['出戰線敵方 1 支軍隊放上封印：期間視為不存在（不能攻擊、不擋刀、不觸發效果、不能被選）。該軍下一次開戰先移除標記，那次不出手，之後恢復。','落地側兩條線敵方任 1 支。','全場敵方任 1 支。']},
-    refine:{n:'精煉專家',o:'加片',lv:['公開區同色或遊民→本軍 +1','公開區任意色→本軍 +1','公開區任意色 2 張→本軍 +2'],hi:['任意色 +1','任意色 +2'],
+    refine:{n:'精煉專家',o:'加片',lv:['公開區同色/遊民→+1片','公開區任意色→+1片','公開區任意 2 張→+2片'],hi:['任意色 +1','任意 2 張 +2'],
       full:['從公開區拿 1 張和本軍同色的牌或遊民，變成本軍 1 片武力片（正面，加在最下面）。','改成任意顏色 1 張。','任意顏色 2 張，本軍 +2 片。牌在軍隊離場時進棄牌堆。']},
-    royal:{n:'皇家衛騎',o:'死戰',lv:['本軍加死戰標記','己方任一軍加死戰','本軍＋另一軍各加死戰'],hi:['任一軍','兩支'],
+    royal:{n:'皇家衛騎',o:'死戰',lv:['本軍加死戰標記','任一己軍加死戰','本軍＋另 1 己軍加死戰'],hi:['任一己軍','兩支加死戰'],
       full:['本次出戰軍隊加 1 個死戰標記：這支軍隊離場時，向它的敵方推 2 格。','落地側兩條線任一支己方軍隊加死戰標記。','本軍和另一支己方軍隊各加 1 個。死戰標記不疊加。']},
-    forge:{n:'鍛造專家',o:'戰略點',lv:['+1 戰略點','+1，可花 1 點盲抽 1 張','+2，可花 1 點盲抽 1 張'],hi:['+1＋可抽','+2＋可抽'],
+    forge:{n:'鍛造專家',o:'戰略點',lv:['+1 戰略點','+1 點，可花 1 點盲抽','+2 點，可花 1 點盲抽'],hi:['+1＋可抽','+2＋可抽'],
       full:['獲得 1 戰略點。','獲得 1 戰略點；可以再花 1 點從牌庫盲抽 1 張。','獲得 2 戰略點；可以再花 1 點從牌庫盲抽 1 張。']},
-    necro:{n:'死靈法師',o:'另組軍',lv:['棄牌堆 1 張異色→1 片新軍','棄牌堆 2 張同色→2 片新軍','棄牌堆 3 張同色→3 片新軍'],hi:['2 片新軍','3 片新軍'],
+    necro:{n:'死靈法師',o:'另組軍',lv:['棄牌 1 異色→1 片新軍','棄牌 2 同色→2 片新軍','棄牌 3 同色→3 片新軍'],hi:['2 片新軍','3 片新軍'],
       full:['從棄牌堆拿 1 張和本軍不同屬性的牌，在出戰線另組 1 片的新軍（同線不能有同屬性軍隊）。','拿 2 張同色（異於本軍）組 2 片新軍。','拿 3 張同色組 3 片新軍。不足時可用遊民補。新軍不觸發隊長、貴族與對面無人 +1。']},
-    tavern:{n:'酒館老闆',o:'萬用牌',lv:['取得時拿 1 張萬用牌','升到 Ⅱ 再拿 1 張','升到 Ⅲ 再拿 1 張'],hi:['累計 2 張','累計 3 張'],
+    tavern:{n:'酒館老闆',o:'萬用牌',lv:['拿 1 張萬用牌','升 Ⅱ 再拿 1 張','升 Ⅲ 再拿 1 張'],hi:['累計 2 張','累計 3 張'],
       full:['取得這張隊長時拿 1 張專屬萬用牌（暗置時不拿，出兵翻開後補拿到當下階數）。萬用牌算手牌：可當任意顏色出兵，或當任意族人牌發動（主動、反應的合法時機）；用掉後移出遊戲。','升到 Ⅱ 時再拿 1 張。','升到 Ⅲ 時再拿 1 張（每人一局最多 3 張，替換或重取不再補）。']}
   };
   Object.keys(CAPX_T).forEach(function(k){D.TACTICS[k]=CAPX_T[k]});
@@ -12798,7 +12832,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     case 'capxEnchant': choose('附魔師 '+capxLv(y)+'：發動哪一張主動族人',(y.lv===1?'亮出自己手上的牌發動，這張牌不消耗。':y.lv===2?'用公開區的牌發動，牌留在公開區。':'用公開區的牌發動，結算後收進你的手牌。'),o.map(function(x){
       if(x.none)return '<b>不發動</b><span>這次不使用</span>';var inf=R.TRIBE_INFO[x.tribe];
       return '<b>【'+inf.n+'】</b><span>'+(x.tribe==='lord'?EN[x.el]+'屬性・':'')+tribeFxText(x.tribe,x.el)+'</span>'}),0);return true;
-    case 'capxBard': laneChoose('吟遊詩人 '+capxLv(y)+'：翻哪一支軍隊'+capxStep(y),'落地側兩條線任 1 支軍隊（敵我皆可），最上面那片：正面翻到背面、背面翻回正面（翻回不觸發效果）。',o,function(x){
+    case 'capxBard': laneChoose('吟遊詩人 '+capxLv(y)+'：翻哪一支軍隊'+capxStep(y),'落地側兩條線任 1 支軍隊（敵我皆可），最上面那片翻面（正面↔背面皆屬翻面）。',o,function(x){
       if(x.none)return capxNone('不翻了');return {lane:x.lane,owner:x.owner,label:capxArmyLabel(x,(x.back?'背面→正面':'正面→背面'))}});return true;
     case 'capxSiege': laneChoose('攻城器建師 '+capxLv(y)+'：移除哪一片防禦'+capxStep(y),'只能選敵方。移除不是消耗：地面移除不觸發任何效果。',o,function(x){
       return {lane:x.lane,owner:x.owner,label:(x.el?EI(x.el):'')+'<b>'+CAPX_SRC[x.src]+'</b><small>剩 '+x.n+'</small>'}});return true;
@@ -12854,10 +12888,10 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       choose('開局隊長二選一',
         '比較兩張隊長的Ⅰ階效果。<button type="button" id="ed-show-levels" aria-expanded="false">查看Ⅱ、Ⅲ階</button>',
         o.map(function(x){
-        var td=D.TACTICS[x.id];
+        var td=D.TACTICS[x.id], tip=('【'+td.n+'】細部規則（點擊展開）：\nⅠ '+td.full[0]+'\nⅡ '+td.full[1]+'\nⅢ '+td.full[2]).replace(/"/g,'&quot;');
         return '<div class="st-pick"><div class="st-art"><img src="'+H.tacImg(x.id)+'" alt="'+td.n+'"></div>'+
-          '<b>【'+td.n+'】（'+td.o+'）</b>'+
-          '<span class="st-lv1">Ⅰ '+td.full[0]+'</span>'+
+          '<b>【'+td.n+'】<span class="tac-q" role="button" tabindex="0" data-tac-help="'+x.id+'" title="'+tip+'">?</span></b>'+
+          '<span class="st-lv1">Ⅰ '+td.lv[0]+'</span>'+
           '<span class="st-sub ed-higher-levels" hidden><span class="st-pill p2">Ⅱ '+td.lv[1]+'</span><span class="st-pill p3">Ⅲ '+td.lv[2]+'</span></span></div>';
       }),0);break;
     case 'draft': case 'recruit': case 'undefended': case 'musterPick': case 'keepPick': case 'floodPick':
@@ -13065,6 +13099,11 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     function stop(){e.stopImmediatePropagation();e.preventDefault()}
 
     if(t.closest('[data-info-close]')||t.id==='info-pop'){stop();closeInfoPop();return}
+    if(el=t.closest('[data-map-id]')){stop();dualInfo();return}
+    if(el=t.closest('[data-tac-help]')){stop();
+      var htid=el.dataset.tacHelp, htd=D.TACTICS[htid];
+      if(htd){showInfoPop(H.ic('i-skill')+' 【'+htd.n+'】（'+htd.o+'）','細部規則說明（Ⅰ～Ⅲ 階）',htd.full.map(function(txt,i){return '<div class="lv"><i>'+D.ROMAN[i]+'</i><span>'+txt+'</span></div>'}).join(''))}
+      return}
     if(t.closest('#info-pop .info-card')){return}
 
     if(G&&canInspect()&&(el=t.closest('.lf-bars[title]'))){stop();
