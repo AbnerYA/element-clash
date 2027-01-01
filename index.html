@@ -11822,7 +11822,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(ev){ev.innerHTML='';ev.classList.add('ed-dual-hidden')}
     DGRAPH.mode='collapsed';
     dualGraphSync(states);
-    $('#battle-ring .ed-map-id').forEach(function(n){n.remove()});
+    $$('#battle-ring .ed-map-id').forEach(function(n){n.remove()});
     var placed={};
     G.players.filter(function(q){return q.i!==ME}).forEach(function(q){
       var seat=SEAT[q.i], sr=states[q.i]||{st:'unknown',badge:'',bcls:'',tip:'未知'}, hint=edIdentityHint(q.i,sr);
