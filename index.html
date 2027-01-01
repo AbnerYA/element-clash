@@ -6055,11 +6055,12 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
       '<span class="ed-advance-arrow ed-advance-ally'+(away?' ed-advance-left':'')+'" aria-hidden="true"></span>':'';
     var enemyArrow=row.ed.tribe&&(away?leftHasArmy:rightHasArmy)?
       '<span class="ed-advance-arrow'+(away?'':' ed-advance-left')+'" aria-hidden="true"></span>':'';
+    var fierceAway=away&&s.dual&&s.dual.fierceMode;
     var card='<div class="edb-card edb-c'+side+(allyArrow?' ed-advance-card':'')+'">'+allyArrow+
       '<div class="edb-row edb-one">'+
       '<div class="edb-mine ed-slot'+(away?'':' ed-own-slot')+' c-'+ends[0]+'">'+(away?'<span class="edb-who tag">'+bySeat(s,ends[0]).order+'P</span>':'<span class="edb-who"></span>')+openingPoint(0)+(ms.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(ms.wall)+'</span>':'')+(ms.fort?edMark('shield'):'')+ms.armies.map(chip).join('')+(away?(bySeat(s,ends[0]).tactics||[]).map(edCap).join(''):'')+
-        (away?enemyArrow:'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button>'+'<small class="ed-place-warning"></small>')+'</div>'+
-      '<div class="edb-them c-'+ends[1]+'">'+(away?'':enemyArrow)+openingPoint(1)+(fs.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(fs.wall)+'</span>':'')+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+'<span class="edb-who tag">'+foe.order+'P</span></div>'+
+        (away?(fierceAway?'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" data-ed-side="'+ids[0]+'" aria-disabled="true" aria-label="放置軍隊">＋</button><small class="ed-place-warning"></small>':'')+enemyArrow:'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" aria-disabled="true" aria-label="放置軍隊">＋</button>'+'<small class="ed-place-warning"></small>')+'</div>'+
+      '<div class="edb-them'+(fierceAway?' ed-slot':'')+' c-'+ends[1]+'">'+(away?'':enemyArrow)+openingPoint(1)+(fs.wall?'<span class="ed-wall" title="岩壁防禦片（擋 1 刀後移除）">'+edMark('shield').repeat(fs.wall)+'</span>':'')+(fs.fort?edMark('shield'):'')+fs.armies.map(chip).join('')+(foe.tactics||[]).map(edCap).join('')+(fierceAway?'<button type="button" class="ed-place" data-ed-deploy="'+row.ed.key+'" data-ed-side="'+ids[1]+'" aria-disabled="true" aria-label="放置軍隊">＋</button><small class="ed-place-warning"></small>':'')+'<span class="edb-who tag">'+foe.order+'P</span></div>'+
       '</div></div>';
     return track+card;
   }
@@ -6838,16 +6839,10 @@ function dualIntervenePreview(G,p,l,askee){
   return list;
 }
 function dualInterveneOptions(G,p){
+  if(G.C.FIERCE_MODE)return [];
   var anyPay=ELS.some(function(el){return !!payWar(p,el)});
   if(!anyPay)return [];
   var o=[],cross=dualCrossLanes(G,p.i);
-  if(G.C.FIERCE_MODE){
-    cross.forEach(function(l){
-      if(dualIntervenePreview(G,p,l,-1).some(function(it){return it.sides.length>0}))
-        o.push({type:'intervene',lane:l.key,askee:-1,other:-1,direct:true});
-    });
-    return o;
-  }
   cross.forEach(function(l){
     [l.a,l.b].forEach(function(askee){
       if((G.interveneNo||{})[askee+':'+l.key])return;
@@ -7010,7 +7005,10 @@ function* tribeReact(G,q,tribe,el,ctx){
 function tribeFlipTargets(G){var r=[];Object.keys(G.lanes).forEach(function(k){var l=G.lanes[k];[l.a,l.b].forEach(function(s){l.sides[s].armies.forEach(function(a){if(a.n&&a.faces.length&&!a.seal)r.push({lane:k,owner:s,army:a.id,el:a.el,back:!!a.faces[0],n:a.n})})})});return r}
 function tribeActionOptions(G,p){
   var o=[{type:'pass'}];
-  ELS.forEach(function(el){var pay=payWar(p,el);if(pay)myLanes(G,p.i).forEach(function(l){if(canDeploy(G,p,l,el))o.push({type:'war',el:el,lane:l.key,cards:pay})})});
+  ELS.forEach(function(el){var pay=payWar(p,el);if(!pay)return;
+    myLanes(G,p.i).forEach(function(l){if(canDeploy(G,p,l,el))o.push({type:'war',el:el,lane:l.key,cards:pay})});
+    if(G.C.DUAL&&G.C.FIERCE_MODE)dualCrossLanes(G,p.i).forEach(function(l){[l.a,l.b].forEach(function(s){if(canDeploy(G,G.players[s],l,el))o.push({type:'war',el:el,lane:l.key,side:s,cards:pay,intervene:true,askee:-1})})});
+  });
   var seen={};
   p.hand.forEach(function(c){var t=tribeOf(c);if(!t||TRIBE_INFO[t].type!=='active')return;var key=t+tribeEl(c);if(seen[key])return;seen[key]=1;
     if(t==='priest'&&!G.pub.some(function(x){return x!=null}))return;
@@ -11839,7 +11837,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     }
     box.edWatch=new MutationObserver(paint);box.edWatch.observe(box,{childList:true});paint();
   }
-  function dualState(){var o={firstDeploy:G.firstDeploy,blindMode:!!G.C.BLIND_MODE,badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗':'保護膜有效',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危機（0 血）':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
+  function dualState(){var o={firstDeploy:G.firstDeploy,blindMode:!!G.C.BLIND_MODE,fierceMode:!!G.C.FIERCE_MODE,badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗':'保護膜有效',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危機（0 血）':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
   // Only the local element and the public victory table enter this view.
   var edRelationsOpen=false;
   function edVictoryRelations(me){
@@ -12179,12 +12177,14 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var t=ev.target.closest('[data-ed-shield][role="button"]');
     if(t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();t.click()}
   });
-  function edDeployOptions(key){
+  function edDeployOptions(key,side){
     var y=pending&&pending.y, cards=selectedIds();
     if(!y||y.kind!=='action'||y.p!==ME||cards.length!==3)return [];
     var wild=P(ME).tech.water>=R.STAR_AT[2];
     return y.opts.map(function(o,k){return {o:o,k:k}}).filter(function(x){
-      return x.o.type==='war'&&x.o.lane===key&&cards.every(function(c){return R.canBe(c,x.o.el)||(wild&&R.canBe(c,'water'))});
+      if(x.o.type!=='war'||x.o.lane!==key)return false;
+      if(side!=null?x.o.side!==side:(x.o.side!=null&&x.o.side!==ME))return false;
+      return cards.every(function(c){return R.canBe(c,x.o.el)||(wild&&R.canBe(c,'water'))});
     });
   }
   function drawEdV(){
@@ -12224,14 +12224,14 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(end)end.innerHTML=H.ic('i-skip')+(pending&&pending.y.p===ME&&pending.y.kind==='action'?'結束出戰':'結束階段');
     syncPass9();
     $$('[data-ed-deploy]').forEach(function(button){
-      var key=button.dataset.edDeploy, options=edDeployOptions(key), lane=G.lanes[key], foe=P(R.opp(lane,ME));
+      var key=button.dataset.edDeploy, side=button.dataset.edSide!=null?+button.dataset.edSide:null, options=edDeployOptions(key,side), lane=G.lanes[key], foe=P(R.opp(lane,side!=null?side:ME));
       var active=pending&&pending.y.p===ME&&pending.y.kind==='action';
       button.disabled=!options.length;
       button.setAttribute('aria-disabled',options.length?'false':'true');
       button.textContent='＋';button.setAttribute('aria-label',options.length?'放置軍隊':active?(selectedIds().length===3?'此線無法放置':'選 3 張同色牌'):'等候出戰');
-      button.closest('.ed-slot').classList.toggle('ed-slot-ready',!!options.length);
+      var slotEl=button.closest('.ed-slot');if(slotEl)slotEl.classList.toggle('ed-slot-ready',!!options.length);
       var tip=button.nextElementSibling;
-      tip.innerHTML=options.map(function(x){
+      if(tip)tip.innerHTML=options.map(function(x){
         var enemy=R.BEATEN_BY[x.o.el];
         if(!lane.sides[foe.i].armies.some(function(a){return a.el===enemy&&a.n>0}))return '';
         return EI(x.o.el)+H.ic('i-edp-counterself')+EI(enemy)+'−1';
@@ -12242,11 +12242,11 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   UI.syncHand=function(){edSyncHand.apply(this,arguments);syncEdDeploy()};
   function placeEdArmy(selection){
     if(!selection)return;
-    var option=edDeployOptions(selection.o.lane).find(function(x){return x.k===selection.k});
+    var option=edDeployOptions(selection.o.lane,selection.o.side!=null?selection.o.side:null).find(function(x){return x.k===selection.k});
     if(option){option.o.cards=selectedIds();answer(option.k)}
   }
-  function chooseEdDeploy(key){
-    var options=edDeployOptions(key);
+  function chooseEdDeploy(key,side){
+    var options=edDeployOptions(key,side);
     if(!options.length){coach('先選 3 張可出戰的同色牌');return}
     if(options.length===1){placeEdArmy(options[0]);return}
     actionChoice={edDeploy:options};
@@ -13444,7 +13444,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(y.kind==='action'&&t.closest('#act-row [data-act="spuse"]')){stop();var si=y.opts.findIndex(function(o){return o.type==='spUse'});if(si>=0)answer(si);return}
     if(y.kind==='action'&&t.closest('#act-row [data-act="war"]')){stop();coach('選 3 張同色牌，再點左線或右線的放置區');syncEdDeploy();return}
     if(y.kind!=='action'&&t.closest('#act-row [data-act="war"]')){stop();coach('現在是'+({trade:'傭兵貿易',bid:'外交',tactic:'隊長'}[y.kind]||'其他')+'階段，按「結束階段」到出戰再出兵');return}
-    if(y.kind==='action'&&(el=t.closest('[data-ed-deploy]'))){stop();chooseEdDeploy(el.dataset.edDeploy);return}
+    if(y.kind==='action'&&(el=t.closest('[data-ed-deploy]'))){stop();chooseEdDeploy(el.dataset.edDeploy,el.dataset.edSide!=null?+el.dataset.edSide:null);return}
     if(y.kind==='action'&&t.closest('#act-row [data-act="research"]')){stop();researchTarget();return}
     if(y.kind==='action'&&$('#tech-board').classList.contains('targeting')&&(el=t.closest('#tech-grid .tc.on'))){stop();researchSheet(el.dataset.track);return}
     if(y.kind==='action'&&actionChoice==='war'&&(el=t.closest('#war-lane .pick'))){stop();
