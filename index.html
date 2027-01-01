@@ -4432,6 +4432,17 @@ body.theme-pastel #view-game #ed-victory .ed-dual-opp .ed-did{width:16px;height:
 .ed-map-id .ed-did{width:15px;height:15px;flex:none}
 .ed-map-id .ed-did.ed-deduced{border:1.5px dashed #3d2c14!important;box-shadow:0 0 0 1px rgba(255,245,215,.75)}
 .ed-map-id.is-deduced{border-style:dashed}
+#battle-ring .edb-track .edb-foe,#ed-away-v .edb-opp{position:relative!important;overflow:visible!important}
+.ed-av-id,.ed-av-stats{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:2px;border-radius:999px;background:rgba(248,242,226,.96);border:1.5px solid var(--pc,#c8b48a);color:#2c2216;font:800 10px/1 var(--sans);white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;z-index:8;padding:1px 4px}
+.ed-av-id{top:-11px;min-height:18px}
+.ed-av-id.is-deduced{border-style:dashed}
+.ed-av-id .ed-did{width:14px;height:14px;flex:none}
+.ed-av-id .ed-did.ed-deduced{border:1.5px dashed #3d2c14!important}
+.ed-av-id .ed-guess{display:inline-flex;align-items:center;gap:1px}
+.ed-av-id .ed-guess small{font-size:9px;opacity:.9}
+.ed-av-stats{top:calc(100% + 2px);font-size:9.5px;padding:1px 5px;gap:3px}
+.ed-av-stats u{display:inline-flex;align-items:center;gap:1px;text-decoration:none}
+.ed-av-stats .ic{width:10px;height:10px}
 .ed-map-id .ed-counts{display:inline-flex;align-items:center;gap:3px;font-size:10px;opacity:.9}
 .ed-map-id .ed-counts u{display:inline-flex;align-items:center;gap:1px;text-decoration:none}
 .ed-map-id .ed-counts .ic{width:11px;height:11px}
@@ -11881,15 +11892,14 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     if(ev){ev.innerHTML='';ev.classList.add('ed-dual-hidden')}
     DGRAPH.mode='collapsed';
     dualGraphSync(states);
-    $$('#battle-ring .ed-map-id').forEach(function(n){n.remove()});
-    var placed={};
+    $$('#battle-ring .ed-map-id,#battle-ring .ed-av-id,#battle-ring .ed-av-stats').forEach(function(n){n.remove()});
     G.players.filter(function(q){return q.i!==ME}).forEach(function(q){
       var seat=SEAT[q.i], sr=states[q.i]||{st:'unknown',badge:'',bcls:'',tip:'未知'}, hint=edIdentityHint(q.i,sr);
-      var chipHtml='<button type="button" class="ed-map-id c-'+seat+' st-'+sr.st+(hint.deduced?' is-deduced':'')+'" data-map-id="'+q.i+'" title="'+sr.tip+' '+hint.tip+'">'+
-        '<span class="ed-id-line">'+hint.html+'</span>'+
-        '<span class="ed-counts"><u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span></button>';
-      var anchor=$('#battle-ring .edb-track .edb-foe.c-'+seat) || $('#battle-ring .edb-them.c-'+seat+' .edb-who');
-      if(anchor&&!placed[seat]){placed[seat]=1;anchor.insertAdjacentHTML('afterend',chipHtml)}
+      var av=(seat==='top')?$('#ed-away-v .edb-opp'):$('#ed-home-lines .edb-track .edb-foe.c-'+seat);
+      if(!av)return;
+      var idHtml='<span class="ed-av-id c-'+seat+' st-'+sr.st+(hint.deduced?' is-deduced':'')+'" role="button" tabindex="0" data-map-id="'+q.i+'" title="'+sr.tip+' '+hint.tip+'">'+hint.html+'</span>';
+      var stHtml='<span class="ed-av-stats c-'+seat+'" role="button" tabindex="0" data-map-id="'+q.i+'" title="戰略點 '+q.sp+'・手牌 '+q.hand.length+'"><u>'+sp+q.sp+'</u><u>'+H.ic('i-edp-card')+q.hand.length+'</u></span>';
+      av.insertAdjacentHTML('beforeend',idHtml+stHtml);
     });
   }
   function dualTable(){return '<div class="ed-tribe-list">'+R.ELS.map(function(e){var w=R.ELS.filter(function(x){return R.DUAL_HUNT[x].indexOf(e)>=0});
