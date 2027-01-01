@@ -10927,9 +10927,9 @@ function make(params){
     // Passing without a deployment earns one SP; non-deployment actions preserve that choice.
     var passValue=p.flags.deployed?0:spValue;
     o.forEach(function(x,k){var v=-9;
-      if(x.type==='war'){var l=V.lanes[x.lane],t=R.opp(l,i),first=!V.firstDeploy[i][x.lane];
-        if(V.C.TEAM_AB&&b.prey[t]===0&&R.edPosition(l,i)>=0)return;
-        v=mod(V,b,function(c){sideAdd(c,x.lane,i,x.el)})-V0-W.c_war+(first?spValue:0)+tb-passValue;
+      if(x.type==='war'){var s=x.side!=null?x.side:i,l=V.lanes[x.lane],t=R.opp(l,s),first=!x.intervene&&s===i&&!V.firstDeploy[i][x.lane];
+        if(V.C.TEAM_AB&&b.prey[t]===0&&(s!==i||R.edPosition(l,i)>=0))return;
+        v=mod(V,b,function(c){sideAdd(c,x.lane,s,x.el)})-V0-W.c_war-(x.intervene?W.c_int:0)+(first?spValue:0)+tb-passValue;
       }
       else if(x.type==='intervene'){
         if(noIntervene)return;
