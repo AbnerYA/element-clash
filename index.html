@@ -4939,16 +4939,23 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
       <label class="ed-cap-switch"><span>一般</span><input id="ed-blind-mode" type="checkbox" role="switch" aria-label="盲抽版"><span>盲抽</span></label>
       <output id="blind-mode-out" for="ed-blind-mode">有抽牌區</output>
     </div>
+    <div class="ed-cap-setting"><b>激戰版</b>
+      <label class="ed-cap-switch"><span>一般</span><input id="ed-fierce-mode" type="checkbox" role="switch" aria-label="激戰版"><span>激戰</span></label>
+      <output id="fierce-mode-out" for="ed-fierce-mode">跨線須詢問</output>
+    </div>
   </div>
   <script>
   function capxOn(){return document.getElementById('ed-expand').checked?Rules.CAPX_EXT.slice():[]}
   document.getElementById('capx-home').addEventListener('change',function(){
     document.getElementById('capx-count').textContent=(8+capxOn().length)+' 位';
     var bm=document.getElementById('ed-blind-mode').checked;
+    var fm=document.getElementById('ed-fierce-mode').checked;
     document.getElementById('blind-mode-out').textContent=bm?'直抽3張・無抽牌區':'有抽牌區';
+    document.getElementById('fierce-mode-out').textContent=fm?'跨線直出不詢問':'跨線須詢問';
     document.getElementById('ed-mode-note').textContent=(document.getElementById('ed-team').checked?
       'A、B 各兩人，開局只知道自己的隊伍。打出兩張初級卡出兵後，全桌得知你的隊伍。':'四種元素各一人。任一獵物落敗即獲勝。初級卡出兵公開牌色，自行推理身分。')+
-      (bm?'【盲抽版：每回合直接盲抽 3 張、無抽牌區與全盲抽獎、他線預設展開、每線首次出兵 +2 戰略點】':'');
+      (bm?'【盲抽版：直抽 3 張、無抽牌區、他線展開、首次出兵 +2 戰略點】':'')+
+      (fm?'【激戰版：跨線介入直接選落點出兵不詢問，同側仍不可屬性重複】':'');
   });
   </script>
   <button class="btn" id="btn-start" data-view="view-game">開始遊戲</button>
@@ -6823,6 +6830,13 @@ function dualInterveneOptions(G,p){
   var anyPay=ELS.some(function(el){return !!payWar(p,el)});
   if(!anyPay)return [];
   var o=[],cross=dualCrossLanes(G,p.i);
+  if(G.C.FIERCE_MODE){
+    cross.forEach(function(l){
+      if(dualIntervenePreview(G,p,l,-1).some(function(it){return it.sides.length>0}))
+        o.push({type:'intervene',lane:l.key,askee:-1,other:-1,direct:true});
+    });
+    return o;
+  }
   cross.forEach(function(l){
     [l.a,l.b].forEach(function(askee){
       if((G.interveneNo||{})[askee+':'+l.key])return;
@@ -6832,11 +6846,13 @@ function dualInterveneOptions(G,p){
   return o;
 }
 function* dualIntervene(G,p,o){
-  var l=G.lanes[o.lane],askee=o.askee,other=opp(l,askee),op=[{no:true},{yes:true}];
-  yield {ev:'interveneOffer',p:p.i,askee:askee,lane:l.key,other:other};
-  var a=op[yield {t:'ask',p:askee,kind:'interveneAsk',from:p.i,lane:l.key,other:other,opts:op}]||op[0];
-  if(!a.yes){G.interveneNo=G.interveneNo||{};G.interveneNo[askee+':'+l.key]=1;yield {ev:'interveneRefuse',p:askee,from:p.i,lane:l.key};return}
-  yield {ev:'interveneAccept',p:askee,from:p.i,lane:l.key};
+  var l=G.lanes[o.lane],direct=!!G.C.FIERCE_MODE,askee=direct?-1:o.askee,other=direct?-1:opp(l,askee),op=[{no:true},{yes:true}];
+  if(!direct){
+    yield {ev:'interveneOffer',p:p.i,askee:askee,lane:l.key,other:other};
+    var a=op[yield {t:'ask',p:askee,kind:'interveneAsk',from:p.i,lane:l.key,other:other,opts:op}]||op[0];
+    if(!a.yes){G.interveneNo=G.interveneNo||{};G.interveneNo[askee+':'+l.key]=1;yield {ev:'interveneRefuse',p:askee,from:p.i,lane:l.key};return}
+    yield {ev:'interveneAccept',p:askee,from:p.i,lane:l.key};
+  }
   var loops=0;
   while(++loops<=20){
     var preview=dualIntervenePreview(G,p,l,askee);
@@ -6845,10 +6861,10 @@ function* dualIntervene(G,p,o){
       if(it.sides.length>0)pickOpts.push({el:it.el,cards:it.cards.slice(),sides:it.sides.slice(),blocked:it.blocked.slice(),status:it.status});
     });
     var allBlocked=pickOpts.length===1;
-    var pk=pickOpts[yield {t:'ask',p:p.i,kind:'intervenePick',lane:l.key,askee:askee,other:other,allBlocked:allBlocked,preview:preview,opts:pickOpts}]||pickOpts[0];
+    var pk=pickOpts[yield {t:'ask',p:p.i,kind:'intervenePick',lane:l.key,askee:askee,other:other,direct:direct,allBlocked:allBlocked,preview:preview,opts:pickOpts}]||pickOpts[0];
     if(pk.cancel){
-      G.interveneNo=G.interveneNo||{};G.interveneNo[askee+':'+l.key]=1;
-      yield allBlocked?{ev:'interveneBlocked',p:p.i,askee:askee,lane:l.key}:{ev:'interveneCancel',p:p.i,askee:askee,lane:l.key};
+      if(!direct){G.interveneNo=G.interveneNo||{};G.interveneNo[askee+':'+l.key]=1;
+        yield allBlocked?{ev:'interveneBlocked',p:p.i,askee:askee,lane:l.key}:{ev:'interveneCancel',p:p.i,askee:askee,lane:l.key};}
       return;
     }
 
@@ -11893,8 +11909,15 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var b=$('#btn-act-lend');if(b){var os=dualIntOpts(),on=os.length>0;
       b.style.display=on?'':'none';b.disabled=!on}
     var c=$('#btn-act-call');if(c){var on2=dualTalkOpts().length>0;c.style.display=on2?'':'none';c.disabled=!on2}}
-  function dualIntChoose(){var os=dualIntOpts();if(!os.length){coach('手上須至少湊得出 1 組 3 張同色牌（且該線該人本回合未拒絕／撤回），才能發起「跨線介入」','#act-row');return}
+  function dualIntChoose(){var os=dualIntOpts();if(!os.length){coach('手上須至少湊得出 1 組 3 張同色牌（且該線有可部署空位），才能發起「跨線介入」','#act-row');return}
     actionChoice={dualInt:os};
+    if(G.C.FIERCE_MODE){
+      laneChoose('跨線出兵（激戰版）：選擇非己戰線','激戰版不須詢問允許，直接選擇戰線後挑選兵種與落點（同側仍不可屬性重複）。',os,function(x){
+        var ln=G.lanes[x.o.lane];
+        return {lane:x.o.lane,owner:ln.a,label:'<b>介入 '+P(ln.a).order+'P ↔ '+P(ln.b).order+'P</b><small>'+P(ln.a).order+'P側〔'+dualSideSummary(x.o.lane,ln.a)+'〕 vs '+P(ln.b).order+'P側〔'+dualSideSummary(x.o.lane,ln.b)+'〕</small>'}},-1);
+      $('#sheet-confirm').disabled=true;$('#sheet-confirm').textContent='選擇兵種與落點';
+      return;
+    }
     laneChoose('Step 1｜跨線介入：先選非己戰線並詢問允許','<b>此時先不選牌與兵種</b>；對方同意前看不到你的牌色與放置側。拒絕則零扣牌、零消耗（同回合不可再問同一人同線）。獲同意後才會選兵種並預覽各側是否受阻。',os,function(x){
       return {lane:x.o.lane,owner:x.o.askee,label:'<b>問 '+P(x.o.askee).order+'P 允許</b><small>'+P(x.o.askee).order+'P↔'+P(x.o.other).order+'P｜'+dualSideSummary(x.o.lane,x.o.askee)+' vs '+dualSideSummary(x.o.lane,x.o.other)+'</small>'}},-1);
     $('#sheet-confirm').disabled=true;$('#sheet-confirm').textContent='請求介入'}
@@ -11917,10 +11940,10 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var blockedHtml=blockedPreview.length?'<div class="ed-int-blocked"><b>以下手牌兵種在此線兩側皆受阻（不可放）：</b>'+blockedPreview.map(function(it){
       return '<div>'+EI(it.el)+' <b>'+EN[it.el]+'軍</b>：'+it.blocked.map(function(b){return nm(b.side)+'側（'+b.reason+'）'}).join('；')+'</div>'}).join('')+'</div>':'';
     var desc=y.allBlocked
-      ?'<div class="ed-int-warn"><b>無法出兵：你手上目前湊得出的兵種，在 '+tribeLaneName(y.lane)+' 兩側皆已受阻。</b><br>撤回整次介入不會扣牌、不消耗行動，也不會對外洩漏手牌顏色（同回合不可再問 '+nm(y.askee)+' 此線）。</div>'+blockedHtml
-      :'已獲 '+whoTag(y.askee)+' 允許介入 '+tribeLaneName(y.lane)+'。請從你手上可湊出的兵種中選擇要出哪種兵，或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不可再問 '+nm(y.askee)+' 此線）。'+blockedHtml;
+      ?'<div class="ed-int-warn"><b>無法出兵：你手上目前湊得出的兵種，在 '+tribeLaneName(y.lane)+' 兩側皆已受阻。</b><br>取消不會扣牌、不消耗行動。</div>'+blockedHtml
+      :(y.direct?'激戰版：直接選擇要在 '+tribeLaneName(y.lane)+' 出哪種兵（同側不可屬性重複）。':'已獲 '+whoTag(y.askee)+' 允許介入 '+tribeLaneName(y.lane)+'。請從你手上可湊出的兵種中選擇要出哪種兵，或撤回整次介入（零扣牌、不洩漏牌色；撤回後同回合不可再問 '+nm(y.askee)+' 此線）。')+blockedHtml;
     var labels=y.opts.map(function(o){
-      if(o.cancel)return '<b>撤回整次介入（不扣牌）</b><span>取消本次介入、零扣牌不消耗行動、不洩漏牌色（同回合不可再問 '+nm(y.askee)+' 此線）</span>';
+      if(o.cancel)return '<b>取消（不扣牌）</b><span>'+(y.direct?'返回出戰階段，零扣牌不消耗行動':'取消本次介入、零扣牌不消耗行動、不洩漏牌色（同回合不可再問 '+nm(y.askee)+' 此線）')+'</span>';
       var stCount=(o.cards||[]).filter(R.isStarter).length;
       var cardNote=stCount?'・將使用 '+stCount+' 張初級卡（出兵時公開）':'・不含初級卡';
       if(o.status==='both'){
@@ -11945,11 +11968,11 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
         '・未點最終確認前完全不扣牌、不消耗行動；可返回重選兵種（不須重問同意）或撤回整次介入。</div>';
     }else{
       title='Step 3｜選擇 '+EI(y.el)+EN[y.el]+'軍 放置在哪一側（'+tribeLaneName(y.lane)+'）';
-      desc='已獲 '+whoTag(y.askee)+' 允許。請選擇要放在哪一側（確認後即扣 3 張牌不可逆出兵並觸發你的隊長能力），或返回重選兵種／撤回整次介入。';
+      desc=(y.askee>=0?'已獲 '+whoTag(y.askee)+' 允許。':'激戰版直接跨線出兵。')+'請選擇要放在哪一側（確認後即扣 3 張牌不可逆出兵並觸發你的隊長能力），或返回重選兵種／取消。';
     }
     var labels=y.opts.map(function(o){
-      if(o.back)return '<b>← 返回重選卡／兵</b><span>回到 Step 2 改選其他兵種（不須重新詢問 '+nm(y.askee)+' 允許）</span>';
-      if(o.cancel)return '<b>撤回整次介入（不扣牌）</b><span>取消本次介入、零扣牌不消耗行動、不洩漏牌色（同回合不可再問 '+nm(y.askee)+' 此線）</span>';
+      if(o.back)return '<b>← 返回重選卡／兵</b><span>回到上一步改選其他兵種</span>';
+      if(o.cancel)return '<b>取消（不扣牌）</b><span>'+(y.askee>=0?'取消本次介入、零扣牌不消耗行動、不洩漏牌色（同回合不可再問 '+nm(y.askee)+' 此線）':'返回出戰階段，零扣牌不消耗行動')+'</span>';
       return '<b>確認放在 '+nm(o.side)+' 側 → 實際攻打 '+nm(o.foe)+'</b>'+(o.attacksAskee?' <em class="ed-betray-tag">攻打本次同意者</em>':'')+
         '<span>'+nm(o.side)+'側〔'+dualSideSummary(y.lane,o.side)+'〕 vs '+nm(o.foe)+'側〔'+dualSideSummary(y.lane,o.foe)+'〕</span>';
     });
@@ -13687,7 +13710,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var chkPP=$('#chk-push-plus'), pushPlus=!!(chkPP&&chkPP.checked);
     coopSplit=true;coopMode=true;pushPlus=false;snatchMode=false;
     var blindMode=!!($('#ed-blind-mode')&&$('#ed-blind-mode').checked);
-    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,TEAM_AB:$('#ed-team').checked,BLIND_MODE:blindMode,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
+    var fierceMode=!!($('#ed-fierce-mode')&&$('#ed-fierce-mode').checked);
+    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,TEAM_AB:$('#ed-team').checked,BLIND_MODE:blindMode,FIERCE_MODE:fierceMode,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
     if(D&&D.setTestMode2)D.setTestMode2(testMode2);
     var vg=$('#view-game');if(vg){vg.dataset.testMode=testMode?'1':'';vg.dataset.testMode2=testMode2?'1':'';vg.dataset.snatch=snatchMode?'1':'';}
     var actPh=$('#phase-bar .phase[data-phase="action"]');
