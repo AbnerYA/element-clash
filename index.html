@@ -10895,6 +10895,7 @@ function make(params){
 
 
   function pAllow(V,b,askee,lane){
+    if(V.C.FIERCE_MODE||askee<0)return 1;
     if(V.C.TEAM_AB)return V.ident[askee]?(V.ident[askee]===V.ident[V.view]?W.allowP:0.15):0.5;
     var l=V.lanes[lane],other=R.opp(l,askee),kn=V.know[askee],me=V.view;
 
