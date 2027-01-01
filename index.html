@@ -11739,14 +11739,20 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
   // Only public starter plays and the observer's established knowledge constrain this list.
   function edIdentityHint(i,sr){
     var known=dualIdOf(i),clues=Array.from(new Set(DST.starters[i]||[]));
-
+    var confirmed=[0,1,2,3].map(dualIdOf).filter(Boolean);
+    var options=R.ELS.filter(function(el){
+      return confirmed.indexOf(el)<0&&clues.every(function(c){return R.DUAL_HUNT[el].indexOf(c)>=0});
+    });
     var source=clues.length?'公開初級卡：'+clues.map(function(e){return EN[e]}).join('、'):'';
     var claim=known?null:dualClaim(i);
     var tip=source+(claim?' 言稱'+EN[claim.claim]+'（未驗證）':'');
     var content;
     if(known)content=dualBadge(known)+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'');
-    else if(clues.length){
-      content='<span class="ed-guess"><small>初</small>'+clues.map(function(e){return dualBadge(e).replace('身分','色初級卡')}).join('')+'</span>';
+    else if(clues.length&&options.length===1){
+      tip+=' → 推論身分：'+EN[options[0]];
+      content=dualBadge(options[0])+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'');
+    }else if(clues.length){
+      content='<span class="ed-guess"><small>出</small>'+clues.map(function(e){return dualBadge(e).replace('身分','色初級卡')}).join('')+'</span>';
     }else content=(claim?dualClaimBadge(claim.claim):dualBadge(null))+(sr.badge?'<b class="ed-mtag '+sr.bcls+'">'+sr.badge+'</b>':'');
     return {html:content,tip:tip,source:source};
   }
