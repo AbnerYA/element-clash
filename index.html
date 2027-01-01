@@ -4935,13 +4935,20 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
       <label class="ed-cap-switch"><span>不擴充</span><input id="ed-expand" type="checkbox" role="switch" aria-label="隊長擴充"><span>擴充</span></label>
       <output id="capx-count" for="ed-expand">8 位</output>
     </div>
+    <div class="ed-cap-setting"><b>盲抽版</b>
+      <label class="ed-cap-switch"><span>一般</span><input id="ed-blind-mode" type="checkbox" role="switch" aria-label="盲抽版"><span>盲抽</span></label>
+      <output id="blind-mode-out" for="ed-blind-mode">有抽牌區</output>
+    </div>
   </div>
   <script>
   function capxOn(){return document.getElementById('ed-expand').checked?Rules.CAPX_EXT.slice():[]}
   document.getElementById('capx-home').addEventListener('change',function(){
     document.getElementById('capx-count').textContent=(8+capxOn().length)+' 位';
-    document.getElementById('ed-mode-note').textContent=document.getElementById('ed-team').checked?
-      'A、B 各兩人，開局只知道自己的隊伍。打出兩張初級卡出兵後，全桌得知你的隊伍。':'四種元素各一人。任一獵物落敗即獲勝。初級卡出兵公開牌色，自行推理身分。';
+    var bm=document.getElementById('ed-blind-mode').checked;
+    document.getElementById('blind-mode-out').textContent=bm?'直抽3張・無抽牌區':'有抽牌區';
+    document.getElementById('ed-mode-note').textContent=(document.getElementById('ed-team').checked?
+      'A、B 各兩人，開局只知道自己的隊伍。打出兩張初級卡出兵後，全桌得知你的隊伍。':'四種元素各一人。任一獵物落敗即獲勝。初級卡出兵公開牌色，自行推理身分。')+
+      (bm?'【盲抽版：每回合直接盲抽 3 張、無抽牌區與全盲抽獎、他線預設展開、每線首次出兵 +2 戰略點】':'');
   });
   </script>
   <button class="btn" id="btn-start" data-view="view-game">開始遊戲</button>
@@ -6007,7 +6014,8 @@ body.theme-pastel #app #view-game #ed-economy{gap:3px!important;padding:3px 7px!
     function openingPoint(sideIndex){
       var id=ids[sideIndex];
       if(s.dual.firstDeploy[id][row.ed.key])return '';
-      return '<span class="ed-opening-sp" title="本線首次出兵獲得 1 戰略點" aria-label="'+bySeat(s,ends[sideIndex]).order+'P 本線首次出兵獲得 1 戰略點">'+ic('i-edp-sp')+'1</span>';
+      var spAmt=s.dual.blindMode?2:1;
+      return '<span class="ed-opening-sp" title="本線首次出兵獲得 '+spAmt+' 戰略點" aria-label="'+bySeat(s,ends[sideIndex]).order+'P 本線首次出兵獲得 '+spAmt+' 戰略點">'+ic('i-edp-sp')+spAmt+'</span>';
     }
     function health(j){
       var seat=ends[j],lost=Math.max(0,j?pos:-pos),n=9-lost,parts='';
@@ -6931,13 +6939,22 @@ function* tribeCheckWin(G,p){
   if(G.over)return;
   for(var t=0;t<2;t++){var ts=tribeTeamStars(G,t);if(ts>=TRIBE_WIN){G.over=true;G.winner=(p&&p.i%2===t)?p.i:t;G.winStars=ts;yield {ev:'tribeWin',team:t,stars:ts,p:G.winner};return}}
 }
-function tribeRefill(G){var n=0;for(var k=0;k<TRIBE_PUB;k++)if(G.pub[k]==null){var c=drawDeck(G);if(c<0)break;G.pub[k]=c;n++}return n}
+function tribeRefill(G){if(G.C.BLIND_MODE)return 0;var n=0;for(var k=0;k<TRIBE_PUB;k++)if(G.pub[k]==null){var c=drawDeck(G);if(c<0)break;G.pub[k]=c;n++}return n}
 
-function* dualBasicSP(G,p,source,lane){
-  p.sp++;var st=G.stats.src[p.i];st.spGain=(st.spGain||0)+1;
-  yield {ev:'sp',p:p.i,n:1,source:source,lane:lane||null,why:{firstDeploy:'首次出兵',blind:'三張盲抽',noDeploy:'不出戰'}[source]};
+function* dualBasicSP(G,p,source,lane,amt){
+  var n=amt||1;
+  p.sp+=n;var st=G.stats.src[p.i];st.spGain=(st.spGain||0)+n;
+  yield {ev:'sp',p:p.i,n:n,source:source,lane:lane||null,why:{firstDeploy:'首次出兵',blind:'三張盲抽',noDeploy:'不出戰'}[source]};
 }
 function* tribeDraw(G,p,n,why){
+  if(G.C.BLIND_MODE){
+    for(var kb=0;kb<n&&!G.over;kb++){
+      var cb=drawDeck(G);if(cb<0)return;
+      p.hand.push(cb);G.stats.tribeDraw=G.stats.tribeDraw||{blind:0,pub:0};G.stats.tribeDraw.blind++;
+      yield {ev:'tribeTake',p:p.i,card:null,blind:true,slot:-1,why:why||'draw',step:kb+1,total:n};
+    }
+    return;
+  }
   var normal=G.C.DUAL&&why==='draw'&&n===TRIBE_DRAW;
   for(var k=0;k<n&&!G.over;k++){
     var opts=[];if(G.deck.length||G.discard.length)opts.push({blind:true,left:G.deck.length});
@@ -8615,7 +8632,7 @@ function* doWarBody(G,p,o){
   if(o.intervene)yield {ev:'interveneDeploy',p:i,askee:o.askee,lane:o.lane,side:side,foe:opp(lane,side),el:o.el,army:a.id,betrayed:opp(lane,side)===o.askee,starters:starters};
   else yield C.DUAL?{ev:'deploy',p:i,el:o.el,lane:o.lane,army:a.id,starters:starters}:{ev:'deploy',p:i,el:o.el,lane:o.lane,army:a.id};
   if(teamUp)yield {ev:'teamReveal',p:i,team:G.ident[i]};
-  if(claim)yield* dualBasicSP(G,p,'firstDeploy',o.lane);
+  if(claim)yield* dualBasicSP(G,p,'firstDeploy',o.lane,G.C.BLIND_MODE?2:1);
   if(C.TRIBE&&lane&&G.tribeTurnP===i){for(var nq=0;nq<4&&a.n>0&&!G.over;nq++){if(C.DUAL?nq===i:nq%2===i%2)continue;if(yield* tribeReact(G,G.players[nq],'noble',null,{why:'deploy',from:side,lane:lane.key,el:o.el,army:a.id})){a.n=a.n-1;yield {ev:'tribeNoble',p:nq,from:side,army:a.id,left:a.n,lane:lane.key}}}if(G.over)return}
   if(!C.DUAL&&C.SP_V2&&lane){var fo=opp(lane,side),empty=!lane.sides[fo].armies.some(function(b){return b.n>0&&!b.seal});
     if(empty){p.sp+=1;var stC=G.stats.src[p.i];stC.spGain=(stC.spGain||0)+1;yield {ev:'sp',p:i,n:1,why:'對面無人'}}}
@@ -11436,6 +11453,8 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     return '<b>'+inf.n+'・'+TTYPE[inf.type]+'</b> '+edBrief[t][2]}
   function tribeZone(){
     var z=$('#ed-tribe-zone');if(!z||!G.pub)return;
+    if(G.C&&G.C.BLIND_MODE){z.style.display='none';return}
+    z.style.display='';
     var y=pending&&pending.y&&pending.y.p===ME?pending.y:null,k=y&&y.kind,drawing=k==='tribeDraw',priest=k==='tribePriest';
     var blindOk=drawing&&y.opts.some(function(o){return o.blind});
     var cards=G.pub.map(function(c,sl){
@@ -11792,7 +11811,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     }
     box.edWatch=new MutationObserver(paint);box.edWatch.observe(box,{childList:true});paint();
   }
-  function dualState(){var o={firstDeploy:G.firstDeploy,badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗':'保護膜有效',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危機（0 血）':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
+  function dualState(){var o={firstDeploy:G.firstDeploy,blindMode:!!G.C.BLIND_MODE,badge:function(el){return dualBadge(el)},perils:(G.perils||[]).slice(),shieldUsed:(G.shieldUsed||[false,false,false,false]).slice()};G.players.forEach(function(p){var prs=dualPerilOf(p.i),su=!!(G.shieldUsed&&G.shieldUsed[p.i]);o[SEAT[p.i]]={left:dualLeft(p.i),id:dualIdOf(p.i),rel:dualRel(p.i),peril:prs.length>0,shield:!su,shieldTip:su?'保護膜已消耗':'保護膜有效',perilTip:prs.map(function(pr){var cur=R.edPosition(G.lanes[pr.lane],pr.att);return P(pr.att).order+'P 線'+(cur>=R.DUAL_END?'危機（0 血）':'已退至'+cur+'格')+'，待'+P(pr.settleP).order+'P下回合結算'}).join('；')}});return o}
   // Only the local element and the public victory table enter this view.
   var edRelationsOpen=false;
   function edVictoryRelations(me){
@@ -13667,13 +13686,14 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
     var chkCS=$('#chk-coop-split'), coopSplit=!!(chkCS&&chkCS.checked), coopMode=coopSplit;
     var chkPP=$('#chk-push-plus'), pushPlus=!!(chkPP&&chkPP.checked);
     coopSplit=true;coopMode=true;pushPlus=false;snatchMode=false;
-    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,TEAM_AB:$('#ed-team').checked,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
+    var blindMode=!!($('#ed-blind-mode')&&$('#ed-blind-mode').checked);
+    var cfg=Object.assign({},window.GAME_CFG||{},{TRIBE:true,DUAL:true,TEAM_AB:$('#ed-team').checked,BLIND_MODE:blindMode,CAPX:true,CAPX_ON:(typeof capxOn==="function"?capxOn():[]),HUMAN_SEAT:0,TEST_MODE:testMode,TEST_MODE2:testMode2,SNATCH_MODE:snatchMode,ED_CLEAN:cleanMode,ED_COOP:coopMode,COOP_SPLIT:coopSplit,ED_PUSH_PLUS:pushPlus,ED_AI_OLD:/[?&]coopai=old/.test(location.search)});
     if(D&&D.setTestMode2)D.setTestMode2(testMode2);
     var vg=$('#view-game');if(vg){vg.dataset.testMode=testMode?'1':'';vg.dataset.testMode2=testMode2?'1':'';vg.dataset.snatch=snatchMode?'1':'';}
     var actPh=$('#phase-bar .phase[data-phase="action"]');
     if(actPh)actPh.dataset.hint='3 張同色出兵，或棄單張用族人效果';PH_META.trade.n='獲得';
     var seed=sd||(Date.now()%1e9)|0;window.__seed=seed;G=R.newGame(seed,cfg);window.__G=G;window.__render=function(){render()};dualReset();AIS=[0,1,2,3].map(function(i){if(G.C.DUAL&&window.DualAI)return (window.DualAICapx?DualAICapx.make({seed:seed*4+i}):DualAI.make({seed:seed*4+i}));if(G.C.TRIBE&&window.TribeAI)return TribeAI.make({seed:seed*4+i,old:/[?&]tribeai=old/.test(location.search),v3:/[?&]tribeai=v3/.test(location.search)});return window.AI?AI.make(Object.assign({seed:seed*4+i},AI.edPersona(G.C,i))):function(G,y){return bot(y)}});
-    UI.showView('view-game');render();if(window.BGM)BGM.start(1);
+    UI.showView('view-game');var awayEl=$('#ed-away-lines');if(awayEl)awayEl.open=!!G.C.BLIND_MODE;render();if(window.BGM)BGM.start(1);
     loop().catch(function(err){console.error(err);coach('發生錯誤：'+err.message)}).then(function(){running=false});
   }
 
