@@ -8629,7 +8629,7 @@ function* doWar(G,p,o){
   if(!G.C.DUAL)return yield* doWarBody(G,p,o);
   var lane=G.lanes[o.lane],side=o.side!=null?o.side:p.i;
   if(G.over||!lane||!lane.sides[side]||ELS.indexOf(o.el)<0||!canDeploy(G,G.players[side],lane,o.el))return;
-  if(o.intervene?(lane.sides[p.i]||!lane.sides[o.askee]):side!==p.i)return;
+  if(o.intervene?(lane.sides[p.i]||(!G.C.FIERCE_MODE&&!lane.sides[o.askee])):side!==p.i)return;
   if(!Array.isArray(o.cards)||o.cards.length!==3||new Set(o.cards).size!==3||!o.cards.every(function(c){
     return p.hand.indexOf(c)>=0&&(canBe(c,o.el)||(capxBard3(p)&&tribeOf(c)==='musician')||(has(p,'water',2)&&canBe(c,'water')));
   }))return;
@@ -12064,7 +12064,7 @@ if(NODE)module.exports=API;else root.DualAICapx=API;
       var stArr=(e.starters||[]);stArr.forEach(function(se){DST.starters[e.p].push(se)});
       var stTxt=stArr.length?'（<b class="ed-st-tag">公開初級卡：'+stArr.map(function(se){return EI(se)+EN[se]}).join('、')+'</b>）':'';
       var btTxt=e.betrayed?'（<b style="color:#c43d22">背叛打同意者！</b>）':'';
-      log(e.p,'action','跨線出兵：'+EI(e.el)+'軍 3 片放在 '+nm(e.side)+' 側（'+tribeLaneName(e.lane)+'，攻打 '+nm(e.foe)+'）'+stTxt+btTxt+'。',[e.askee,e.side,e.foe]);render();
+      log(e.p,'action','跨線出兵：'+EI(e.el)+'軍 3 片放在 '+nm(e.side)+' 側（'+tribeLaneName(e.lane)+'，攻打 '+nm(e.foe)+'）'+stTxt+btTxt+'。',(e.askee>=0?[e.askee]:[]).concat([e.side,e.foe]));render();
       var ch=$('#battle-ring .chip[data-id="'+e.army+'"]');if(ch){UI.fx(ch,'drop');A.float(ch,e.betrayed?'背叛介入':'跨線介入',e.betrayed?'dmg':'gain')}
       coach(nm(e.p)+' 跨線放 '+EI(e.el)+'軍在 '+nm(e.side)+' 側打 '+nm(e.foe)+(stArr.length?'（含初級卡：'+stArr.map(function(se){return EN[se]}).join('、')+'）':'')+(e.betrayed?'（背叛！）':''),'#battle-ring');await sleep(950);break}
     case 'dualPeril': DST.perils++;render();
